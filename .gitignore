@@ -45,6 +45,10 @@ __pycache__/
 *.pyc
 unsloth_compiled_cache/
 
+# ---- Hugging Face model cache (331MB of DINOv2 weights; re-downloadable) ----
+.cache-hf/
+.cache-uv/
+
 # ---- vendored clones / third-party (pin versions in docs instead) ----
 llama.cpp/
 third_party/

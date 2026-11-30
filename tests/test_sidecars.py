@@ -22,11 +22,13 @@ from __future__ import annotations
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import backfill_sidecars as bs  # noqa: E402
 from backfill_sidecars import (  # noqa: E402
     IMAGES, INAT_NAME_RE, _images, _sidecar_entries, build_photo_index, collect,
 )
@@ -114,14 +116,112 @@ def test_inaturalist_filenames_are_parseable():
     assert INAT_NAME_RE.match("dw_20170706-110255-0.jpg") is None
 
 
+def _cross_species_photo_ids() -> dict:
+    """photo_id -> species keys it is recorded under, for ids seen more than once.
+
+    A photo_id recorded under two keys is the corroborating evidence the
+    backfill uses to recover a licence for an unrecorded image.
+    """
+    seen: dict = {}
+    for sp in sorted(IMAGES.iterdir()):
+        if not sp.is_dir():
+            continue
+        for e in _sidecar_entries(sp / "sources.jsonl"):
+            pid = e.get("photo_id")
+            if pid:
+                seen.setdefault(pid, set()).add(sp.name)
+    return {pid: keys for pid, keys in seen.items() if len(keys) > 1}
+
+
+def _mini_corpus(root: Path) -> None:
+    """Write a two-species gallery with the puller's layout and sidecars.
+
+    `alpha species` holds an inaturalist-named image that no sidecar records — the
+    interrupted-run defect the backfill exists to repair. Its photo_id is recorded
+    under a different species key, which is the corroboration that lets the
+    licence be recovered instead of guessed.
+    """
+    orphan_sp = root / "alpha species"
+    corrobor_sp = root / "beta species"
+    orphan_sp.mkdir(parents=True)
+    corrobor_sp.mkdir(parents=True)
+    for d, name in ((orphan_sp, "111_9001.jpg"), (orphan_sp, "111_9002.jpg"),
+                    (corrobor_sp, "222_9001.jpg")):
+        (d / name).write_bytes(b"")           # content is irrelevant to the backfill
+    (orphan_sp / "sources.jsonl").write_text(
+        json.dumps({"photo_id": 9002, "file": "111_9002.jpg", "license": "cc-by",
+                    "source": "inaturalist"}) + "\n"
+    )
+    (corrobor_sp / "sources.jsonl").write_text(
+        json.dumps({"photo_id": 9001, "file": "222_9001.jpg", "license": "cc-by",
+                    "source": "inaturalist"}) + "\n"
+    )
+
+
 def test_photo_index_detects_corroboration():
-    """The recovery mechanism itself: same photo_id recorded under another key."""
+    """The recovery mechanism itself: same photo_id recorded under another key.
+
+    Runs the real `build_photo_index` / `collect` against a temporary mini-corpus
+    so the mechanism is pinned without depending on any particular gallery byte.
+    The historical case (agrostis capillaris' orphans corroborated by an image
+    filed under agrostis tenuis) is not in the re-pulled gallery and must not be
+    the only thing this test can assert.
+    """
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _mini_corpus(root)
+        saved = bs.IMAGES
+        bs.IMAGES = root
+        try:
+            index = bs.build_photo_index()
+            assert index, "expected a non-empty photo_id index"
+            assert 9001 in index, (
+                f"photo_id recorded under another species was not indexed: {index}"
+            )
+            lic, sp, file = index[9001]
+            assert lic == "cc-by", f"corroborating record lost its licence: {index[9001]}"
+            assert sp == "beta species" and file == "222_9001.jpg", (
+                f"corroboration is attributed to the wrong record: {index[9001]}"
+            )
+
+            plan = bs.collect()
+        finally:
+            bs.IMAGES = saved
+
+    # the orphan is resolved *from the corroborating record*, with its evidence named
+    entries = plan.get("alpha species", [])
+    orphan = [e for e in entries if e.get("file") == "111_9001.jpg"]
+    assert len(orphan) == 1, f"orphan was not planned for backfill: {plan}"
+    e = orphan[0]
+    assert e["license"] == "cc-by", f"licence was not recovered: {e}"
+    assert e["license_status"] == "recovered", f"licence not marked recovered: {e}"
+    assert e["recovered_from"] == {"species": "beta species", "file": "222_9001.jpg"}, (
+        f"recovery does not cite its evidence: {e}"
+    )
+    assert e["verify_url"].endswith("/9001"), f"verify_url is wrong: {e}"
+    # ... and the recorded image is not re-planned
+    assert [x.get("file") for x in entries] == ["111_9001.jpg"], (
+        f"backfill would touch an already-recorded image: {entries}"
+    )
+
+
+def test_real_gallery_corroboration_is_detected():
+    """If the live pool still has a corroboration case, the index must see it."""
+    dups = _cross_species_photo_ids()
+    if not dups:
+        return  # nothing in this pool to assert; the mechanism test above stands
     index = build_photo_index()
     assert index, "expected a non-empty photo_id index"
-    # agrostis capillaris' orphans were corroborated by agrostis tenuis
-    assert 706768816 in index, "expected the corroborating photo_id in the index"
-    lic, sp, _f = index[706768816]
-    assert lic, "corroborating record should carry a licence"
+    corroborated = {pid: keys for pid, keys in dups.items() if index.get(pid)}
+    assert corroborated, (
+        f"{len(dups)} photo_ids are recorded under two species keys but none is in "
+        f"the photo index, e.g. {list(dups.items())[:3]}"
+    )
+    pid = sorted(corroborated, key=str)[0]
+    keys = corroborated[pid]
+    lic, sp, _f = index[pid]
+    assert lic, f"corroborating record {pid} ({sorted(keys)}) should carry a licence"
+    assert sp in keys, f"{pid} attributed to {sp!r}, not one of {sorted(keys)}"
 
 
 def test_sidecar_entries_are_valid_json_lines():
