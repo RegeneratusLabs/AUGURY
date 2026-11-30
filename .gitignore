@@ -13,10 +13,20 @@ data/vision/raw/
 data/vision/output/
 
 # ---- regenerable retrieval index + embedding cache ----
-# index/  : rebuild via scripts/vision/build_index_v2.py
+# index/  : rebuild via scripts/build_local_split.py -> cache_embeddings.py ->
+#           fit_pca.py -> build_index_v2.py -> eval_index.py
 # emb/    : one .npy per image, rebuild via scripts/vision/cache_embeddings.py
-#           (resumable; ~40 min on 16 CPU cores). Regenerable, so never committed.
-data/vision/index/
+#           (resumable). Regenerable, so never committed.
+#
+# The binaries stay local; the small provenance files are tracked so the index
+# composition and its measured bands are auditable in git, exactly as index-v2
+# and index-v3 do it.
+data/vision/index/*
+!data/vision/index/keys.json
+!data/vision/index/files.json
+!data/vision/index/meta.json
+!data/vision/index/band_config.json
+!data/vision/index/band_calibration.json
 data/vision/emb/
 
 # index-v2/v3: the two large binaries stay local (regenerable, and no Git LFS on

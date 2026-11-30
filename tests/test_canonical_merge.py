@@ -21,7 +21,7 @@ recover the right species. That is what `leave_one_out()` measures, and it gives
 the number the handover said did not exist.
 
 Pure and offline. Run:
-    .venv-mcpmv46/bin/python tests/test_canonical_merge.py
+    .venv-augury/bin/python tests/test_canonical_merge.py
 """
 from __future__ import annotations
 

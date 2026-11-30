@@ -1,0 +1,47 @@
+{
+ "auto_conf": 0.62,
+ "confirm_conf": 0.37,
+ "calibrated": true,
+ "method": "eval_index.py on 350 content-deduplicated queries (data/vision/index)",
+ "measured": {
+  "top1": 0.7771,
+  "auto": {
+   "precision": 0.9505,
+   "coverage": 0.52,
+   "n": 182
+  },
+  "confirm": {
+   "precision": 0.8547,
+   "coverage": 0.8457,
+   "n": 296
+  },
+  "note": "in-sample: thresholds selected and scored on the same 350 queries"
+ },
+ "out_of_sample": {
+  "how": "thresholds chosen on a species-disjoint calibration half, scored on the other half",
+  "calibration_queries": 174,
+  "validation_queries": 176,
+  "auto": {
+   "threshold": 0.62,
+   "n": 87,
+   "coverage": 0.4943,
+   "precision": 0.9655,
+   "precision_ci95": [
+    0.9035,
+    0.9882
+   ]
+  },
+  "confirm": {
+   "threshold": 0.37,
+   "n": 165,
+   "coverage": 0.9375,
+   "precision": 0.7879,
+   "precision_ci95": [
+    0.7193,
+    0.8433
+   ]
+  },
+  "honest_reading": "the auto band held up (96.6% precision at 49.4% coverage); the confirm band did not reach its 85% target (78.8%). That band does not assert anything - it shows top-3 and asks - so its precision is a UX quality measure, not a correctness gate. The UI must always render all three candidates."
+ },
+ "audit_trail": "eval/runtime_eval.json"
+}

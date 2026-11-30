@@ -25,7 +25,7 @@ Pure: no encoder, no model weights, no network, no faiss. Stdlib only — this v
 has no pytest and no pip, matching the repo's script-based convention.
 
 Run:
-    .venv-mcpmv46/bin/python tests/test_band_config.py
+    .venv-augury/bin/python tests/test_band_config.py
 """
 from __future__ import annotations
 

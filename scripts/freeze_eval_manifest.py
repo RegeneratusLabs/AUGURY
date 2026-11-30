@@ -303,6 +303,11 @@ def build() -> dict:
                 if (ROOT / "data/vision/canonical_map.json").is_file() else None,
                 "database-merged.json": sha256(ROOT / "data/research/database-merged.json")
                 if (ROOT / "data/research/database-merged.json").is_file() else None,
+                # The split decides which photographs are held out. If it can
+                # change without this manifest noticing, the frozen contract is
+                # decorative — so its hash is part of the contract.
+                "local_split.json": sha256(ROOT / "data/vision/local_split.json")
+                if (ROOT / "data/vision/local_split.json").is_file() else None,
             },
         },
     }
@@ -313,11 +318,9 @@ def check(expected: dict) -> list[str]:
     actual = build()
     problems = []
     for key in ("training_exclusions", "field_photos", "out_of_scope_prompts",
-                "adversarial_cases"):
+                "adversarial_cases", "inputs"):
         if actual[key] != expected.get(key):
             problems.append(f"{key} changed since the manifest was frozen")
-    if actual["inputs"]["hashes"] != expected.get("inputs", {}).get("hashes"):
-        problems.append("an input file changed since the manifest was frozen")
     return problems
 
 

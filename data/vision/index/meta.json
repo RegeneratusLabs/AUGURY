@@ -1,0 +1,116 @@
+{
+ "version": 2,
+ "backend": "dinov2-base",
+ "vectors": 1769,
+ "dim": 384,
+ "species": 175,
+ "canonical_merged": 21,
+ "transform": {
+  "pca": true,
+  "pca_file": "pca_whiten.npz",
+  "dim": 384,
+  "whiten": 0.5,
+  "fitted_on": "gallery of data/vision/local_split.json (1,769 unique images), refit by scripts/vision/fit_pca.py; NOT the committed data/vision/pca_whiten.npz, which was fit on the deleted 111k gallery"
+ },
+ "gallery": {
+  "images_on_disk": 2244,
+  "unique_images": 2124,
+  "duplicate_groups": 112,
+  "redundant_copies": 120,
+  "species_dirs": 187,
+  "empty_species_dirs": [
+   "xanthium occidentale"
+  ],
+  "source": "re-pulled subset under data/vision/images; the 111k gallery is gone"
+ },
+ "split": {
+  "file": "data/vision/local_split.json",
+  "seed": 20261130,
+  "species": 175,
+  "gallery": 1769,
+  "queries": 350,
+  "dedup": "content hash: a photograph filed under two alias dirs is one unit, never split across gallery and queries",
+  "quarantined_groups": 5,
+  "leak_check": "enforced by scripts/build_local_split.py; 0 content hashes on both sides"
+ },
+ "measurement": {
+  "how": "PhotoID(index_dir='data/vision/index') loaded from disk; identify(k=3) + verdict()",
+  "queries": 350,
+  "top1": 0.7771,
+  "top3": 0.8943,
+  "top1_ci95": [
+   0.7307,
+   0.8176
+  ],
+  "bands_out_of_sample": {
+   "calibration_queries": 174,
+   "validation_queries": 176,
+   "calibration_species": 87,
+   "auto": {
+    "chosen_on_calibration": {
+     "threshold": 0.62,
+     "n": 88,
+     "coverage": 0.5057,
+     "precision": 0.9659,
+     "precision_ci95": [
+      0.9045,
+      0.9883
+     ]
+    },
+    "measured_on_validation": {
+     "threshold": 0.62,
+     "n": 87,
+     "coverage": 0.4943,
+     "precision": 0.9655,
+     "precision_ci95": [
+      0.9035,
+      0.9882
+     ]
+    }
+   },
+   "confirm": {
+    "chosen_on_calibration": {
+     "threshold": 0.37,
+     "n": 162,
+     "coverage": 0.931,
+     "precision": 0.8519,
+     "precision_ci95": [
+      0.789,
+      0.8984
+     ]
+    },
+    "measured_on_validation": {
+     "threshold": 0.37,
+     "n": 165,
+     "coverage": 0.9375,
+     "precision": 0.7879,
+     "precision_ci95": [
+      0.7193,
+      0.8433
+     ]
+    }
+   }
+  },
+  "field_photos": {
+   "how": "30 third-party photographs (20 target species + 10 controls), in no split, never in the gallery",
+   "top1": "12/20",
+   "top3": "16/20",
+   "verdicts_positive": {
+    "auto": 8,
+    "confirm": 5,
+    "unknown": 7
+   },
+   "verdicts_control": {
+    "unknown": 9,
+    "auto": 1
+   },
+   "control_false_accept": "control-eucalypt -> eucalyptus camaldulensis at 0.848 (auto). The eucalypt IS a library species, so retrieval was correct: this is a control-set error and a product gap, not a retrieval error. There is no weed/not-weed gate, so any library species photographed gets a soil reading."
+  }
+ },
+ "notes": "Local index over the re-pulled gallery. Not comparable to index-v2/index-v3 (13,358/16,580 vectors over the deleted gallery). Rebuild: scripts/build_local_split.py -> cache_embeddings.py -> fit_pca.py -> build_index_v2.py -> eval_index.py",
+ "caveats": [
+  "thin gallery: 12 files/species; the top-1 figure will move when P1 re-pulls to 30/species",
+  "queries are random, not diversity-aware: iNaturalist burst uploads mean some queries are near-duplicates of gallery images, which still inflates the number somewhat",
+  "the auto band's out-of-sample estimate (96.6%) rests on 87 validation queries"
+ ]
+}

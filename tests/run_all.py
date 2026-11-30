@@ -9,7 +9,7 @@ as separate processes because this host cannot hold the encoder and the GGUF
 resident at once (~5 GB free RAM).
 
 Run:
-    .venv-mcpmv46/bin/python tests/run_all.py
+    .venv-augury/bin/python tests/run_all.py
 """
 from __future__ import annotations
 

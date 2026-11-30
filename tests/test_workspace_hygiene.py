@@ -27,7 +27,7 @@ they record the machine the independent test actually ran on, which is provenanc
 not leakage.
 
 Pure and offline. Run:
-    .venv-mcpmv46/bin/python tests/test_workspace_hygiene.py
+    .venv-augury/bin/python tests/test_workspace_hygiene.py
 """
 from __future__ import annotations
 

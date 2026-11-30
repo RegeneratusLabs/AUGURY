@@ -17,7 +17,7 @@ same class of mistake cannot recur. Deterministic and offline: the funnel runs i
 template mode (no GGUF), so no model weights or network are needed.
 
 Run:
-    .venv-mcpmv46/bin/python tests/test_funnel_behaviour.py
+    .venv-augury/bin/python tests/test_funnel_behaviour.py
 """
 from __future__ import annotations
 

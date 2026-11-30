@@ -15,7 +15,7 @@ The rule under test: a licence is either *recovered from corroborating evidence*
 `requires_verification`. It is never guessed.
 
 Pure and offline. Run:
-    .venv-mcpmv46/bin/python tests/test_sidecars.py
+    .venv-augury/bin/python tests/test_sidecars.py
 """
 from __future__ import annotations
 

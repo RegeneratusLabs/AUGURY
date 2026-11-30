@@ -49,7 +49,7 @@ recall against. The current artifact is kept because the audit is still useful f
 *review*, and because the negative result is worth recording.
 
 To reproduce the measurement:
-    .venv-mcpmv46/bin/python scripts/claim_verify.py --audit data/thirdparty/results-text.jsonl
+    .venv-augury/bin/python scripts/claim_verify.py --audit data/thirdparty/results-text.jsonl
 
 Usage (diagnostic):
     from claim_verify import verify_direction

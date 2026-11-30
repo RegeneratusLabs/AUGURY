@@ -16,7 +16,7 @@ These tests exist to guarantee the *negative result stays honest*:
      changes behaviour has to update the number deliberately.
 
 Pure and offline. Run:
-    .venv-mcpmv46/bin/python tests/test_claim_verify.py
+    .venv-augury/bin/python tests/test_claim_verify.py
 """
 from __future__ import annotations
 

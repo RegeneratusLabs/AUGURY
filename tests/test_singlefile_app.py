@@ -21,7 +21,7 @@ The JavaScript core (search, region policy, rendering) is covered by
 is available — the app's own half is not re-implemented here.
 
 Run:
-    .venv-mcpmv46/bin/python tests/test_singlefile_app.py
+    .venv-augury/bin/python tests/test_singlefile_app.py
 """
 from __future__ import annotations
 

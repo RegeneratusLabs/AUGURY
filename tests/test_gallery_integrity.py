@@ -23,7 +23,7 @@ taxa-cache entries. These tests keep both the data and the rule honest.
 Pure and offline — no API calls, so this runs anywhere.
 
 Run:
-    .venv-mcpmv46/bin/python tests/test_gallery_integrity.py
+    .venv-augury/bin/python tests/test_gallery_integrity.py
 """
 from __future__ import annotations
 

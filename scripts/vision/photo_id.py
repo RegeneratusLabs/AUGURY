@@ -20,6 +20,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import faiss
@@ -27,6 +28,21 @@ import numpy as np
 import torch
 from PIL import Image
 from transformers import AutoModel, AutoProcessor
+
+# Encoder weights are re-downloadable but ~350 MB, and this repo keeps a local
+# copy at .cache-hf/ (gitignored) because the machine is often offline. Without
+# this, `PhotoID(...)` fails with LocalEntryNotFoundError while the docstring
+# above promises it just works. An explicit HF_HOME still wins; the repo cache is
+# only used when it actually holds the snapshot.
+_REPO_HF_HUB = Path(__file__).resolve().parent.parent.parent / ".cache-hf" / "hub"
+
+
+def _encoder_cache_dir() -> str | None:
+    if os.environ.get("HF_HOME"):
+        return None                      # let transformers resolve it as usual
+    if (_REPO_HF_HUB / "models--facebook--dinov2-base").is_dir():
+        return str(_REPO_HF_HUB)
+    return None
 
 # Legacy constants, used when no calibration file is present (the v1 index, whose
 # raw-cosine score distribution these were originally picked for).
@@ -91,8 +107,13 @@ class PhotoID:
         self.keys = json.loads((self.index_dir / "keys.json").read_text())
         # every label this index can actually return — the anchor for canonical()
         self.known = set(self.keys)
-        self.encoder = AutoModel.from_pretrained("facebook/dinov2-base").to(self.device).eval()
-        self.processor = AutoProcessor.from_pretrained("facebook/dinov2-base")
+        cache = _encoder_cache_dir()
+        # local_files_only when reading the repo cache: this host is frequently
+        # offline, and a cache hit must not turn into a network round-trip.
+        encoder_kwargs = {"cache_dir": cache, "local_files_only": True} if cache else {}
+        self.encoder = AutoModel.from_pretrained(
+            "facebook/dinov2-base", **encoder_kwargs).to(self.device).eval()
+        self.processor = AutoProcessor.from_pretrained("facebook/dinov2-base", **encoder_kwargs)
 
         self.alias = {}
         if Path(alias_map).exists():

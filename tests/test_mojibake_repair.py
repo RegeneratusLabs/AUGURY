@@ -18,7 +18,7 @@ move, and it silently destroys every URL in the database
 `repair_mojibake.py` did exactly that. These tests pin the URL-safety property.
 
 Pure and offline. Run:
-    .venv-mcpmv46/bin/python tests/test_mojibake_repair.py
+    .venv-augury/bin/python tests/test_mojibake_repair.py
 """
 from __future__ import annotations
 

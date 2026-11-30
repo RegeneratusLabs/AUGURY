@@ -1,0 +1,85 @@
+{
+ "queries": 350,
+ "top1": 0.7771,
+ "targets": {
+  "auto": 0.95,
+  "confirm": 0.85
+ },
+ "auto_conf": 0.62,
+ "confirm_conf": 0.37,
+ "reachable": true,
+ "bands_in_sample_all_queries": {
+  "auto": {
+   "threshold": 0.61,
+   "n": 182,
+   "coverage": 0.52,
+   "precision": 0.9505,
+   "precision_ci95": [
+    0.9087,
+    0.9738
+   ]
+  },
+  "confirm": {
+   "threshold": 0.43,
+   "n": 296,
+   "coverage": 0.8457,
+   "precision": 0.8547,
+   "precision_ci95": [
+    0.81,
+    0.8903
+   ]
+  }
+ },
+ "out_of_sample": {
+  "calibration_queries": 174,
+  "validation_queries": 176,
+  "calibration_species": 87,
+  "auto": {
+   "chosen_on_calibration": {
+    "threshold": 0.62,
+    "n": 88,
+    "coverage": 0.5057,
+    "precision": 0.9659,
+    "precision_ci95": [
+     0.9045,
+     0.9883
+    ]
+   },
+   "measured_on_validation": {
+    "threshold": 0.62,
+    "n": 87,
+    "coverage": 0.4943,
+    "precision": 0.9655,
+    "precision_ci95": [
+     0.9035,
+     0.9882
+    ]
+   }
+  },
+  "confirm": {
+   "chosen_on_calibration": {
+    "threshold": 0.37,
+    "n": 162,
+    "coverage": 0.931,
+    "precision": 0.8519,
+    "precision_ci95": [
+     0.789,
+     0.8984
+    ]
+   },
+   "measured_on_validation": {
+    "threshold": 0.37,
+    "n": 165,
+    "coverage": 0.9375,
+    "precision": 0.7879,
+    "precision_ci95": [
+     0.7193,
+     0.8433
+    ]
+   }
+  }
+ },
+ "method": "scripts/vision/eval_index.py (content-deduplicated split)",
+ "source": "eval/runtime_eval.json",
+ "note": "auto_conf/confirm_conf are the thresholds chosen on the calibration half; out_of_sample.measured_on_validation is what they actually achieved on the other half"
+}

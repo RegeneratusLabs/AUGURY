@@ -20,7 +20,7 @@ Pure: no encoder, no model weights, no network. Stdlib only — this venv has no
 pytest and no pip, matching the repo's existing script-based convention.
 
 Run:
-    .venv-mcpmv46/bin/python tests/test_label_registry.py
+    .venv-augury/bin/python tests/test_label_registry.py
 """
 from __future__ import annotations
 

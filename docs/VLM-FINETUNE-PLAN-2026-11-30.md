@@ -17,7 +17,7 @@ what retrieval and the database hand it, says it plainly, and keeps talking
 without leaving that ground.
 
 - **Retrieval keeps naming the species.** DINOv2-base + kNN, measured today at
-  78.3% top-1 / 88.8% top-3 on a 374-query held-out set.
+  77.71% top-1 / 89.43% top-3 on a content-deduplicated, held-out query set.
 - **`database-merged.json` keeps holding the facts.** 2,256 species.
 - **MiniCPM-V 4.7 1B takes the layer that has never worked**: the voice and the
   conversation. Apache-2.0, on-device, already the GGUF in `models/`.
@@ -138,27 +138,51 @@ installed, and the venv named in `tests/run_all.py` was gone. Two tests failed.
 | Item | Result |
 |---|---|
 | Venv | `.venv-augury` — torch 2.15 CPU, transformers 5.24, faiss-cpu 1.16 |
-| Gallery | 188 dirs, 2,244 jpg (187 × 12; `xanthium occidentale` empty) |
-| Split | `data/vision/local_split.json` — 187 species, 1,870 gallery / 374 queries, seed 20261128 |
-| Index | `data/vision/index/` — 1,870 vectors × 384 dims, 175 canonical labels |
-| Top-1 / top-3 | **78.34% / 88.77%** (runtime, `PhotoID` from disk) |
-| PCA | refit on this gallery beat raw 768-d (77.01%) by +1.3 pp; **not significant** (McNemar p=0.36) |
-| Bands | auto 0.60 → 95.2% precision / 55.3% coverage; confirm band 0.45–0.60 → 66.7% |
-| Tests | **11/11 files pass** (`.venv-augury/bin/python tests/run_all.py`) |
-| Eval contract | `data/training/eval/manifest.json` — 38 species excluded, 60 refusal prompts, 30 field photos hashed, 3 adversarial cases |
+| Gallery | 188 dirs, 2,244 files, **2,124 unique photographs** (112 duplicate groups, 120 copies) |
+| Split | `data/vision/local_split.json` — 187 dirs, **1,769 gallery / 350 queries**, content-deduplicated, 5 label-conflict groups quarantined |
+| Index | `data/vision/index/` — **1,769 vectors × 384 dims**, 175 canonical labels |
+| Top-1 / top-3 | **77.71% / 89.43%** (272/350, 95% CI 73.1–81.8), runtime path from disk |
+| Bands, out of sample | auto 0.62 → **96.6%** precision at 49.4% coverage (n=87); confirm 0.37 → 78.8%, **below** its 85% target |
+| Field photos (never seen) | **12/20 top-1, 16/20 top-3**; 9/10 controls refused |
+| Tests | **12/12 files pass** (`.venv-augury/bin/python tests/run_all.py`) |
+| Eval contract | 38 species excluded, 60 refusal prompts, 30 field photos hashed, 3 adversarial cases, **split hash included** |
+
+### The leak that was caught, and why it is written down
+
+The first split was drawn per directory. Because the puller filed some
+photographs under two alias keys (`barley grass/` and `hordeum leporinum/` hold
+the same 309,518 bytes), **30 of 374 "held-out" queries were the same file as a
+gallery image under another name**, and they scored top-1 at similarity 1.000.
+That inflated top-1 from 76.45% to 78.34% and pushed the auto band's precision up
+with it.
+
+This is the second time this project has been burned by a self-match — the
+earlier 97.9% figure died the same way. So the fix is structural, not a number
+tweak: `scripts/build_local_split.py` hashes every image, collapses duplicates to
+one representative, and **refuses to write a split with any content hash on both
+sides**. `tests/test_local_split.py` re-derives the hashes and asserts the
+refusal holds in the committed artefact.
+
+### A product gap the field photos exposed
+
+`control-eucalypt` was accepted as *Eucalyptus camaldulensis* at 0.848 — the auto
+band. Retrieval was right: the eucalypt is a library species. The error was the
+control's: it assumed "not a weed" meant "not identifiable". There is **no
+weed/not-weed gate**, so photographing a gum tree yields a confident soil
+reading. This belongs in the conversation layer's refusal lanes (P1) and in the
+model card's limitations (P5).
 
 ### Caveats that must travel with those numbers
 
-1. **Thin gallery.** 12 images/species; not comparable to the historical 82.4%
-   over the deleted 111k gallery (1,870 vectors vs 16,580).
-2. **Bands are in-sample.** Thresholds were selected on the same 374 queries they
-   are reported on, so 95.2% is optimistic. P1 must calibrate on one half and
-   report on the other; until then treat the auto band as unproven.
-3. **Burst uploads.** The split is random, not diversity-aware, so some queries
-   are near-duplicates of gallery images. This inflates every number above.
-4. **PCA choice is a tiebreak, not evidence** (p=0.36).
-5. **`au_split.json` is dead** (17,424 of its 17,500 images are gone; 76 remain).
-   It is left in place as history and must not be used for measurement.
+1. **Thin gallery.** 12 files/species. The figure will move when P1 re-pulls to
+   30/species; do not treat 77.71% as a stable product number.
+2. **Burst uploads.** The split is random, not diversity-aware, so some queries
+   remain near-duplicates of gallery images. Exact duplicates are now impossible;
+   near-duplicates still flatter the number somewhat.
+3. **The auto band rests on 87 validation queries** (95% CI 90.4–98.8%). It is
+   the one band that asserts, so it needs a larger validation set in P3.
+4. **`au_split.json` is dead** (17,424 of its 17,500 images are gone; 76 remain).
+   Left in place as history; it must not be used for measurement.
 
 ---
 
