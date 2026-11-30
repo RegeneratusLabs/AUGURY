@@ -101,12 +101,14 @@ def test_queries_are_bounded_per_species():
 
 def test_quarantined_groups_are_not_queries():
     """A photograph whose copies disagree about the species has no trustworthy
-    label, so it may sit in the gallery but must never be scored."""
+    label, so it is excluded from the split entirely — not scored, and not put
+    in the gallery where its label would be trusted by the retriever."""
     doc = _split()
-    query_files = set(_rels(doc, "queries"))
+    listed = set(_rels(doc, "gallery")) | set(_rels(doc, "queries"))
     for q in doc["content"]["quarantined"]:
-        assert not (set(q["files"]) & query_files), (
-            f"quarantined label-conflict photo used as a query: {q['files']}"
+        leaked = set(q["files"]) & listed
+        assert not leaked, (
+            f"quarantined label-conflict photo appears in the split: {sorted(leaked)}"
         )
         assert len(q["canonical_labels"]) > 1
 
@@ -118,6 +120,11 @@ def test_counts_match_the_lists():
     assert c["queries"] == len(_rels(doc, "queries")), "counts.queries disagrees with the lists"
     assert c["content_hashes_in_both"] == 0
     assert c["unique_images"] == c["files_on_disk"] - c["redundant_copies"]
+    # every unique photograph is accounted for exactly once
+    assert c["unique_images"] == c["gallery"] + c["queries"] + c["quarantined_images"], (
+        f"{c['unique_images']} unique images but {c['gallery']} + {c['queries']} + "
+        f"{c['quarantined_images']} accounted for"
+    )
 
 
 def test_split_is_hashed_into_the_eval_contract():

@@ -3199,6 +3199,7 @@
   "duplicate_groups": 112,
   "redundant_copies": 120,
   "quarantined_groups": 5,
+  "quarantined_images": 5,
   "content_hashes_in_both": 0
  },
  "content": {
@@ -3671,7 +3672,7 @@
      "cirsium arvense",
      "cirsium vulgare"
     ],
-    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so this photograph may sit in the gallery but may never be a query"
+    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so the photograph is excluded from the split entirely (neither gallery nor query)"
    },
    {
     "sha256": "b8b1e008b2da06267c06bf3efc395c8cfe630b06d286ed9c50ed37fd08c3e28e",
@@ -3683,7 +3684,7 @@
      "cirsium arvense",
      "cirsium vulgare"
     ],
-    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so this photograph may sit in the gallery but may never be a query"
+    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so the photograph is excluded from the split entirely (neither gallery nor query)"
    },
    {
     "sha256": "dade28facf82c904a393a0d66bb73940c81657fbfffbdbd9137deada241460db",
@@ -3695,7 +3696,7 @@
      "cirsium arvense",
      "cirsium vulgare"
     ],
-    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so this photograph may sit in the gallery but may never be a query"
+    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so the photograph is excluded from the split entirely (neither gallery nor query)"
    },
    {
     "sha256": "45d5552d8e32ffbb74a27475d15f2ed51e40f6ea44fc1660d62902c2430bc091",
@@ -3707,7 +3708,7 @@
      "cirsium arvense",
      "cirsium vulgare"
     ],
-    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so this photograph may sit in the gallery but may never be a query"
+    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so the photograph is excluded from the split entirely (neither gallery nor query)"
    },
    {
     "sha256": "ee00b824fdb13fd44a6ca79b327ec6be335d919a26be1ac4c52713c878f46a3e",
@@ -3719,7 +3720,7 @@
      "cirsium arvense",
      "cirsium vulgare"
     ],
-    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so this photograph may sit in the gallery but may never be a query"
+    "why": "copies filed under directories that canonicalise to different species; the true label is unknown, so the photograph is excluded from the split entirely (neither gallery nor query)"
    }
   ]
  }

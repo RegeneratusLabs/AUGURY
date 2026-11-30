@@ -17,7 +17,7 @@ Behaviour:
     indicator text (they are preserved in provenance instead)
 
 Usage:
-  .venv-mcpmv46/bin/python scripts/merge_research_indicators.py \
+  .venv-augury/bin/python scripts/merge_research_indicators.py \
       data/research/soil_indicators_10_species.json [--dry-run]
 """
 from __future__ import annotations

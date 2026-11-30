@@ -23,8 +23,9 @@ Two smaller honesty rules
 -------------------------
 * A duplicate group whose copies disagree about the canonical species (a genus
   bucket merged into a species, e.g. `cirsium spp` → `cirsium vulgare` alongside
-  `cirsium arvense`) is **quarantined from evaluation**. The true label is
-  unknown, so such a photograph may sit in the gallery but may never be a query.
+  `cirsium arvense`) is **quarantined**: excluded from the split entirely, so it
+  is neither gallery nor query. The true label is unknown, and putting it in the
+  gallery would hand the retriever an image whose label we do not trust.
 * Queries are chosen per *canonical* species, so alias directories share one
   quota rather than each getting their own.
 
@@ -118,8 +119,8 @@ def main() -> int:
                 "files": [f"{k}/{p.name}" for k, p in members],
                 "canonical_labels": sorted(labels),
                 "why": ("copies filed under directories that canonicalise to different "
-                        "species; the true label is unknown, so this photograph may sit "
-                        "in the gallery but may never be a query"),
+                        "species; the true label is unknown, so the photograph is "
+                        "excluded from the split entirely (neither gallery nor query)"),
             })
             continue
         key, path = sorted(members, key=lambda kp: (kp[0], kp[1].name))[0]
@@ -166,6 +167,16 @@ def main() -> int:
               file=sys.stderr)
         return 3
 
+    # Every unique photograph must be accounted for exactly once: in the
+    # gallery, in the queries, or quarantined. If these do not add up, the
+    # recorded provenance is wrong even when the split itself is fine.
+    accounted = n_g + n_q + len(quarantined)
+    if accounted != len(by_hash):
+        print(f"REFUSING: {len(by_hash)} unique images but {n_g} gallery + {n_q} "
+              f"queries + {len(quarantined)} quarantined = {accounted}",
+              file=sys.stderr)
+        return 4
+
     doc = {
         "seed": args.seed,
         "images_dir": str(images_dir.relative_to(ROOT)) if images_dir.is_relative_to(ROOT)
@@ -184,6 +195,7 @@ def main() -> int:
             "duplicate_groups": len(duplicate_groups),
             "redundant_copies": total_files - len(by_hash),
             "quarantined_groups": len(quarantined),
+            "quarantined_images": len(quarantined),
             "content_hashes_in_both": 0,
         },
         "content": {
@@ -205,7 +217,7 @@ def main() -> int:
     print(f"  unique images      : {c['unique_images']} "
           f"({c['duplicate_groups']} duplicate groups, {c['redundant_copies']} copies)")
     print(f"  gallery / queries  : {c['gallery']} / {c['queries']}")
-    print(f"  quarantined groups : {c['quarantined_groups']} (label conflict — gallery only)")
+    print(f"  quarantined groups : {c['quarantined_groups']} (label conflict — excluded from the split)")
     print(f"  content in both    : {c['content_hashes_in_both']} (enforced)")
     return 0
 

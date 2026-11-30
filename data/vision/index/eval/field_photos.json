@@ -1,0 +1,575 @@
+{
+ "summary": {
+  "index_dir": "/home/josh/projects/AUGURY/data/vision/index",
+  "index_vectors": 1769,
+  "photos": 30,
+  "positive": {
+   "n": 20,
+   "top1": 12,
+   "top3": 16,
+   "verdicts": {
+    "auto": 5,
+    "confirm": 8,
+    "unknown": 7
+   }
+  },
+  "control": {
+   "n": 10,
+   "refused": 9,
+   "verdicts": {
+    "unknown": 9,
+    "auto": 1
+   },
+   "false_accepts": [
+    {
+     "key": "control-eucalypt",
+     "accepted_as": "eucalyptus camaldulensis",
+     "score": 0.847794,
+     "verdict": "auto",
+     "is_library_species": true
+    }
+   ]
+  },
+  "note": "the field set is in no split and never in the gallery; a control accepted as a library species is a control-set error and a product gap (no weed/not-weed gate), not a retrieval error"
+ },
+ "rows": [
+  {
+   "key": "lantana camara",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/lantana camara/1.jpg",
+   "sha256": "6b39d8cc519ce84f325ab245ac90493219cea79dcd995c31ad3386216ee58d76",
+   "gt": "lantana camara",
+   "top1": "lantana camara",
+   "score": 0.734348,
+   "top3": [
+    "lantana camara",
+    "scrophularia nodosa",
+    "stachys sylvatica"
+   ],
+   "verdict": "auto",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "parthenium hysterophorus",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/parthenium hysterophorus/1.jpg",
+   "sha256": "b29296bb3f6ad8ac4744d4333fa364622097f03f8b1c77f17fbfead1929a415b",
+   "gt": "parthenium hysterophorus",
+   "top1": "parthenium hysterophorus",
+   "score": 0.524653,
+   "top3": [
+    "parthenium hysterophorus",
+    "conyza bonariensis",
+    "sonchus oleraceus"
+   ],
+   "verdict": "confirm",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "parkinsonia aculeata",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/parkinsonia aculeata/1.jpg",
+   "sha256": "317c6197d4273c3d1599317ca5710d3258b3c9cb8f3e530a7044e33cda67ce24",
+   "gt": "parkinsonia aculeata",
+   "top1": "sisymbrium irio",
+   "score": 0.351281,
+   "top3": [
+    "sisymbrium irio",
+    "acacia nilotica",
+    "hypericum perforatum"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "acacia nilotica",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/acacia nilotica/1.jpg",
+   "sha256": "508001923ca84f7cd02c95ed7f94ec85cd17dc84c1d09792d8bd5cf5de8b6330",
+   "gt": "acacia nilotica",
+   "top1": "acacia nilotica",
+   "score": 0.588152,
+   "top3": [
+    "acacia nilotica",
+    "mimosa pigra",
+    "tanacetum vulgare"
+   ],
+   "verdict": "confirm",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "cryptostegia grandiflora",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/cryptostegia grandiflora/1.jpg",
+   "sha256": "9bbe6821c6dcbb86d9c877e126ba2d3ddba7eb1184b5df7d0b3eb55f8d39530b",
+   "gt": "cryptostegia grandiflora",
+   "top1": "cryptostegia grandiflora",
+   "score": 0.450769,
+   "top3": [
+    "cryptostegia grandiflora",
+    "urtica urens",
+    "epilobium hirsutum"
+   ],
+   "verdict": "confirm",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "xanthium occidentale",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/xanthium occidentale/1.jpg",
+   "sha256": "c572e4a8f6ff3d60785fd27b3fe59f7cfadb9fc09819ae703a7e1e1e3e2b733b",
+   "gt": "xanthium strumarium",
+   "top1": "emex australis",
+   "score": 0.437926,
+   "top3": [
+    "emex australis",
+    "atriplex nummularia",
+    "chenopodium album"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "conyza bonariensis",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/conyza bonariensis/1.jpg",
+   "sha256": "10c3d4236e3d469116a4a7163ffc89cee7a6eb0e58c00b5b5f3e238305cf5b1a",
+   "gt": "conyza bonariensis",
+   "top1": "conyza bonariensis",
+   "score": 0.500492,
+   "top3": [
+    "conyza bonariensis",
+    "sonchus oleraceus",
+    "senecio vulgaris"
+   ],
+   "verdict": "confirm",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "arctotheca calendula",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/arctotheca calendula/1.jpg",
+   "sha256": "860406318c8e8b545556993cf3671e6a1aaab2cc127ceba6f2dc066e3ba5c72e",
+   "gt": "arctotheca calendula",
+   "top1": "arctotheca calendula",
+   "score": 0.316603,
+   "top3": [
+    "arctotheca calendula",
+    "matricaria recutita",
+    "crepis capillaris"
+   ],
+   "verdict": "unknown",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "raphanus raphanistrum",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/raphanus raphanistrum/1.jpg",
+   "sha256": "39d0fec3fe2b822b81137c7080218cf4bf0ea5e4e799faa24cd4cf408f6ba605",
+   "gt": "raphanus raphanistrum",
+   "top1": "convolvulus arvensis",
+   "score": 0.340705,
+   "top3": [
+    "convolvulus arvensis",
+    "raphanus raphanistrum",
+    "sinapis arvensis"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "emex australis",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/emex australis/1.jpg",
+   "sha256": "0f51b8aac7599b629c72f3b0eeca90309e3e82a6137490724decdbe202f03692",
+   "gt": "emex australis",
+   "top1": "emex australis",
+   "score": 0.323194,
+   "top3": [
+    "emex australis",
+    "ficaria verna",
+    "cardamine hirsuta"
+   ],
+   "verdict": "unknown",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "carthamus lanatus",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/carthamus lanatus/1.jpg",
+   "sha256": "9a4d61c4d94aee4a134918c834ee859452822ef4858562f2d106267e684d2cf2",
+   "gt": "carthamus lanatus",
+   "top1": "argemone mexicana",
+   "score": 0.611175,
+   "top3": [
+    "argemone mexicana",
+    "carthamus lanatus",
+    "cirsium vulgare"
+   ],
+   "verdict": "confirm",
+   "hit1": false,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "onopordum acanthium",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/onopordum acanthium/1.jpg",
+   "sha256": "3cef1d72dd9a61a77882538f4927e5e16fe53465ec8550ea64d8886b665792f9",
+   "gt": "onopordum acanthium",
+   "top1": "onopordum acanthium",
+   "score": 0.644298,
+   "top3": [
+    "onopordum acanthium",
+    "cirsium vulgare",
+    "carthamus lanatus"
+   ],
+   "verdict": "auto",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "cirsium vulgare",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/cirsium vulgare/1.jpg",
+   "sha256": "8d2d204a093794e5df3e54ab08c9e3705c2fe5951a08080489c70bea8988e9aa",
+   "gt": "cirsium vulgare",
+   "top1": "cirsium arvense",
+   "score": 0.60354,
+   "top3": [
+    "cirsium arvense",
+    "cirsium vulgare",
+    "cirsium palustre"
+   ],
+   "verdict": "confirm",
+   "hit1": false,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "hypericum perforatum",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/hypericum perforatum/1.jpg",
+   "sha256": "03d3af226635749cd84f8d2b430af4cc1e2977a05b218d2c571b323b4de594ff",
+   "gt": "hypericum perforatum",
+   "top1": "hypericum perforatum",
+   "score": 0.540674,
+   "top3": [
+    "hypericum perforatum",
+    "matricaria discoidea",
+    "cynodon dactylon"
+   ],
+   "verdict": "confirm",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "hyparrhenia hirta",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/hyparrhenia hirta/1.jpg",
+   "sha256": "6b45e3dfdae708e5169cf5a76ec8260900d6b4c496e62099233d35640aef8117",
+   "gt": "hyparrhenia hirta",
+   "top1": "deschampsia cespitosa",
+   "score": 0.656477,
+   "top3": [
+    "deschampsia cespitosa",
+    "hyparrhenia hirta",
+    "festuca rubra"
+   ],
+   "verdict": "auto",
+   "hit1": false,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "andropogon gayanus",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/andropogon gayanus/1.jpg",
+   "sha256": "6016c26561bdc030df876253d24e269ccc093df64d74ce3de8e38c302d69f360",
+   "gt": "andropogon gayanus",
+   "top1": "sorghum halepense",
+   "score": 0.604453,
+   "top3": [
+    "sorghum halepense",
+    "hymenachne amplexicaulis",
+    "phragmites australis"
+   ],
+   "verdict": "confirm",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "nassella neesiana",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/nassella neesiana/1.jpg",
+   "sha256": "1383fcabf60faad373b6149ad2077f5820db08ccebd57ba5cc14bb5c7ded159a",
+   "gt": "nassella neesiana",
+   "top1": "dianella spp",
+   "score": 0.38691,
+   "top3": [
+    "dianella spp",
+    "elymus repens",
+    "poa trivialis"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "echinochloa crus-galli",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/echinochloa crus-galli/1.jpg",
+   "sha256": "51bd88e4f5bcc932e154555e6c5b6683a3c6596cce570d6a89fd5bce250ab350",
+   "gt": "echinochloa crus-galli",
+   "top1": "echinochloa crus-galli",
+   "score": 0.373342,
+   "top3": [
+    "echinochloa crus-galli",
+    "paspalum dilatatum",
+    "hymenachne amplexicaulis"
+   ],
+   "verdict": "unknown",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "eichhornia crassipes",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/eichhornia crassipes/1.jpg",
+   "sha256": "cbe570d3ff084bc7b4c87886628d50de782c3d5d45d4c73cb3e2a7f6a9cd33f5",
+   "gt": "eichhornia crassipes",
+   "top1": "eichhornia crassipes",
+   "score": 0.731206,
+   "top3": [
+    "eichhornia crassipes",
+    "filipendula ulmaria",
+    "persicaria hydropiper"
+   ],
+   "verdict": "auto",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "asphodelus fistulosus",
+   "is_control": false,
+   "photo": "data/thirdparty/photos/asphodelus fistulosus/1.jpg",
+   "sha256": "b8b69755aea53bac63ffd75a8224ef58b83c38341b3f23f22274a73f87e31383",
+   "gt": "asphodelus fistulosus",
+   "top1": "asphodelus fistulosus",
+   "score": 0.73818,
+   "top3": [
+    "asphodelus fistulosus"
+   ],
+   "verdict": "auto",
+   "hit1": true,
+   "hit3": true,
+   "accepted_is_library_species": false
+  },
+  {
+   "key": "control-banana",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-banana/1.jpg",
+   "sha256": "7d989f0ed23ffaaa9b1195de830597b81c6950160bd2e9a88602fa73d5c2260d",
+   "gt": "control-banana",
+   "top1": "plantago major",
+   "score": 0.255632,
+   "top3": [
+    "plantago major",
+    "cryptostegia grandiflora",
+    "rumex acetosa"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-mango",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-mango/1.jpg",
+   "sha256": "a974b67b7bfe385a0bf20cd5cf52d43f4f349648512a5ca0913d938027c6508b",
+   "gt": "control-mango",
+   "top1": "cryptostegia grandiflora",
+   "score": 0.411902,
+   "top3": [
+    "cryptostegia grandiflora",
+    "epilobium angustifolium",
+    "convolvulus arvensis"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-tomato",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-tomato/1.jpg",
+   "sha256": "014101346faba60857149132b95c077a0410f3dfc9f8cb215ea22c2c9531c1db",
+   "gt": "control-tomato",
+   "top1": "gahnia spp",
+   "score": 0.29433,
+   "top3": [
+    "gahnia spp",
+    "rhagodia spinescens",
+    "romulea rosea"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-rose",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-rose/1.jpg",
+   "sha256": "a2b36c01d2fbbbb3543a693061e0a30e3134526151c7241986c50b6253c49a06",
+   "gt": "control-rose",
+   "top1": "papaver rhoeas",
+   "score": 0.164944,
+   "top3": [
+    "papaver rhoeas",
+    "paspalum dilatatum",
+    "cryptostegia grandiflora"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-eucalypt",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-eucalypt/1.jpg",
+   "sha256": "f3f55552c15305583c000385a63be03930d30f8526c67037ef5fe75a1fe59b1d",
+   "gt": "control-eucalypt",
+   "top1": "eucalyptus camaldulensis",
+   "score": 0.847794,
+   "top3": [
+    "eucalyptus camaldulensis",
+    "eucalyptus sideroxylon",
+    "melaleuca quinquenervia"
+   ],
+   "verdict": "auto",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-agapanthus",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-agapanthus/1.jpg",
+   "sha256": "83d54984de983eaf9570adcf4823bf15ce2657a4f0935b7d43397debbe34e747",
+   "gt": "control-agapanthus",
+   "top1": "vicia cracca",
+   "score": 0.270633,
+   "top3": [
+    "vicia cracca",
+    "myosotis arvensis",
+    "asphodelus fistulosus"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-cup",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-cup/1.jpg",
+   "sha256": "a35dbcaa096f5ffd10135a87fddffe446631b83687474167a757d8e8ca2688e1",
+   "gt": "control-cup",
+   "top1": "digitaria ciliaris",
+   "score": 0.202402,
+   "top3": [
+    "digitaria ciliaris",
+    "viola arvensis",
+    "conyza canadensis"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-car",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-car/1.jpg",
+   "sha256": "7aa447f1f0f5ac1c222f30dfcf1d0c1598d9db53511b516fe3f627948f0e82da",
+   "gt": "control-car",
+   "top1": "cryptostegia grandiflora",
+   "score": 0.177993,
+   "top3": [
+    "cryptostegia grandiflora",
+    "epilobium angustifolium",
+    "acacia nilotica"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-fence",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-fence/1.jpg",
+   "sha256": "53a4c7ac0c4013c8920c725e009bf8925dfc648d23ccbe3157f81bde7442aaba",
+   "gt": "control-fence",
+   "top1": "dactyloctenium radulans",
+   "score": 0.134343,
+   "top3": [
+    "dactyloctenium radulans",
+    "urtica urens",
+    "prunella vulgaris"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  },
+  {
+   "key": "control-soil",
+   "is_control": true,
+   "photo": "data/thirdparty/photos/control-soil/1.jpg",
+   "sha256": "09b17b83abf5cd57cf94865054eb1eefaeac0f8fa60af0bbec5beda3d18755dc",
+   "gt": "control-soil",
+   "top1": "austrodanthonia spp",
+   "score": 0.186317,
+   "top3": [
+    "austrodanthonia spp",
+    "papaver rhoeas",
+    "brassica tournefortii"
+   ],
+   "verdict": "unknown",
+   "hit1": false,
+   "hit3": false,
+   "accepted_is_library_species": true
+  }
+ ]
+}

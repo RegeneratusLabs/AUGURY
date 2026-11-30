@@ -27,6 +27,10 @@ data/vision/index/*
 !data/vision/index/meta.json
 !data/vision/index/band_config.json
 !data/vision/index/band_calibration.json
+# the measurements themselves: small JSON with per-query and per-photo rows, so
+# the numbers in meta.json can be re-derived without re-running the encoder
+!data/vision/index/eval/
+!data/vision/index/eval/*.json
 data/vision/emb/
 
 # index-v2/v3: the two large binaries stay local (regenerable, and no Git LFS on

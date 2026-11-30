@@ -34,8 +34,8 @@ specific codepoints and the specific contexts they appear in.
 Idempotent, dry-run by default.
 
 Usage:
-    .venv-mcpmv46/bin/python scripts/repair_mojibake.py --dry-run
-    .venv-mcpmv46/bin/python scripts/repair_mojibake.py --apply
+    .venv-augury/bin/python scripts/repair_mojibake.py --dry-run
+    .venv-augury/bin/python scripts/repair_mojibake.py --apply
 """
 from __future__ import annotations
 
