@@ -108,7 +108,7 @@ typed lookups keep all 2,256 species because facts are injected, not remembered.
 |---|---|---|
 | **P0** | Runnable ground: venv, index, tests, frozen eval contract | ✅ done (see §6) |
 | **P1** | Re-pull to ≥30 img/species (~5,600), build ~6,500 multi-turn conversations from the DB | 0 `minicpm_check_dataset` errors; species-disjoint asserted by test |
-| **P2** | Train on rented A100 40GB: LoRA baseline → full-parameter SFT (+ optional warm start) | loss declines; 20 held-out samples on-task |
+| **P2** | Train on a rented **24 GB** GPU (4090 / L4 / A10G): LoRA baseline → full-parameter SFT (+ optional warm start) | loss declines; 20 held-out samples on-task |
 | **P3** | Evaluate, iterate **data** (not hyperparameters) | G1–G6 met, or escalate |
 | **P4** | Runtime: session loop, verifier, llama-server, GGUF, CPU latency | demo transcript; no answer bypasses the verifier |
 | **P5** | Model card, dataset card, HF publish gate | publish gate passes |
@@ -125,7 +125,27 @@ packing: false                  # OpenBMB: packing is broken with current transf
 # DOWNSAMPLE_MODE=4x must be set in the environment — it is not a YAML key
 ```
 
-Budget cap **$50**; expected **< $30**.
+### Compute, measured 2026-12-01
+
+| Fact | Measurement on this box (6 cores, 15 GB) |
+|---|---|
+| Decode | **40.9 tok/s** generate, 183 tok/s prompt (1B Q4, 6 threads) |
+| fp32 GEMM | 416 GFLOPS on 6 cores |
+| Full FT of 1B at 4k tokens | ~2.5e13 FLOP/sample → **≈7–8 days per epoch on 8 CPU cores** at realistic efficiency |
+| Memory, full FT | ~16–20 GB (bf16 weights + grads, fp32 Adam states, master weights) |
+| Memory, LoRA r=16 | ~4.5 GB |
+
+**What this decides.** An 8-core/32 GB CPU server **cannot train this model** —
+a week per epoch is not a schedule. It is the right machine for everything else:
+P1 data construction, P3 evaluation, and P4 serving (a 120-token turn is ~6–8 s
+including the 2.6 s image encode, and that is on six cores).
+
+**A 24 GB GPU is enough.** Full-parameter SFT of a 1B sits at ~16–20 GB, so the
+earlier "A100 40 GB" was over-specified: an RTX 4090, L4 or A10G does the job.
+At ~$0.4–0.7/h the whole P2 budget is a few dollars, which also makes it far
+easier to find than a 40 GB card.
+
+Budget cap **$50**; expected **< $10** at 24 GB.
 
 ---
 
@@ -197,16 +217,22 @@ model card's limitations (P5).
 
 ## 7 · What is blocked on you
 
-| Needed | Why | Where |
-|---|---|---|
-| **HF write token** for `RegeneratusLabs` | `scripts/train/cloud/run.sh` refuses to start without it; checkpoints upload privately | none configured on this host |
-| **GPU rental account** (RunPod / Modal / HF Jobs), $50 cap | There is no trainable GPU here: Intel UHD 630, 6 cores, 15 GB RAM, CPU-only torch | provider pinned in P2 |
-| Confirm the iNat pull (~5,600 images) | P1 cannot reach 30 img/species without it; licence sidecars are kept, gallery stays local-only | `scripts/vision/pull_inaturalist.py` |
+| Item | State |
+|---|---|
+| **HF write token** | ✅ **Done.** `Optiplex` token on this host authenticates as `RegeneratusLabs`; fine-grained scopes include `repo.write` and `repo.contribute.write` on that entity. Verified with `HfApi.auth_check`, which raises on failure |
+| **iNat re-pull to 30 img/species** | ✅ **Approved and running** — `pull_inaturalist.py --limit-species 188 --au-first --target 30 --min 12`, resumable, licence sidecars kept |
+| **GPU** | ⏳ The only open item. **24 GB is sufficient** (§5); 8-core/32 GB CPU is not a substitute for training, only for data, eval and serving |
 
 ---
 
 ## 8 · Next action
 
-P0.5 — the **baseline measurement** through the eval harness: base MiniCPM-V 4.7 1B
-on the 50 scripted items + 30 field photos, scored on G1–G6. This is the number
-the fine-tune has to beat, and it needs no credentials — only CPU time.
+1. Finish the iNat pull, then rebuild the split, index and bands
+   (`build_local_split.py` → `cache_embeddings.py` → `fit_pca.py` →
+   `build_index_v2.py` → `eval_index.py` → `eval_field_photos.py`) and re-measure.
+   30 img/species should move the thin-gallery caveat, and the dedup will need to
+   run again on the new bytes.
+2. **P0.5 — the baseline measurement**: base MiniCPM-V 4.7 1B on the scripted
+   items + 30 field photos, scored on G1–G6. This is the number the fine-tune has
+   to beat, and it needs no credentials — only CPU time.
+3. P1 data construction on this host or the CPU server; P2 on a rented 24 GB card.
