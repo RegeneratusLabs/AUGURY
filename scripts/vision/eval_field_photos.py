@@ -35,6 +35,14 @@ import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+def _repo_rel(p) -> str:
+    """Repo-relative when possible: tracked evidence must not embed /home/..."""
+    try:
+        return str(Path(p).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(p)
 sys.path.insert(0, str(ROOT / "scripts" / "vision"))
 
 from PIL import Image  # noqa: E402
@@ -99,7 +107,7 @@ def main() -> int:
         return out
 
     summary = {
-        "index_dir": args.index_dir,
+        "index_dir": _repo_rel(args.index_dir),
         "index_vectors": int(pid.index.ntotal),
         "photos": len(rows),
         "positive": {

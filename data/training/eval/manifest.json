@@ -865,7 +865,7 @@
  },
  "inputs": {
   "gallery_species": 188,
-  "gallery_images": 2244,
+  "gallery_images": 5872,
   "species_with_zero_images": [
    "xanthium occidentale"
   ],
@@ -873,7 +873,7 @@
    "corpus.json": "20390a35563693c037d181bd5c081c7649fd71ca614fcc537edcc28adf126b24",
    "canonical_map.json": "12bc878bacba3ee0d0406db76a8fa00d76de29c866a96b0d37a21506a414c61c",
    "database-merged.json": "4b3301c218e81a7b9b4e171b14651587fb1c634ee53925543e841b02950b67d9",
-   "local_split.json": "dd86cc1f6635c3fb0e797856949e50150b9be1438877f70c7840d52dc166c254"
+   "local_split.json": "b625a834dc5105bda258f0ea10bbb44a9c858a800e5ef2ce4983ccf1c11791ad"
   }
  }
 }

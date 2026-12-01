@@ -40,6 +40,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+def _repo_rel(p) -> str:
+    """Repo-relative when possible: tracked evidence must not embed /home/..."""
+    try:
+        return str(Path(p).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(p)
 sys.path.insert(0, str(ROOT / "scripts" / "vision"))
 
 from photo_id import PhotoID  # noqa: E402
@@ -179,7 +187,7 @@ def summarise(rows: list[dict], doc: dict, index_dir: Path,
         oos[name] = entry
 
     return {
-        "index_dir": str(index_dir),
+        "index_dir": _repo_rel(index_dir),
         "split": doc.get("images_dir"),
         "split_seed": doc.get("seed"),
         "queries": len(rows),

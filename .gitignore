@@ -135,3 +135,7 @@ data/thirdparty/photos/
 
 # ---- Review scratch ----
 .tmp_review_crops/
+
+# ---- transient run logs and smoke output (not evidence) ----
+data/reports/*.log
+data/reports/smoke*.json

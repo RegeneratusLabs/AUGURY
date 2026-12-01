@@ -25,14 +25,24 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
-import numpy as np
-import torch
-from PIL import Image
-from transformers import AutoModel, AutoProcessor
+# Encoder weights live in the repo cache on this host (.cache-hf, gitignored).
+# Without this, transformers resolves the shared ~/.cache/huggingface, which on
+# this machine holds a stale, non-writable DINOv2 entry — the run then dies with
+# `PermissionError ... Check cache directory permissions` before embedding
+# anything. An explicit HF_HOME always wins.
+_REPO_HF_HOME = Path(__file__).resolve().parent.parent.parent / ".cache-hf"
+if not os.environ.get("HF_HOME") and (_REPO_HF_HOME / "hub").is_dir():
+    os.environ["HF_HOME"] = str(_REPO_HF_HOME)
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+from PIL import Image  # noqa: E402
+from transformers import AutoModel, AutoProcessor  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "vision"))
