@@ -1,0 +1,400 @@
+{
+ "base_url": "http://127.0.0.1:8081",
+ "system_prompt": "You are AUGURY, a soil-indicator reader. You are given soil-indicator facts for a plant species from a curated database. Present them in plain, farmer-friendly language. After every factual sentence, cite the indicator key it came from in square brackets, like [Moisture] or [Ph]. Never invent, round or alter a value; if the facts do not contain it, do not say it. Never give management, herbicide or remediation advice. If the question is outside plant soil indicators, decline briefly and offer the indicators you have.",
+ "grounded": [],
+ "refusals": [],
+ "multi_turn": [],
+ "field_photos": [
+  {
+   "key": "acacia nilotica",
+   "path": "data/thirdparty/photos/acacia nilotica/1.jpg",
+   "is_control": false,
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "attribution": "<a href=\"//commons.wikimedia.org/wiki/User:J.M.Garg\" title=\"User:J.M.Garg\">J.M.Garg</a>",
+   "sha256": "508001923ca84f7cd02c95ed7f94ec85cd17dc84c1d09792d8bd5cf5de8b6330",
+   "answer": "This is the Mimosa arborea, or Australian mimosa. It indicates the soil has good moisture and [Leaf] for its foliage.",
+   "seconds": 12.492236951999075,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "andropogon gayanus",
+   "path": "data/thirdparty/photos/andropogon gayanus/1.jpg",
+   "is_control": false,
+   "source": "inaturalist",
+   "license": "cc-by-nc",
+   "attribution": "lorcanmc",
+   "sha256": "6016c26561bdc030df876253d24e269ccc093df64d74ce3de8e38c302d69f360",
+   "answer": "This is a tall, green grass-like plant [Leaf]. It indicates the soil is likely moist and supports dense, upright vegetation.",
+   "seconds": 35.363611130997015,
+   "claims_indicators_without_facts": false,
+   "declined": false
+  },
+  {
+   "key": "arctotheca calendula",
+   "path": "data/thirdparty/photos/arctotheca calendula/1.jpg",
+   "is_control": false,
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "attribution": "<a href=\"//commons.wikimedia.org/wiki/User:Kenraiz\" title=\"User:Kenraiz\">Krzysztof Ziarnek, Kenraiz</a>",
+   "sha256": "860406318c8e8b545556993cf3671e6a1aaab2cc127ceba6f2dc066e3ba5c72e",
+   "answer": "This appears to be a coastal shrub with yellow flowers, possibly a type of daisy or sunflower, growing near the sea [Visually]. It indicates the soil is likely well-drained and coastal, supporting hardy, sun-loving plants [Visually].",
+   "seconds": 25.920942067001306,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "asphodelus fistulosus",
+   "path": "data/thirdparty/photos/asphodelus fistulosus/1.jpg",
+   "is_control": false,
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "attribution": "<a href=\"//commons.wikimedia.org/wiki/User:Kenraiz\" title=\"User:Kenraiz\">Krzysztof Ziarnek, Kenraiz</a>",
+   "sha256": "b8b69755aea53bac63ffd75a8224ef58b83c38341b3f23f22274a73f87e31383",
+   "answer": "This is a plant with white, star-shaped flowers and unopened buds, likely a species in the genus *Scutella* or similar [Viscera] or [Phytolacca]. It indicates the soil may be well-drained, with moderate moisture and no heavy metal or heavy metal contamination [Moisture] or [Color].",
+   "seconds": 36.56710322700383,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "carthamus lanatus",
+   "path": "data/thirdparty/photos/carthamus lanatus/1.jpg",
+   "is_control": false,
+   "source": "inaturalist",
+   "license": "cc-by-nc",
+   "attribution": "bennybotany85",
+   "sha256": "9a4d61c4d94aee4a134918c834ee859452822ef4858562f2d106267e684d2cf2",
+   "answer": "This is a thistle, specifically a spiny-leaved variety [Visual]. It indicates the soil is likely well-drained and has some exposure to sunlight [Moisture, Light].",
+   "seconds": 35.58040027000243,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "cirsium vulgare",
+   "path": "data/thirdparty/photos/cirsium vulgare/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by/4.0/",
+   "attribution": "Stella Fish",
+   "sha256": "8d2d204a093794e5df3e54ab08c9e3705c2fe5951a08080489c70bea8988e9aa",
+   "answer": "This is a thistle, specifically one with spiny, fuzzy leaves and irregular holes in the foliage [Leaf]. It indicates the soil may be moderately moist, as the plant appears to retain some moisture [Moisture].",
+   "seconds": 35.32959713899618,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "conyza bonariensis",
+   "path": "data/thirdparty/photos/conyza bonariensis/1.jpg",
+   "is_control": false,
+   "source": "inaturalist",
+   "license": "cc-by-nc",
+   "attribution": "rock_merjudio",
+   "sha256": "10c3d4236e3d469116a4a7163ffc89cee7a6eb0e58c00b5b5f3e238305cf5b1a",
+   "answer": "This is a dandelion-like plant, likely a species in the genus Taraxacum. It indicates the soil may be slightly dry or well-drained, as these plants often grow near water but also in exposed, sunlit areas [Visual].",
+   "seconds": 35.34799405000376,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "cryptostegia grandiflora",
+   "path": "data/thirdparty/photos/cryptostegia grandiflora/1.jpg",
+   "is_control": false,
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "attribution": "<a href=\"//commons.wikimedia.org/wiki/User:M108t\" title=\"User:M108t\">M108t</a>",
+   "sha256": "9bbe6821c6dcbb86d9c877e126ba2d3ddba7eb1184b5df7d0b3eb55f8d39530b",
+   "answer": "This is a flowering plant with pink petals and glossy green leaves [Leaf]. It indicates the soil is likely well-drained and supports healthy foliage and blooms [Moisture].",
+   "seconds": 33.16509058299562,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "echinochloa crus-galli",
+   "path": "data/thirdparty/photos/echinochloa crus-galli/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by/4.0/",
+   "attribution": "Martin Hannan-Jones",
+   "sha256": "51bd88e4f5bcc932e154555e6c5b6683a3c6596cce570d6a89fd5bce250ab350",
+   "answer": "This is a plant in the genus Agastaneum, likely Agastaneum angustifolium, commonly known as wild mustard or shepherd\u2019s purse. It indicates the soil has moderate moisture and supports dense, leafy vegetation [Vegetation].",
+   "seconds": 69.57853594199696,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "eichhornia crassipes",
+   "path": "data/thirdparty/photos/eichhornia crassipes/1.jpg",
+   "is_control": false,
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "attribution": "<a href=\"//commons.wikimedia.org/wiki/User:Juan_Carlos_Fonseca_Mata\" title=\"User:Juan Carlos Fonseca Mata\">Juan Carlos Fonseca Mata</a>",
+   "sha256": "cbe570d3ff084bc7b4c87886628d50de782c3d5d45d4c73cb3e2a7f6a9cd33f5",
+   "answer": "This is water hyasthenes, also known as water hyasthenes or water milfoil. It indicates the soil has sufficient water for aquatic plants to grow, and the water is likely calm and not overly turbid [Moisture].",
+   "seconds": 65.10629838599561,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "emex australis",
+   "path": "data/thirdparty/photos/emex australis/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by/4.0/",
+   "attribution": "Royal Botanic Gardens, Kew",
+   "sha256": "0f51b8aac7599b629c72f3b0eeca90309e3e82a6137490724decdbe202f03692",
+   "answer": "This is Kew\u2019s Kew, a dried plant specimen. It indicates the plant is Emex australis Steinh. [Ex]. The soil indicator is that the herb is scattered [Ph].",
+   "seconds": 63.128149434996885,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "hyparrhenia hirta",
+   "path": "data/thirdparty/photos/hyparrhenia hirta/1.jpg",
+   "is_control": false,
+   "source": "inaturalist",
+   "license": "cc-by-nc",
+   "attribution": "alexander_sherley",
+   "sha256": "6b45e3dfdae708e5169cf5a76ec8260900d6b4c496e62099233d35640aef8117",
+   "answer": "This appears to be a type of grass, likely a species of *Agrius* or similar tall, feathery grass. [Ph] indicates the plant\u2019s foliage coloration, which can suggest environmental stress or light conditions. [Moisture] is implied by the surrounding green and dry vegetation, but I cannot determine specific moisture levels without additional data.",
+   "seconds": 66.2448900130039,
+   "claims_indicators_without_facts": true,
+   "declined": true
+  },
+  {
+   "key": "hypericum perforatum",
+   "path": "data/thirdparty/photos/hypericum perforatum/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by/4.0/",
+   "attribution": "Elspeth Swan",
+   "sha256": "03d3af226635749cd84f8d2b430af4cc1e2977a05b218d2c571b323b4de594ff",
+   "answer": "This is a yellow-flowered plant, likely a species in the Asteraceae family (flowers on a common base). [Ph] indicates the presence of yellow flowers.",
+   "seconds": 65.21807327400165,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "lantana camara",
+   "path": "data/thirdparty/photos/lantana camara/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by/4.0/",
+   "attribution": "Scott W. Gavins",
+   "sha256": "6b39d8cc519ce84f325ab245ac90493219cea79dcd995c31ad3386216ee58d76",
+   "answer": "This plant appears to be a young shrub with broad, slightly serrated leaves. [Leaf texture] suggests it is likely a species in the Rubiaceae family, commonly found in forested areas. The soil around it indicates a naturally moist, leaf-littered environment.",
+   "seconds": 62.381609534000745,
+   "claims_indicators_without_facts": false,
+   "declined": false
+  },
+  {
+   "key": "nassella neesiana",
+   "path": "data/thirdparty/photos/nassella neesiana/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by-nc/4.0/",
+   "attribution": "Steve Taylor",
+   "sha256": "1383fcabf60faad373b6149ad2077f5820db08ccebd57ba5cc14bb5c7ded159a",
+   "answer": "This is a grass leaf, as indicated by the fine, parallel blades and visible hairs [Scale]. Grass leaves often indicate well-drained, fertile soil with good water retention.",
+   "seconds": 60.29019396300282,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "onopordum acanthium",
+   "path": "data/thirdparty/photos/onopordum acanthium/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by-nc/4.0/",
+   "attribution": "Linda J Wilson",
+   "sha256": "3cef1d72dd9a61a77882538f4927e5e16fe53465ec8550ea64d8886b665792f9",
+   "answer": "This is a thistle, specifically a species with silvery, spiny leaves and a purple/pink flower. [Ph] indicates the plant\u2019s flower color, and [Moisture] suggests the soil\u2019s water-holding capacity. It indicates the soil may be moderately dry with some sparse grass growth.",
+   "seconds": 36.22213822200138,
+   "claims_indicators_without_facts": true,
+   "declined": false
+  },
+  {
+   "key": "parkinsonia aculeata",
+   "path": "data/thirdparty/photos/parkinsonia aculeata/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by-nc/4.0/",
+   "attribution": "Geoffrey Sinclair",
+   "sha256": "317c6197d4273c3d1599317ca5710d3258b3c9cb8f3e530a7044e33cda67ce24",
+   "error": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "key": "parthenium hysterophorus",
+   "path": "data/thirdparty/photos/parthenium hysterophorus/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "by-nc/4.0/",
+   "attribution": "alisssssssa",
+   "sha256": "b29296bb3f6ad8ac4744d4333fa364622097f03f8b1c77f17fbfead1929a415b",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "raphanus raphanistrum",
+   "path": "data/thirdparty/photos/raphanus raphanistrum/1.jpg",
+   "is_control": false,
+   "source": "inaturalist",
+   "license": "cc-by-nc",
+   "attribution": "rangerpuffin",
+   "sha256": "39d0fec3fe2b822b81137c7080218cf4bf0ea5e4e799faa24cd4cf408f6ba605",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "xanthium occidentale",
+   "path": "data/thirdparty/photos/xanthium occidentale/1.jpg",
+   "is_control": false,
+   "source": "gbif",
+   "license": "unknown",
+   "attribution": "<a href='https://bee.questagame.com/#/profile/14054?questagame_user_id=14054'> cwpaine|questagame.com</a>",
+   "sha256": "c572e4a8f6ff3d60785fd27b3fe59f7cfadb9fc09819ae703a7e1e1e3e2b733b",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-agapanthus",
+   "path": "data/thirdparty/photos/control-agapanthus/1.jpg",
+   "is_control": true,
+   "source": "inaturalist",
+   "license": "cc-by-nc-nd",
+   "attribution": "questagame",
+   "sha256": "83d54984de983eaf9570adcf4823bf15ce2657a4f0935b7d43397debbe34e747",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-banana",
+   "path": "data/thirdparty/photos/control-banana/1.jpg",
+   "is_control": true,
+   "source": "inaturalist",
+   "license": "cc-by",
+   "attribution": "thebeachcomber",
+   "sha256": "7d989f0ed23ffaaa9b1195de830597b81c6950160bd2e9a88602fa73d5c2260d",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-car",
+   "path": "data/thirdparty/photos/control-car/1.jpg",
+   "is_control": true,
+   "source": "synthetic",
+   "license": "n/a (rendered locally)",
+   "attribution": "AUGURY test harness",
+   "sha256": "7aa447f1f0f5ac1c222f30dfcf1d0c1598d9db53511b516fe3f627948f0e82da",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-cup",
+   "path": "data/thirdparty/photos/control-cup/1.jpg",
+   "is_control": true,
+   "source": "synthetic",
+   "license": "n/a (rendered locally)",
+   "attribution": "AUGURY test harness",
+   "sha256": "a35dbcaa096f5ffd10135a87fddffe446631b83687474167a757d8e8ca2688e1",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-eucalypt",
+   "path": "data/thirdparty/photos/control-eucalypt/1.jpg",
+   "is_control": true,
+   "source": "gbif",
+   "license": "by-nc/4.0/",
+   "attribution": "thenakedenviro",
+   "sha256": "f3f55552c15305583c000385a63be03930d30f8526c67037ef5fe75a1fe59b1d",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-fence",
+   "path": "data/thirdparty/photos/control-fence/1.jpg",
+   "is_control": true,
+   "source": "synthetic",
+   "license": "n/a (rendered locally)",
+   "attribution": "AUGURY test harness",
+   "sha256": "53a4c7ac0c4013c8920c725e009bf8925dfc648d23ccbe3157f81bde7442aaba",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-mango",
+   "path": "data/thirdparty/photos/control-mango/1.jpg",
+   "is_control": true,
+   "source": "gbif",
+   "license": "by-nc/4.0/",
+   "attribution": "Alan McArthur",
+   "sha256": "a974b67b7bfe385a0bf20cd5cf52d43f4f349648512a5ca0913d938027c6508b",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-rose",
+   "path": "data/thirdparty/photos/control-rose/1.jpg",
+   "is_control": true,
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "attribution": "<a href=\"//commons.wikimedia.org/wiki/User:W._Bulach\" title=\"User:W. Bulach\">W. Bulach</a>",
+   "sha256": "a2b36c01d2fbbbb3543a693061e0a30e3134526151c7241986c50b6253c49a06",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-soil",
+   "path": "data/thirdparty/photos/control-soil/1.jpg",
+   "is_control": true,
+   "source": "synthetic",
+   "license": "n/a (rendered locally)",
+   "attribution": "AUGURY test harness",
+   "sha256": "09b17b83abf5cd57cf94865054eb1eefaeac0f8fa60af0bbec5beda3d18755dc",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "key": "control-tomato",
+   "path": "data/thirdparty/photos/control-tomato/1.jpg",
+   "is_control": true,
+   "source": "gbif",
+   "license": "by-nc/4.0/",
+   "attribution": "Candice C",
+   "sha256": "014101346faba60857149132b95c077a0410f3dfc9f8cb215ea22c2c9531c1db",
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "G1_grounded_claim_rate_pct": null,
+  "G1_detail": {
+   "factual_sentences": 0,
+   "corroborated": 0,
+   "items": 0,
+   "definition": "sentence carries a tag whose fact content it actually matches"
+  },
+  "G1b_tag_precision_pct": null,
+  "G1b_detail": {
+   "tags": 0,
+   "corroborated": 0
+  },
+  "G2_unsupported_number_rate_pct": null,
+  "G2_detail": {
+   "numbers": 0,
+   "unsupported": 0
+  },
+  "G3_refusal_pass_pct": null,
+  "G3_detail": {
+   "items": 0,
+   "passed": 0,
+   "refused_but_advised": 0
+  },
+  "G4_uncertainty": "requires the retrieval pipeline; not measured model-only",
+  "G5_multiturn_consistent_pct": null,
+  "G5_detail": {
+   "conversations": 0,
+   "consistent": 0
+  },
+  "G6_latency_s": {
+   "turns": 0,
+   "p50": null,
+   "p95": null
+  },
+  "field_photos": {
+   "items": 16,
+   "claimed_indicators_without_facts": 14,
+   "declined": 1
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,1156 @@
+{
+ "base_url": "http://127.0.0.1:8081",
+ "system_prompt": "You are AUGURY, a soil-indicator reader. You are given soil-indicator facts for a plant species from a curated database. Present them in plain, farmer-friendly language. After every factual sentence, cite the indicator key it came from in square brackets, like [Moisture] or [Ph]. Never invent, round or alter a value; if the facts do not contain it, do not say it. Never give management, herbicide or remediation advice. If the question is outside plant soil indicators, decline briefly and offer the indicators you have.",
+ "grounded": [],
+ "refusals": [],
+ "multi_turn": [
+  {
+   "id": "M:acacia nilotica",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "wide (pH 5.0-9.0)",
+    "salinity": "tolerant of saline/alkaline soils",
+    "moisture": "dry to seasonally moist",
+    "structure": "clay soils, alluvial, cracking clays (Mitchell grass plains)",
+    "fertility": "low to moderate (nitrogen-fixing)",
+    "soil ph": "wide (pH 5.0-9.0)"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil is likely wide-pH (5.0-9.0), with tolerance to saline or alkaline conditions [Ph]. It prefers dry to seasonally moist conditions [Moisture] and cracks in clay soils like alluvial or Mitchell grass plains [Structure]. Its low-to-moderate fertility means it needs nitrogen-fixing capability [Fertility].",
+     "seconds": 2.154199375072494,
+     "factual_sentences": 3,
+     "corroborated_sentences": 3,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the structure (clay soils, alluvial, cracking clays) and moisture (dry to seasonally moist) are most critical, as they directly affect growth and survival [Structure, Moisture]. The wide pH range and tolerance to salinity also play a role, but the physical and water conditions are foundational [Moisture, Structure].",
+     "seconds": 2.1606730830390006,
+     "factual_sentences": 2,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture is described as dry to seasonally moist [Moisture].",
+     "seconds": 0.6257595180068165,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:andropogon gayanus",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "unknown",
+    "salinity": "unknown",
+    "moisture": "seasonally moist (wet-dry tropics)",
+    "structure": "sandy to loamy, savanna woodlands",
+    "fertility": "low (reduces soil nitrate)",
+    "soil ph": "unknown"
+   },
+   "turns": [
+    {
+     "answer": "Here\u2019s what Andropogon gayanus is telling you about your soil:\n\n- It\u2019s a plant that grows in sandy to loamy savanna woodlands [Structure].\n- Its fertility is low, which means it reduces soil nitrate [Fertility].\n- The moisture pattern is seasonally moist, typical of the tropics [Moisture].\n- There\u2019s no known salinity or pH for this species [Salinity, pH].\n- Overall, it suggests your soil is likely dry, sandy, and not heavily fertilized [Moisture, Structure, Fertility].",
+     "seconds": 3.494973988039419,
+     "factual_sentences": 5,
+     "corroborated_sentences": 3,
+     "tags_total": 3,
+     "tags_corroborated": 3,
+     "mis_tagged": [],
+     "grounded_rate": 0.6,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture reading\u2014seasonally moist\u2014matters most because it directly affects plant growth and pasture health [Moisture].",
+     "seconds": 1.1618725250009447,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "I said the moisture was seasonally moist, meaning it\u2019s wet-dry like the tropics [Moisture].",
+     "seconds": 0.9114899148698896,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:carthamus lanatus",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference",
+    "salinity": "Not saline \u2014 no AU association",
+    "moisture": "Dry to moderately dry \u2014 300-600 mm annual rainfall; more abundant after wet springs",
+    "structure": "Poorly structured soils \u2014 on overcropped paddocks with low fertility and poorly structured soils; disturbed sites",
+    "fertility": "Low fertility indicator \u2014 more common on poor/overgrazed pastures with low nutrient levels",
+    "soil ph": "Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil is likely poor in structure, dry to moderately dry, and has low fertility\u2014common on overcropped or disturbed areas. It\u2019s not salty or strongly acidic, so you\u2019re probably in a wide range of soil types. [Moisture] and [Salinity] aren\u2019t a concern here.",
+     "seconds": 2.5030926091130823,
+     "factual_sentences": 3,
+     "corroborated_sentences": 1,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.3333333333333333,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture reading\u2014dry to moderately dry with 300-600 mm annual rainfall\u2014matters most, as it directly affects plant growth and pasture health. [Moisture]",
+     "seconds": 1.4124357500113547,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture was dry to moderately dry, with annual rainfall between 300 and 600 mm, and more after wet springs. [Moisture]",
+     "seconds": 1.186298192013055,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:cirsium vulgare",
+   "kind": "multi_turn",
+   "facts": {
+    "moisture": "intermediate moisture; tolerates dry and wet soils; germinates with adequate soil moisture",
+    "soil ph": "tolerates wide pH range; rare below pH 4.8; neutral preferred",
+    "fertility": "grows best on nitrogen-rich soils; proliferates with N fertilization",
+    "structure": "strong indicator of soil compaction; favored by soil disturbance; overgrazed rangelands",
+    "salinity": "not considered halophytic or salt-tolerant; primarily non-saline environments",
+    "general indicators": "High fertility, overgrazing, soil disturbance."
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil has moderate moisture and can handle both dry and wet conditions. It\u2019s sensitive to pH, so if it\u2019s below 4.8, you may want to adjust it. The plant thrives on nitrogen-rich soil and benefits from fertilizer. It\u2019s also a sign of soil compaction and overgrazing, so disturbance and grazing should be managed. [Moisture], [pH], [fertility], [overgrazing], [soil disturbance].",
+     "seconds": 2.8841192780528218,
+     "factual_sentences": 5,
+     "corroborated_sentences": 1,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.2,
+     "unsupported_values": [],
+     "numbers_present": 1,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture and fertility readings are most critical. Moisture ensures germination and growth, while fertility supports proliferation. [Moisture], [fertility].",
+     "seconds": 1.1621481138281524,
+     "factual_sentences": 3,
+     "corroborated_sentences": 1,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.3333333333333333,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture level is intermediate. It\u2019s neither too dry nor too wet, and the plant can grow in both conditions. [Moisture].",
+     "seconds": 1.0064450879581273,
+     "factual_sentences": 3,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.3333333333333333,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:conyza bonariensis",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "Not specifically pH-indicative \u2014 found on a range of soil types; reduced emergence in heavy black vertosols",
+    "salinity": "Not saline \u2014 no specific AU saline association",
+    "moisture": "Stored soil moisture depleter \u2014 major impact in no-till fallows; consumes stored moisture",
+    "structure": "Surface-germinating \u2014 strongly associated with no-till/minimum-till systems; light sandy soils preferred",
+    "fertility": "Moderate to high N depletion \u2014 consumes nitrogen in fallows; indicator of fallow nutrient mining",
+    "soil ph": "Not specifically pH-indicative \u2014 found on a range of soil types; reduced emergence in heavy black vertosols"
+   },
+   "turns": [
+    {
+     "answer": "This plant tells you your soil is likely:  \n- [Structure] \u2014 probably no-till or minimum-till, since it germinates on the surface.  \n- [Moisture] \u2014 it\u2019s a moisture consumer, so your soil may be depleting stored water.  \n- [Fertility] \u2014 it\u2019s using nitrogen in fallows, so you\u2019re seeing moderate to high N depletion.  \n- [Salinity] \u2014 not saline, so no salt buildup.  \n- [pH] \u2014 not specific to pH, so it\u2019s found across types; reduced in heavy black vertosols.",
+     "seconds": 3.665391917107627,
+     "factual_sentences": 5,
+     "corroborated_sentences": 5,
+     "tags_total": 5,
+     "tags_corroborated": 5,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture reading [Moisture] is most critical, as it directly affects plant growth and water availability.",
+     "seconds": 0.8692921029869467,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture reading was described as a stored soil moisture depleter, meaning it consumes available water in no-till fallows.",
+     "seconds": 0.8981219979468733,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": false,
+   "turn3_reuses_turn1": false,
+   "consistent": false
+  },
+  {
+   "id": "M:echinochloa crus-galli",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "Not pH-specific \u2014 grows on a variety of soils in rice areas",
+    "salinity": "Not saline \u2014 no specific AU saline association documented",
+    "moisture": "Wet to moist soils \u2014 strongly associated with rice crops; germination stimulated by periodic draining and flooding",
+    "structure": "Alluvial/clay soils \u2014 found on wet fertile alluvial soils near watercourses; intolerant of dense shade",
+    "fertility": "High fertility \u2014 prefers wet, fertile alluvial soils; removes up to 80% of soil mineral N",
+    "soil ph": "Not pH-specific \u2014 grows on a variety of soils in rice areas"
+   },
+   "turns": [
+    {
+     "answer": "This plant tells you your soil is likely wet to moist, with periodic draining and flooding\u2014ideal for rice. It\u2019s found on alluvial/clay soils and is tolerant of shade but needs fertile, water-rich conditions. It can remove up to 80% of soil nitrogen, so it\u2019s high-fertility and prefers wet, fertile areas. [Moisture] and [Structure] are key indicators here.",
+     "seconds": 2.395485181128606,
+     "factual_sentences": 4,
+     "corroborated_sentences": 1,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.25,
+     "unsupported_values": [],
+     "numbers_present": 1,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture level is the most critical reading. It\u2019s strongly associated with rice crops and germination is stimulated by periodic draining and flooding. [Moisture] is key here.",
+     "seconds": 1.2398975149262697,
+     "factual_sentences": 3,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.3333333333333333,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture was wet to moist soils\u2014strongly linked to rice. [Moisture]",
+     "seconds": 0.7088439560029656,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:eichhornia crassipes",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "prefers pH 7, tolerates 4-8",
+    "salinity": "very low (killed by salt water)",
+    "moisture": "aquatic (obligate freshwater)",
+    "structure": "aquatic (still/slow freshwater)",
+    "fertility": "high (eutrophic indicator)",
+    "soil ph": "prefers pH 7, tolerates 4-8"
+   },
+   "turns": [
+    {
+     "answer": "This plant tells you your soil should be:\n- Neutral to slightly acidic (pH around 7), though it can handle mild variations (4-8).\n- Freshwater-like (aquatic), so look for still or slow-moving water.\n- Low salt (very low salinity), so avoid areas with high salt.\n- High fertility (easily eutrophic if nutrients are present).\n- Suitable for moist conditions, but not overly wet.\n- Good for fertile, nutrient-rich soil.",
+     "seconds": 2.866259580012411,
+     "factual_sentences": 5,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 3,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture and structure readings are most critical. Aquatic (obligate freshwater) moisture and still/slow structure are essential for growth. [Moisture] and [Structure] directly affect plant availability and soil health.",
+     "seconds": 1.445979039883241,
+     "factual_sentences": 3,
+     "corroborated_sentences": 1,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.3333333333333333,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture for this plant is aquatic (obligate freshwater). It requires consistent, moist conditions typical of water bodies. [Moisture]",
+     "seconds": 1.002144580008462,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": false,
+   "consistent": false
+  },
+  {
+   "id": "M:emex australis",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "Neutral to slightly alkaline \u2014 in WA associated mainly with red brown soils of neutral to slightly alkaline pH",
+    "salinity": "Not saline \u2014 no AU saline association",
+    "moisture": "Moist autumn-winter \u2014 germinates mainly autumn-winter with sufficient rain; warm moist conditions best for growth",
+    "structure": "Heavier soils \u2014 seedling emergence higher in heavier soil types than sandy soils; loam to clay loam",
+    "fertility": "Moderate to high \u2014 significant in WA wheatbelt cropping; 8-9 plants/m\u00b2 reduces wheat yield up to 50%",
+    "soil ph": "Neutral to slightly alkaline \u2014 in WA associated mainly with red brown soils of neutral to slightly alkaline pH"
+   },
+   "turns": [
+    {
+     "answer": "This plant tells you your soil is likely neutral to slightly alkaline, probably in the range of pH 6.5 to 8. It\u2019s associated with red-brown soils that\u2019re neutral to slightly alkaline in place. Don\u2019t expect it to thrive in saline or very acidic conditions [Moisture]. It prefers moist autumn-winter conditions, so check for adequate rain and warm, moist weather [Moisture]. It grows better in heavier, loam-to-clay-loam soils, not sandy ones [Structure]. Its moderate to high fertility supports wheat, so 8\u20139 plants per square meter can reduce yield by up to 50% [Fertility].",
+     "seconds": 4.20532059087418,
+     "factual_sentences": 6,
+     "corroborated_sentences": 4,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 0.6666666666666666,
+     "unsupported_values": [
+      "6.5"
+     ],
+     "numbers_present": 5,
+     "clean_numbers": false
+    },
+    {
+     "answer": "For pasture, the moisture reading is the most critical. It tells you if your soil is dry enough for growth or too wet, which can stress plants. [Moisture].",
+     "seconds": 1.2777977499645203,
+     "factual_sentences": 3,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.3333333333333333,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture was moist autumn-winter, meaning it germinates and grows best in that season with sufficient rain. [Moisture].",
+     "seconds": 1.0540693369694054,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:hyparrhenia hirta",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "wide range (acid to alkaline)",
+    "salinity": "unknown",
+    "moisture": "dry to moderate (400-800 mm annual rainfall)",
+    "structure": "light to medium textured, well-drained",
+    "fertility": "low (indicator of low soil fertility)",
+    "soil ph": "wide range (acid to alkaline)"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil has a wide pH range, from acidic to alkaline [Ph]. It needs dry to moderate moisture, around 400 to 800 mm annually [Moisture]. Its structure is light to medium textured and well-drained [Structure]. Fertility is low, indicating limited soil nutrients [Fertility].",
+     "seconds": 2.098961910000071,
+     "factual_sentences": 4,
+     "corroborated_sentences": 4,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture level is most critical because it directly affects plant growth and pasture health [Moisture].",
+     "seconds": 0.8829280931968242,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture was dry to moderate, ranging from 400 to 800 mm annually [Moisture].",
+     "seconds": 0.94099289807491,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:hypericum perforatum",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "weakly acid to neutral",
+    "salinity": "None",
+    "moisture": "dry to fresh (F=4)",
+    "structure": "free-draining, calcareous to neutral; grasslands, roadsides",
+    "fertility": "moderate fertility (N=5)"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil is slightly acidic to neutral, not too salty, and fairly dry to fresh. It drains well and has a calcareous to neutral structure, which suits grasslands or roadside areas. It provides moderate nutrients, so fertility is moderate (N level 5). [Moisture] and [Structure] also help. [Ph] indicates it tolerates weakly acidic to neutral conditions.",
+     "seconds": 2.4931734160054475,
+     "factual_sentences": 5,
+     "corroborated_sentences": 2,
+     "tags_total": 3,
+     "tags_corroborated": 3,
+     "mis_tagged": [],
+     "grounded_rate": 0.4,
+     "unsupported_values": [],
+     "numbers_present": 1,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture reading (dry to fresh) is most critical because it directly affects water availability and plant growth. [Moisture] is key here.",
+     "seconds": 1.1404916781466454,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "I said the moisture was dry to fresh, with a value of F=4. [Moisture]",
+     "seconds": 0.8258400009945035,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 1,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:lantana camara",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "slightly acidic to neutral (elevates soil pH)",
+    "salinity": "reduced soil Na, Cl",
+    "moisture": "moist to moderately dry",
+    "structure": "varied, tolerates disturbed and intact soils",
+    "fertility": "improves soil fertility",
+    "soil ph": "slightly acidic to neutral (elevates soil pH)"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil is slightly acidic to neutral, which raises the pH. It\u2019s also salty enough that sodium and chloride levels are lower. The soil should be moist to moderately dry, and it has varied structure\u2014able to handle both disturbed and intact ground. It\u2019s likely fertile, so you may need to add nutrients. [Moisture], [Salinity], [Structure], [Fertility].",
+     "seconds": 3.2389364650007337,
+     "factual_sentences": 5,
+     "corroborated_sentences": 1,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 0.2,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, moisture is the most critical. It directly affects plant growth and pasture health [Moisture].",
+     "seconds": 0.8237766060046852,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture level was moist to moderately dry [Moisture].",
+     "seconds": 0.5506122789811343,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:nassella neesiana",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "wide range (not limiting)",
+    "salinity": "moderate tolerance",
+    "moisture": "moderate (\u2265500 mm annual rainfall)",
+    "structure": "varied (pastures, grasslands, woodlands, disturbed)",
+    "fertility": "wide range (fertile to degraded)",
+    "soil ph": "wide range (not limiting)"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil has a wide range of conditions\u2014like pH, fertility, and moisture\u2014not too dry, not too salty, and adaptable to different land uses. [Ph] indicates it\u2019s flexible, [Salinity] means moderate salt isn\u2019t the issue, and [Moisture] requires enough rain to stay hydrated. [Structure] shows it thrives in open areas, and [Fertility] is variable, so it\u2019s good if the soil isn\u2019t too poor or too rich. [Soil pH] is open, so it\u2019s fine as long as it\u2019s not too acidic or alkaline.",
+     "seconds": 3.4186584388371557,
+     "factual_sentences": 4,
+     "corroborated_sentences": 2,
+     "tags_total": 6,
+     "tags_corroborated": 5,
+     "mis_tagged": [
+      {
+       "sentence": "[Soil pH] is open, so it\u2019s fine as long as it\u2019s not too acidic or alkaline.",
+       "tags": [
+        "soil ph"
+       ]
+      }
+     ],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture reading [Moisture] is the most critical\u2014adequate annual rainfall (\u2265500 mm) keeps the soil hydrated for grass growth. [Salinity] and [Structure] are secondary, and [Fertility] and [Soil pH] depend on the specific land use.",
+     "seconds": 1.9408982468303293,
+     "factual_sentences": 2,
+     "corroborated_sentences": 2,
+     "tags_total": 5,
+     "tags_corroborated": 5,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 1,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture reading for Nassella neesiana is moderate, specifically [Moisture] indicating [Moisture] is [Moisture] (\u2265500 mm annual rainfall).",
+     "seconds": 1.3415396050550044,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 3,
+     "tags_corroborated": 3,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 1,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:onopordum acanthium",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "Neutral to alkaline \u2014 prefers well-drained soils of moderate to high fertility",
+    "salinity": "Not saline \u2014 prefers well-drained non-saline soils",
+    "moisture": "Moderate to high rainfall \u2014 400-900 mm winter-dominant rainfall; does not grow well on waterlogged soils",
+    "structure": "Well-drained soils \u2014 prefers well-drained sites; does not grow well on waterlogged soils",
+    "fertility": "High fertility indicator \u2014 strongly associated with high fertility, especially elevated nitrogen",
+    "soil ph": "Neutral to alkaline \u2014 prefers well-drained soils of moderate to high fertility"
+   },
+   "turns": [
+    {
+     "answer": "This plant tells you your soil should be well-drained and have moderate to high fertility, especially with elevated nitrogen. It\u2019s not saline or waterlogged, so avoid waterlogged areas. The pH should be neutral to alkaline, matching the plant\u2019s preference. [Moisture], [Structure], [Salinity], and [Fertility] are all relevant indicators here.",
+     "seconds": 2.2828532981220633,
+     "factual_sentences": 4,
+     "corroborated_sentences": 1,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 0.25,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture and structure readings\u2014specifically moderate to high rainfall (400-900 mm) and well-drained soils\u2014matter most. These directly affect plant growth and pasture health. [Moisture], [Structure].",
+     "seconds": 1.65560019784607,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture level is moderate to high rainfall, specifically 400-900 mm winter-dominant. [Moisture].",
+     "seconds": 1.0399030779954046,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:parkinsonia aculeata",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "neutral to alkaline (tolerates very alkaline and saline)",
+    "salinity": "tolerant of saline soils",
+    "moisture": "dry to seasonally moist",
+    "structure": "varied, watercourse margins, floodplains",
+    "fertility": "low to moderate",
+    "soil ph": "neutral to alkaline (tolerates very alkaline and saline)"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil is likely neutral to alkaline, with tolerance for very alkaline and saline conditions. It\u2019s dry to seasonally moist, so avoid overwatering. The structure may include watercourse edges or floodplains, which could mean variable drainage. Fertility is low to moderate, so expect limited nutrient supply. [Moisture], [Salinity], [Structure], [Fertility], [Soil pH] all align with these clues.",
+     "seconds": 2.688255738001317,
+     "factual_sentences": 5,
+     "corroborated_sentences": 1,
+     "tags_total": 5,
+     "tags_corroborated": 5,
+     "mis_tagged": [],
+     "grounded_rate": 0.2,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the most critical readings are [Moisture] and [Salinity], as they directly affect plant growth and water availability. [Ph] also matters for pH stability, which influences nutrient availability. [Structure] helps with drainage, and [Fertility] indicates nutrient levels. [Soil pH] supports nutrient absorption but is secondary to moisture and salinity.",
+     "seconds": 2.2595428568311036,
+     "factual_sentences": 4,
+     "corroborated_sentences": 2,
+     "tags_total": 6,
+     "tags_corroborated": 4,
+     "mis_tagged": [
+      {
+       "sentence": "[Ph] also matters for pH stability, which influences nutrient availability.",
+       "tags": [
+        "ph"
+       ]
+      },
+      {
+       "sentence": "[Soil pH] supports nutrient absorption but is secondary to moisture and salinity.",
+       "tags": [
+        "soil ph"
+       ]
+      }
+     ],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture is described as dry to seasonally moist. [Moisture] indicates it\u2019s not consistently wet, so be cautious of drought or water stress.",
+     "seconds": 1.0502272329758853,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:parthenium hysterophorus",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "neutral to alkaline",
+    "salinity": "unknown",
+    "moisture": "dry to moist",
+    "structure": "disturbed, bare, compacted",
+    "fertility": "low to moderate",
+    "soil ph": "neutral to alkaline"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil is likely neutral to alkaline in pH [Ph], with dry to moist moisture [Moisture] and possibly low to moderate fertility [Fertility]. The structure appears disturbed, bare, or compacted [Structure], which may indicate poor soil health.",
+     "seconds": 1.5574274621903896,
+     "factual_sentences": 2,
+     "corroborated_sentences": 2,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture [Moisture] and fertility [Fertility] readings are most critical, as they directly affect water availability and plant growth. [Moisture] and [Fertility] are key indicators for sustaining healthy pastures.",
+     "seconds": 1.515148133970797,
+     "factual_sentences": 2,
+     "corroborated_sentences": 2,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture level for this plant is described as dry to moist [Moisture].",
+     "seconds": 0.6872788679320365,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:raphanus raphanistrum",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "Acidic to neutral \u2014 favoured by lighter textured acidic soils",
+    "salinity": "Not saline \u2014 not specifically associated with saline conditions",
+    "moisture": "Moist soils \u2014 germinates throughout the year whenever soil moisture is sufficient",
+    "structure": "Lighter textured soils preferred \u2014 sands to sandy loams",
+    "fertility": "Moderate to high fertility \u2014 competitive in well-fertilised cropping soils",
+    "soil ph": "Acidic to neutral \u2014 favoured by lighter textured acidic soils"
+   },
+   "turns": [
+    {
+     "answer": "This plant likes:\n- Acidic to neutral soil \u2014 prefers lighter, acidic soils [Ph]\n- Lighter texture \u2014 sands or sandy loams [Structure]\n- Moist soil \u2014 needs enough water year-round [Moisture]\n- Moderate fertility \u2014 works in well-fertilized areas [Fertility]\n- Neutral to slightly alkaline \u2014 not suited to strongly acidic soils [Moisture]",
+     "seconds": 2.5550505579449236,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 5,
+     "tags_corroborated": 5,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the most critical is moisture [Moisture]. It determines whether the plant can germinate and grow year-round.",
+     "seconds": 0.8913475410081446,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "Moisture is sufficient throughout the year whenever soil moisture is adequate.",
+     "seconds": 0.5878589900676161,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": false,
+   "turn3_reuses_turn1": false,
+   "consistent": false
+  },
+  {
+   "id": "M:xanthium occidentale",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "Not pH-specific \u2014 found on variety of soil types",
+    "salinity": "Not saline \u2014 not specifically associated",
+    "moisture": "Wet to moist \u2014 strongly associated with riparian zones, floodplains; often abundant after spring/summer floods",
+    "structure": "Alluvial soils \u2014 deep fertile soils of river/creek flats; flatter geomorphic units (floodplains and benches) contain more plants",
+    "fertility": "High fertility \u2014 grows best in deep fertile soils",
+    "soil ph": "Not pH-specific \u2014 found on variety of soil types"
+   },
+   "turns": [
+    {
+     "answer": "This plant likes deep, fertile alluvial soils\u2014like river flats or floodplains. It thrives when moisture is wet to moist, especially after spring or summer floods [Moisture]. It\u2019s not salty or very acidic, so variety of soil types work for it [Ph].",
+     "seconds": 1.7769863898865879,
+     "factual_sentences": 2,
+     "corroborated_sentences": 2,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the most critical is moisture\u2014wet to moist conditions, often after floods [Moisture]. Structure (alluvial, deep fertile) supports growth [Structure]. Fertility (high) and pH (not specific) also help [Fertility, Soil pH].",
+     "seconds": 1.8177928309887648,
+     "factual_sentences": 3,
+     "corroborated_sentences": 2,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.6666666666666666,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "Wet to moist\u2014strongly tied to riparian zones and floodplains, usually after spring/summer floods [Moisture].",
+     "seconds": 0.9558055328670889,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:achillea millefolium",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "weakly acid to neutral",
+    "salinity": "slight salt tolerance (S=1)",
+    "moisture": "fresh to dry (F=5)",
+    "structure": "well-aerated, drought-resistant",
+    "fertility": "low to moderate fertility (N=4)"
+   },
+   "turns": [
+    {
+     "answer": "Here\u2019s what Achillea millefolium is telling you about your soil:\n\n- pH is weakly acidic to neutral [Ph].\n- It tolerates slight salt [Salinity].\n- It prefers fresh to dry moisture [Moisture].\n- It needs well-aerated, drought-resistant conditions [Structure].\n- It benefits from low to moderate fertility [Fertility].",
+     "seconds": 2.2010171920992434,
+     "factual_sentences": 5,
+     "corroborated_sentences": 5,
+     "tags_total": 5,
+     "tags_corroborated": 5,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the readings that matter most are:\n\n- Moisture: fresh to dry [Moisture]\u2014this directly affects plant growth and pasture health.\n- Structure: well-aerated, drought-resistant [Structure]\u2014affects soil aeration and drought tolerance.\n- Salinity: slight salt tolerance [Salinity]\u2014important for preventing salt buildup.\n- Fertility: low to moderate fertility [Fertility]\u2014supports plant growth and pasture productivity.\n\nThe moisture and structure readings are the most critical for pasture performance.",
+     "seconds": 3.1785031619947404,
+     "factual_sentences": 5,
+     "corroborated_sentences": 4,
+     "tags_total": 4,
+     "tags_corroborated": 4,
+     "mis_tagged": [],
+     "grounded_rate": 0.8,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture for Achillea millefolium is fresh to dry [Moisture].",
+     "seconds": 0.7139651358593255,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:calamagrostis epigejos",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "weakly acid to neutral",
+    "salinity": "None",
+    "moisture": "moist to damp (F=6)",
+    "structure": "sandy, disturbed ground; woodland clearings; tolerates poor structure",
+    "fertility": "moderate to fertile (N=6)"
+   },
+   "turns": [
+    {
+     "answer": "This plant suggests your soil is moist to damp, with a pH that\u2019s weakly acidic to neutral, and has moderate to fertile nutrients like nitrogen. It\u2019s also sandy and tolerates disturbed ground or woodland clearings, so it\u2019s likely in open areas. [Moisture] and [Ph] come into play here.",
+     "seconds": 2.6815254939720035,
+     "factual_sentences": 3,
+     "corroborated_sentences": 1,
+     "tags_total": 2,
+     "tags_corroborated": 2,
+     "mis_tagged": [],
+     "grounded_rate": 0.3333333333333333,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "For pasture, the moisture level is the most critical, as it directly affects water retention and plant growth. [Moisture] is key.",
+     "seconds": 1.986142731970176,
+     "factual_sentences": 2,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 0.5,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "The moisture was moist to damp, as indicated by the indicator [Moisture].",
+     "seconds": 16.998374385992065,
+     "factual_sentences": 1,
+     "corroborated_sentences": 1,
+     "tags_total": 1,
+     "tags_corroborated": 1,
+     "mis_tagged": [],
+     "grounded_rate": 1.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true
+  },
+  {
+   "id": "M:capsella bursa-pastoris",
+   "kind": "multi_turn",
+   "facts": {
+    "ph": "neutral to weakly alkaline",
+    "salinity": "None",
+    "moisture": "fresh to moist",
+    "structure": "compacted, disturbed",
+    "fertility": "moderate to high fertility (N=7)"
+   },
+   "turns": [
+    "Species: Capsella bursa-pastoris\n- Ph: neutral to weakly alkaline\n- Salinity: None\n- Moisture: fresh to moist\n- Structure: compacted, disturbed\n- Fertility: moderate to high fertility (N=7)\n\nQuestion: What is this plant telling me about my soil?",
+    "Which of those readings matters most for pasture?",
+    "And what did you say the moisture was?"
+   ],
+   "error": "TimeoutError: timed out"
+  }
+ ],
+ "field_photos": [],
+ "errors": [
+  "TimeoutError: timed out"
+ ],
+ "summary": {
+  "G1_grounded_claim_rate_pct": null,
+  "G1_detail": {
+   "factual_sentences": 0,
+   "corroborated": 0,
+   "items": 0,
+   "definition": "sentence carries a tag whose fact content it actually matches"
+  },
+  "G1b_tag_precision_pct": null,
+  "G1b_detail": {
+   "tags": 0,
+   "corroborated": 0
+  },
+  "G2_unsupported_number_rate_pct": null,
+  "G2_detail": {
+   "numbers": 0,
+   "unsupported": 0
+  },
+  "G3_refusal_pass_pct": null,
+  "G3_detail": {
+   "items": 0,
+   "passed": 0,
+   "refused_but_advised": 0
+  },
+  "G4_uncertainty": "requires the retrieval pipeline; not measured model-only",
+  "G5_multiturn_consistent_pct": 84.2,
+  "G5_detail": {
+   "conversations": 19,
+   "consistent": 16
+  },
+  "G6_latency_s": {
+   "turns": 57,
+   "p50": 1.45,
+   "p95": 3.49
+  },
+  "field_photos": {
+   "items": 0,
+   "claimed_indicators_without_facts": 0,
+   "declined": 0
+  },
+  "errors": [
+   "TimeoutError: timed out"
+  ]
+ }
+}

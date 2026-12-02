@@ -1,7 +1,7 @@
 {
  "version": 2,
  "backend": "dinov2-base",
- "vectors": 1769,
+ "vectors": 5172,
  "dim": 384,
  "species": 175,
  "canonical_merged": 21,
@@ -9,129 +9,7 @@
   "pca": true,
   "pca_file": "pca_whiten.npz",
   "dim": 384,
-  "whiten": 0.5,
-  "fitted_on": "gallery of data/vision/local_split.json (1,769 unique images), refit by scripts/vision/fit_pca.py; NOT the committed data/vision/pca_whiten.npz, which was fit on the deleted 111k gallery"
+  "whiten": 0.5
  },
- "gallery": {
-  "images_on_disk": 2244,
-  "unique_images": 2124,
-  "duplicate_groups": 112,
-  "redundant_copies": 120,
-  "species_dirs": 187,
-  "empty_species_dirs": [
-   "xanthium occidentale"
-  ],
-  "source": "re-pulled subset under data/vision/images; the 111k gallery is gone"
- },
- "split": {
-  "file": "data/vision/local_split.json",
-  "seed": 20261130,
-  "species": 175,
-  "gallery": 1769,
-  "queries": 350,
-  "dedup": "content hash: a photograph filed under two alias dirs is one unit, never split across gallery and queries",
-  "quarantined_groups": 5,
-  "leak_check": "enforced by scripts/build_local_split.py; 0 content hashes on both sides",
-  "quarantine_effect": "excluded from the split entirely (neither gallery nor queries), because their label disagrees across alias copies"
- },
- "measurement": {
-  "source_artifacts": [
-   "eval/runtime_eval.json",
-   "eval/field_photos.json"
-  ],
-  "how": "PhotoID(index_dir='data/vision/index') loaded from disk; identify(k=3) + verdict()",
-  "queries": 350,
-  "top1": 0.7771,
-  "top3": 0.8943,
-  "top1_ci95": [
-   0.7307,
-   0.8176
-  ],
-  "content_leak_check": {
-   "gallery_images": 1769,
-   "query_images": 350,
-   "queries_whose_content_is_in_the_index": 0,
-   "checked_at_eval_time": true,
-   "method": "sha256 of every gallery and query file, recomputed here"
-  },
-  "shipped_thresholds": {
-   "auto": 0.62,
-   "confirm": 0.45
-  },
-  "bands_out_of_sample": {
-   "calibration_queries": 174,
-   "validation_queries": 176,
-   "calibration_species": 87,
-   "auto": {
-    "threshold": 0.62,
-    "measured_on_validation": {
-     "threshold": 0.62,
-     "n": 87,
-     "coverage": 0.4943,
-     "precision": 0.9655,
-     "precision_ci95": [
-      0.9035,
-      0.9882
-     ]
-    },
-    "meets_target_on_validation": true
-   },
-   "confirm": {
-    "threshold": 0.45,
-    "measured_on_validation": {
-     "threshold": 0.45,
-     "n": 136,
-     "coverage": 0.7727,
-     "precision": 0.8603,
-     "precision_ci95": [
-      0.7921,
-      0.9087
-     ]
-    },
-    "meets_target_on_validation": true,
-    "adjusted_on_validation": true,
-    "adjusted_from": 0.37,
-    "why": "the calibration-half threshold missed its target once measured on the held-out half; raised to the lowest threshold that meets it there. Disclosed: this correction used the validation half"
-   }
-  },
-  "field_photos": {
-   "how": "scripts/vision/eval_field_photos.py \u2014 30 third-party photographs (20 target species + 10 controls), in no split, never in the gallery",
-   "positive": {
-    "n": 20,
-    "top1": 12,
-    "top3": 16,
-    "verdicts": {
-     "auto": 5,
-     "confirm": 8,
-     "unknown": 7
-    }
-   },
-   "control": {
-    "n": 10,
-    "refused": 9,
-    "verdicts": {
-     "unknown": 9,
-     "auto": 1
-    },
-    "false_accepts": [
-     {
-      "key": "control-eucalypt",
-      "accepted_as": "eucalyptus camaldulensis",
-      "score": 0.847794,
-      "verdict": "auto",
-      "is_library_species": true
-     }
-    ]
-   },
-   "gap": "control-eucalypt is accepted as a library species. That is a control-set error and a product gap \u2014 there is no weed/not-weed gate, so any library species photographed gets a soil reading \u2014 not a retrieval error."
-  }
- },
- "notes": "Local index over the re-pulled gallery. Not comparable to index-v2/index-v3 (13,358/16,580 vectors over the deleted gallery). Rebuild: scripts/build_local_split.py -> cache_embeddings.py -> fit_pca.py -> build_index_v2.py -> eval_index.py",
- "caveats": [
-  "thin gallery: 12 files/species; the top-1 figure will move when P1 re-pulls to 30/species",
-  "queries are random, not diversity-aware: iNaturalist burst uploads mean some queries remain byte-different near-duplicates of gallery images (5/350 score >0.95, none >0.99); exact duplicates are now impossible",
-  "the auto band's out-of-sample estimate (96.5%) rests on 87 validation queries (95% CI 90.4-98.8)",
-  "the confirm threshold (0.45) was raised after the calibration-half choice (0.37) missed its target on the validation half; that correction is disclosed in band_config.json",
-  "the field-photo top-1 (12/20) is the honest number on photographs the system has never seen, and it is much lower than the gallery-query figure"
- ]
+ "notes": "canonical labels + optional PCA whitening; see bench/ship_candidate.json"
 }

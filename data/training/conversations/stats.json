@@ -1,0 +1,20 @@
+{
+ "counts": {
+  "A_read": 3725,
+  "B_confirm": 298,
+  "D_bad_photo": 298,
+  "E_followup": 447,
+  "F_second_species": 445,
+  "H_text_only": 596,
+  "C_no_data": 27,
+  "C_not_in_library": 300,
+  "G_refusal": 60
+ },
+ "train": 5612,
+ "val": 584,
+ "train_species": 135,
+ "val_species": 15,
+ "excluded_species": 38,
+ "assistant_turns": 7088,
+ "seed": 20261202
+}

@@ -1,0 +1,58 @@
+# AUGURY — MiniCPM-V 4.7 1B SFT (LLaMA-Factory)
+#
+# One recipe, two runs. `METHOD=lora` for the cheap baseline, `METHOD=full` for the
+# real fine-tune; scripts/train/cloud/run.sh selects by swapping finetuning_type
+# and the learning-rate block below.
+#
+# Requirements that are NOT in this file:
+#   DOWNSAMPLE_MODE=4x   environment variable — selects the visual token budget
+#   freeze_vision_tower: false — every official VLM walkthrough unfreezes it; a
+#     frozen tower is the usual cause of a model that discusses images generically
+#     but not *the* image.
+#   packing: false — OpenBMB states packed training is broken with current
+#     transformers on these models.
+
+### model
+model_name_or_path: openbmb/MiniCPM-V-4.7-1B
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora            # run.sh rewrites this to `full` for METHOD=full
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+freeze_vision_tower: false
+image_max_pixels: 12845056
+
+### dataset
+dataset: augury_conv
+eval_dataset: augury_conv_val
+dataset_dir: data/training/conversations
+template: minicpmv4_7
+cutoff_len: 2048
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+overwrite_cache: true
+packing: false
+
+### output
+output_dir: ./runs/augury-vlm
+logging_steps: 10
+save_steps: 200
+save_total_limit: 2
+plot_loss: true
+overwrite_output_dir: true
+
+### train — LoRA profile (run.sh rewrites for full FT)
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-4
+num_train_epochs: 2
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+max_grad_norm: 1.0
+weight_decay: 0.01

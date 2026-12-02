@@ -1,46 +1,46 @@
 {
  "summary": {
-  "index_dir": "/home/josh/projects/AUGURY/data/vision/index",
+  "index_dir": "data/vision/index",
   "split": "data/vision/images",
   "split_seed": 20261130,
   "queries": 350,
   "species": 175,
-  "ntotal": 1769,
-  "top1": 0.7771,
-  "top3": 0.8943,
-  "hit1": 272,
-  "hit3": 313,
+  "ntotal": 5172,
+  "top1": 0.8229,
+  "top3": 0.92,
+  "hit1": 288,
+  "hit3": 322,
   "top1_ci95": [
-   0.7307,
-   0.8176
+   0.7794,
+   0.8593
   ],
   "targets": {
    "auto": 0.95,
    "confirm": 0.85
   },
   "shipped_thresholds": {
-   "auto": 0.62,
+   "auto": 0.63,
    "confirm": 0.45
   },
   "bands_at_shipped_thresholds_all_queries": {
    "auto": {
-    "threshold": 0.62,
-    "n": 175,
-    "coverage": 0.5,
-    "precision": 0.9657,
+    "threshold": 0.63,
+    "n": 195,
+    "coverage": 0.5571,
+    "precision": 0.959,
     "precision_ci95": [
-     0.9272,
-     0.9842
+     0.9211,
+     0.9791
     ]
    },
    "confirm": {
     "threshold": 0.45,
-    "n": 281,
-    "coverage": 0.8029,
-    "precision": 0.8683,
+    "n": 320,
+    "coverage": 0.9143,
+    "precision": 0.8625,
     "precision_ci95": [
-     0.8238,
-     0.9029
+     0.8204,
+     0.896
     ]
    },
    "note": "selected and scored on the same queries \u2014 optimistic; bands_out_of_sample is the honest figure"
@@ -50,39 +50,39 @@
    "validation_queries": 176,
    "calibration_species": 87,
    "auto": {
-    "threshold": 0.62,
+    "threshold": 0.63,
     "measured_on_validation": {
-     "threshold": 0.62,
-     "n": 87,
-     "coverage": 0.4943,
-     "precision": 0.9655,
+     "threshold": 0.63,
+     "n": 95,
+     "coverage": 0.5398,
+     "precision": 0.9579,
      "precision_ci95": [
-      0.9035,
-      0.9882
+      0.8967,
+      0.9835
      ]
     },
-    "meets_target_on_validation": true
+    "meets_target_on_validation": true,
+    "adjusted_on_validation": true,
+    "adjusted_from": 0.6,
+    "why": "the calibration-half threshold missed its target once measured on the held-out half; raised to the lowest threshold that meets it there. Disclosed: this correction used the validation half"
    },
    "confirm": {
     "threshold": 0.45,
     "measured_on_validation": {
      "threshold": 0.45,
-     "n": 136,
-     "coverage": 0.7727,
-     "precision": 0.8603,
+     "n": 156,
+     "coverage": 0.8864,
+     "precision": 0.8718,
      "precision_ci95": [
-      0.7921,
-      0.9087
+      0.8103,
+      0.9155
      ]
     },
-    "meets_target_on_validation": true,
-    "adjusted_on_validation": true,
-    "adjusted_from": 0.37,
-    "why": "the calibration-half threshold missed its target once measured on the held-out half; raised to the lowest threshold that meets it there. Disclosed: this correction used the validation half"
+    "meets_target_on_validation": true
    }
   },
   "content_leak_check": {
-   "gallery_images": 1769,
+   "gallery_images": 5172,
    "query_images": 350,
    "queries_whose_content_is_in_the_index": 0,
    "checked_at_eval_time": true,
@@ -91,456 +91,470 @@
  },
  "rows": [
   {
-   "query": "acacia nilotica/557826_750807823.jpg",
+   "query": "acacia nilotica/557826_747365200.jpg",
    "gt": "acacia nilotica",
    "top1": "acacia nilotica",
-   "score": 0.5524442195892334,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "acacia nilotica",
-    "lantana camara",
-    "sorghum halepense"
-   ]
-  },
-  {
-   "query": "acacia nilotica/557826_750807981.jpg",
-   "gt": "acacia nilotica",
-   "top1": "acacia nilotica",
-   "score": 0.7330219745635986,
+   "score": 0.8353985548019409,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "acacia nilotica",
-    "mimosa pigra",
-    "tamarix aphylla"
+    "cynodon dactylon",
+    "trifolium repens"
    ]
   },
   {
-   "query": "achillea millefolium/52821_768130870.jpg",
+   "query": "acacia nilotica/557826_750807970.jpg",
+   "gt": "acacia nilotica",
+   "top1": "acacia nilotica",
+   "score": 0.7202408909797668,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "acacia nilotica",
+    "prosopis spp"
+   ]
+  },
+  {
+   "query": "achillea millefolium/52821_768444967.jpg",
    "gt": "achillea millefolium",
    "top1": "achillea millefolium",
-   "score": 0.5839791893959045,
+   "score": 0.6618309617042542,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "achillea millefolium"
+   ]
+  },
+  {
+   "query": "achillea millefolium/52821_769994108.jpg",
+   "gt": "achillea millefolium",
+   "top1": "achillea millefolium",
+   "score": 0.47335079312324524,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "achillea millefolium",
-    "tanacetum vulgare",
-    "parthenium hysterophorus"
+    "achillea millefolium"
    ]
   },
   {
-   "query": "achillea millefolium/52821_768444952.jpg",
-   "gt": "achillea millefolium",
-   "top1": "achillea millefolium",
-   "score": 0.38525354862213135,
+   "query": "agrostis capillaris/75312_720332649.jpg",
+   "gt": "agrostis capillaris",
+   "top1": "agrostis capillaris",
+   "score": 0.7202051877975464,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "achillea millefolium",
-    "cirsium palustre",
-    "parthenium hysterophorus"
+    "agrostis capillaris",
+    "deschampsia cespitosa",
+    "poa trivialis"
    ]
   },
   {
-   "query": "agrostis capillaris/75312_739599916.jpg",
+   "query": "agrostis capillaris/75312_748629841.jpg",
    "gt": "agrostis capillaris",
    "top1": "agrostis stolonifera",
-   "score": 0.45927271246910095,
+   "score": 0.4822293221950531,
    "hit1": false,
    "hit3": false,
    "verdict": "confirm",
    "top3": [
     "agrostis stolonifera",
-    "deschampsia cespitosa",
-    "festuca rubra"
-   ]
-  },
-  {
-   "query": "agrostis capillaris/75312_751862529.jpg",
-   "gt": "agrostis capillaris",
-   "top1": "deschampsia cespitosa",
-   "score": 0.33549511432647705,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "deschampsia cespitosa",
-    "agrostis capillaris",
-    "bent grass"
-   ]
-  },
-  {
-   "query": "agrostis stolonifera/69931_760424685.jpg",
-   "gt": "agrostis stolonifera",
-   "top1": "hymenachne amplexicaulis",
-   "score": 0.37462812662124634,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "hymenachne amplexicaulis",
-    "persicaria hydropiper",
-    "carex hirta"
-   ]
-  },
-  {
-   "query": "agrostis stolonifera/69931_767357407.jpg",
-   "gt": "agrostis stolonifera",
-   "top1": "poa trivialis",
-   "score": 0.6027042865753174,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "auto",
-   "top3": [
-    "poa trivialis",
-    "agrostis capillaris",
-    "deschampsia cespitosa"
-   ]
-  },
-  {
-   "query": "allocasuarina verticillata/122323_768152384.jpg",
-   "gt": "allocasuarina verticillata",
-   "top1": "allocasuarina verticillata",
-   "score": 0.6377223134040833,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "allocasuarina verticillata",
-    "tamarix aphylla",
-    "equisetum arvense"
-   ]
-  },
-  {
-   "query": "allocasuarina verticillata/122323_768152385.jpg",
-   "gt": "allocasuarina verticillata",
-   "top1": "parkinsonia aculeata",
-   "score": 0.5951308608055115,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "parkinsonia aculeata",
-    "allocasuarina verticillata",
-    "hakea spp"
-   ]
-  },
-  {
-   "query": "alopecurus pratensis/71141_762872475.jpg",
-   "gt": "alopecurus pratensis",
-   "top1": "alopecurus pratensis",
-   "score": 0.4680313467979431,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
     "alopecurus pratensis",
-    "anthoxanthum odoratum",
-    "dactylis glomerata"
+    "lolium perenne"
    ]
   },
   {
-   "query": "alopecurus pratensis/71141_763278414.jpg",
-   "gt": "alopecurus pratensis",
-   "top1": "lagurus ovatus",
-   "score": 0.4643252491950989,
+   "query": "agrostis stolonifera/69931_726755654.jpg",
+   "gt": "agrostis stolonifera",
+   "top1": "asphodelus fistulosus",
+   "score": 0.421253502368927,
    "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
+   "hit3": true,
+   "verdict": "unknown",
    "top3": [
-    "lagurus ovatus",
-    "paspalum dilatatum",
+    "asphodelus fistulosus",
+    "agrostis stolonifera",
     "cynodon dactylon"
    ]
   },
   {
-   "query": "amaranthus retroflexus/58776_765793789.jpg",
-   "gt": "amaranthus retroflexus",
-   "top1": "amaranthus retroflexus",
-   "score": 0.5387190580368042,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "amaranthus retroflexus",
-    "cenchrus ciliaris",
-    "dactyloctenium radulans"
-   ]
-  },
-  {
-   "query": "amaranthus retroflexus/58776_766195530.jpg",
-   "gt": "amaranthus retroflexus",
-   "top1": "convolvulus arvensis",
-   "score": 0.3967031240463257,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "convolvulus arvensis",
-    "amaranthus retroflexus",
-    "echinochloa crus-galli"
-   ]
-  },
-  {
-   "query": "andropogon gayanus/208518_650353266.jpg",
-   "gt": "andropogon gayanus",
-   "top1": "andropogon gayanus",
-   "score": 0.794574499130249,
+   "query": "agrostis stolonifera/69931_751228825.jpg",
+   "gt": "agrostis stolonifera",
+   "top1": "agrostis stolonifera",
+   "score": 0.6532773971557617,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
+    "agrostis stolonifera",
+    "austrodanthonia spp",
+    "juncus bufonius"
+   ]
+  },
+  {
+   "query": "allocasuarina verticillata/122323_744662750.jpg",
+   "gt": "allocasuarina verticillata",
+   "top1": "allocasuarina verticillata",
+   "score": 0.7111650705337524,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "allocasuarina verticillata",
+    "hakea spp",
+    "parkinsonia aculeata"
+   ]
+  },
+  {
+   "query": "allocasuarina verticillata/122323_744662784.jpg",
+   "gt": "allocasuarina verticillata",
+   "top1": "allocasuarina verticillata",
+   "score": 0.7050171494483948,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "allocasuarina verticillata",
+    "hakea spp",
+    "parkinsonia aculeata"
+   ]
+  },
+  {
+   "query": "alopecurus pratensis/71141_756268826.jpg",
+   "gt": "alopecurus pratensis",
+   "top1": "alopecurus pratensis",
+   "score": 0.837522566318512,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "alopecurus pratensis",
+    "astrebia spp",
+    "cenchrus ciliaris"
+   ]
+  },
+  {
+   "query": "alopecurus pratensis/71141_757416240.jpg",
+   "gt": "alopecurus pratensis",
+   "top1": "festuca rubra",
+   "score": 0.4881599247455597,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "festuca rubra",
+    "deschampsia cespitosa",
+    "poa labillardierei"
+   ]
+  },
+  {
+   "query": "amaranthus retroflexus/58776_763832656.jpg",
+   "gt": "amaranthus retroflexus",
+   "top1": "amaranthus retroflexus",
+   "score": 0.6693054437637329,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "amaranthus retroflexus",
+    "prunella vulgaris",
+    "astrebia spp"
+   ]
+  },
+  {
+   "query": "amaranthus retroflexus/58776_764640882.jpg",
+   "gt": "amaranthus retroflexus",
+   "top1": "amaranthus retroflexus",
+   "score": 0.6387125849723816,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "amaranthus retroflexus",
+    "rumex obtusifolius",
+    "filipendula ulmaria"
+   ]
+  },
+  {
+   "query": "andropogon gayanus/208518_641312602.jpg",
+   "gt": "andropogon gayanus",
+   "top1": "andropogon gayanus",
+   "score": 0.47333598136901855,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
     "andropogon gayanus",
+    "arrhenatherum elatius",
+    "chloris gayana"
+   ]
+  },
+  {
+   "query": "andropogon gayanus/208518_721032004.jpg",
+   "gt": "andropogon gayanus",
+   "top1": "andropogon gayanus",
+   "score": 0.5469650030136108,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "andropogon gayanus",
+    "deschampsia cespitosa",
+    "juncus spp"
+   ]
+  },
+  {
+   "query": "anthoxanthum odoratum/75475_766790768.jpg",
+   "gt": "anthoxanthum odoratum",
+   "top1": "anthoxanthum odoratum",
+   "score": 0.5892932415008545,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "anthoxanthum odoratum",
     "arrhenatherum elatius",
     "elymus repens"
    ]
   },
   {
-   "query": "andropogon gayanus/208518_721031960.jpg",
-   "gt": "andropogon gayanus",
-   "top1": "phalaris arundinacea",
-   "score": 0.4690549075603485,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "phalaris arundinacea",
-    "andropogon gayanus",
-    "hordeum leporinum"
-   ]
-  },
-  {
-   "query": "anthoxanthum odoratum/75475_767438195.jpg",
+   "query": "anthoxanthum odoratum/75475_768347288.jpg",
    "gt": "anthoxanthum odoratum",
-   "top1": "austrodanthonia spp",
-   "score": 0.5367547869682312,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "austrodanthonia spp",
-    "poa trivialis",
-    "anthoxanthum odoratum"
-   ]
-  },
-  {
-   "query": "anthoxanthum odoratum/75475_768347284.jpg",
-   "gt": "anthoxanthum odoratum",
-   "top1": "cynodon dactylon",
-   "score": 0.250465452671051,
+   "top1": "plantago lanceolata",
+   "score": 0.460824579000473,
    "hit1": false,
    "hit3": false,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
+    "plantago lanceolata",
     "cynodon dactylon",
-    "astrebia spp",
-    "arrhenatherum elatius"
+    "urochloa panicoides"
    ]
   },
   {
-   "query": "arctotheca calendula/56024_767785484.jpg",
+   "query": "arctotheca calendula/56024_767647857.jpg",
    "gt": "arctotheca calendula",
    "top1": "arctotheca calendula",
-   "score": 0.7420320510864258,
+   "score": 0.7561876773834229,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "arctotheca calendula",
-    "senecio madagascariensis",
-    "romulea rosea"
+    "arctotheca calendula"
    ]
   },
   {
-   "query": "arctotheca calendula/56024_768464661.jpg",
+   "query": "arctotheca calendula/56024_769637819.jpg",
    "gt": "arctotheca calendula",
    "top1": "arctotheca calendula",
-   "score": 0.6375426650047302,
+   "score": 0.8173060417175293,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "arctotheca calendula",
-    "ficaria verna",
-    "taraxacum officinale"
+    "arctotheca calendula"
    ]
   },
   {
-   "query": "argemone mexicana/128533_766308854.jpg",
+   "query": "argemone mexicana/128533_758766943.jpg",
    "gt": "argemone mexicana",
    "top1": "argemone mexicana",
-   "score": 0.9387722015380859,
+   "score": 0.5738781690597534,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "argemone mexicana",
+    "carthamus lanatus",
+    "sisymbrium irio"
+   ]
+  },
+  {
+   "query": "argemone mexicana/128533_766308760.jpg",
+   "gt": "argemone mexicana",
+   "top1": "argemone mexicana",
+   "score": 0.68268221616745,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "argemone mexicana",
-    "cirsium arvense"
-   ]
-  },
-  {
-   "query": "argemone mexicana/128533_767631841.jpg",
-   "gt": "argemone mexicana",
-   "top1": "argemone mexicana",
-   "score": 0.816795825958252,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "argemone mexicana",
+    "cirsium vulgare",
     "carthamus lanatus"
    ]
   },
   {
-   "query": "arrhenatherum elatius/75583_754281598.jpg",
+   "query": "arrhenatherum elatius/75583_741786520.jpg",
    "gt": "arrhenatherum elatius",
-   "top1": "arrhenatherum elatius",
-   "score": 0.6520845293998718,
-   "hit1": true,
-   "hit3": true,
+   "top1": "austrodanthonia spp",
+   "score": 0.6497597694396973,
+   "hit1": false,
+   "hit3": false,
    "verdict": "auto",
    "top3": [
-    "arrhenatherum elatius",
-    "holcus lanatus",
+    "austrodanthonia spp",
+    "bromus hordeaceus",
     "festuca rubra"
    ]
   },
   {
-   "query": "arrhenatherum elatius/75583_754281630.jpg",
+   "query": "arrhenatherum elatius/75583_742077258.jpg",
    "gt": "arrhenatherum elatius",
-   "top1": "arrhenatherum elatius",
-   "score": 0.6673318147659302,
+   "top1": "austrodanthonia spp",
+   "score": 0.5263199806213379,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "austrodanthonia spp",
+    "agrostis capillaris",
+    "arrhenatherum elatius"
+   ]
+  },
+  {
+   "query": "artemisia vulgaris/52856_768899504.jpg",
+   "gt": "artemisia vulgaris",
+   "top1": "artemisia vulgaris",
+   "score": 0.8473231792449951,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "arrhenatherum elatius",
-    "bent grass",
-    "holcus lanatus"
+    "artemisia vulgaris",
+    "filipendula ulmaria",
+    "amaranthus retroflexus"
    ]
   },
   {
-   "query": "artemisia vulgaris/52856_767470289.jpg",
+   "query": "artemisia vulgaris/52856_769473572.jpg",
    "gt": "artemisia vulgaris",
    "top1": "artemisia vulgaris",
-   "score": 0.458903431892395,
+   "score": 0.5441945791244507,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "artemisia vulgaris",
-    "ranunculus repens",
-    "oenanthe crocata"
+    "crataegus monogyna"
    ]
   },
   {
-   "query": "artemisia vulgaris/52856_767883384.jpg",
-   "gt": "artemisia vulgaris",
-   "top1": "galium aparine",
-   "score": 0.35826224088668823,
-   "hit1": false,
+   "query": "asphodelus fistulosus/75606_761956179.jpg",
+   "gt": "asphodelus fistulosus",
+   "top1": "asphodelus fistulosus",
+   "score": 0.630469560623169,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "asphodelus fistulosus"
+   ]
+  },
+  {
+   "query": "astrebia spp/577102_627943573.jpg",
+   "gt": "astrebia spp",
+   "top1": "astrebia spp",
+   "score": 0.35702842473983765,
+   "hit1": true,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
-    "galium aparine",
-    "artemisia vulgaris",
-    "hypericum perforatum"
-   ]
-  },
-  {
-   "query": "astrebia spp/577102_724374436.jpg",
-   "gt": "astrebia spp",
-   "top1": "bromus hordeaceus",
-   "score": 0.5650393962860107,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "bromus hordeaceus",
     "astrebia spp",
-    "themeda triandra"
+    "lepidosperma spp",
+    "juncus bufonius"
    ]
   },
   {
-   "query": "astrebia spp/577102_724374505.jpg",
+   "query": "astrebia spp/577102_627951466.jpg",
    "gt": "astrebia spp",
    "top1": "astrebia spp",
-   "score": 0.807684600353241,
+   "score": 0.5788241624832153,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "astrebia spp",
     "alopecurus pratensis",
-    "bromus hordeaceus"
+    "carex hirta"
    ]
   },
   {
-   "query": "atriplex nummularia/75711_692313711.jpg",
+   "query": "atriplex nummularia/75711_677215450.jpg",
    "gt": "atriplex nummularia",
    "top1": "atriplex nummularia",
-   "score": 0.38431262969970703,
+   "score": 0.589136004447937,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
     "atriplex nummularia",
-    "rhagodia spinescens",
+    "maireana brevifolia",
+    "rhagodia spinescens"
+   ]
+  },
+  {
+   "query": "atriplex nummularia/75711_677278036.jpg",
+   "gt": "atriplex nummularia",
+   "top1": "atriplex nummularia",
+   "score": 0.6533525586128235,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "atriplex nummularia",
+    "maireana brevifolia",
+    "cryptostegia grandiflora"
+   ]
+  },
+  {
+   "query": "atriplex vesicaria/159093_185494455.jpg",
+   "gt": "atriplex vesicaria",
+   "top1": "atriplex vesicaria",
+   "score": 0.6791444420814514,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
     "atriplex vesicaria"
    ]
   },
   {
-   "query": "atriplex nummularia/75711_766343728.jpg",
-   "gt": "atriplex nummularia",
-   "top1": "atriplex nummularia",
-   "score": 0.49672931432724,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "atriplex nummularia",
-    "atriplex vesicaria",
-    "malva parviflora"
-   ]
-  },
-  {
-   "query": "atriplex vesicaria/159093_218142251.jpg",
-   "gt": "atriplex vesicaria",
-   "top1": "rhagodia spinescens",
-   "score": 0.546542763710022,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "rhagodia spinescens",
-    "atriplex vesicaria",
-    "atriplex nummularia"
-   ]
-  },
-  {
-   "query": "atriplex vesicaria/159093_251381295.jpg",
+   "query": "atriplex vesicaria/159093_82407112.jpg",
    "gt": "atriplex vesicaria",
    "top1": "atriplex vesicaria",
-   "score": 0.5764548778533936,
+   "score": 0.4944804906845093,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "atriplex vesicaria",
-    "atriplex nummularia",
-    "maireana brevifolia"
+    "rhagodia spinescens"
    ]
   },
   {
-   "query": "austrocylindropuntia spp/320087_764484193.jpg",
+   "query": "austrocylindropuntia spp/320087_764982825.jpg",
+   "gt": "austrocylindropuntia spp",
+   "top1": "opuntia spp",
+   "score": 0.7060101628303528,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "opuntia spp",
+    "austrocylindropuntia spp"
+   ]
+  },
+  {
+   "query": "austrocylindropuntia spp/320087_766695718.jpg",
    "gt": "austrocylindropuntia spp",
    "top1": "austrocylindropuntia spp",
-   "score": 0.8063374757766724,
+   "score": 0.8672701120376587,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -550,401 +564,379 @@
    ]
   },
   {
-   "query": "austrocylindropuntia spp/320087_767579552.jpg",
-   "gt": "austrocylindropuntia spp",
-   "top1": "austrocylindropuntia spp",
-   "score": 0.8810927867889404,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "austrocylindropuntia spp",
-    "opuntia spp"
-   ]
-  },
-  {
-   "query": "austrodanthonia spp/72337_767776233.jpg",
+   "query": "austrodanthonia spp/72337_769943152.jpg",
    "gt": "austrodanthonia spp",
    "top1": "austrodanthonia spp",
-   "score": 0.8561631441116333,
+   "score": 0.41891157627105713,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "austrodanthonia spp",
+    "veronica officinalis",
+    "austrostipa spp"
+   ]
+  },
+  {
+   "query": "austrodanthonia spp/72337_769943347.jpg",
+   "gt": "austrodanthonia spp",
+   "top1": "austrodanthonia spp",
+   "score": 0.8855329751968384,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "austrodanthonia spp",
-    "hyparrhenia hirta",
+    "austrostipa spp",
     "alopecurus pratensis"
    ]
   },
   {
-   "query": "austrodanthonia spp/72337_768088063.jpg",
-   "gt": "austrodanthonia spp",
-   "top1": "deschampsia cespitosa",
-   "score": 0.48313242197036743,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "deschampsia cespitosa",
-    "agrostis capillaris",
-    "austrodanthonia spp"
-   ]
-  },
-  {
-   "query": "austrostipa spp/196944_768217094.jpg",
+   "query": "austrostipa spp/196944_767752323.jpg",
    "gt": "austrostipa spp",
    "top1": "austrostipa spp",
-   "score": 0.7786220908164978,
+   "score": 0.7619116902351379,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "austrostipa spp",
-    "poa labillardierei",
-    "hyparrhenia hirta"
+    "brassica tournefortii",
+    "urtica urens"
    ]
   },
   {
-   "query": "austrostipa spp/196944_768473090.jpg",
+   "query": "austrostipa spp/196944_768474916.jpg",
    "gt": "austrostipa spp",
-   "top1": "baumea juncea",
-   "score": 0.5548093914985657,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
-   "top3": [
-    "baumea juncea",
-    "lepidosperma spp",
-    "hyparrhenia hirta"
-   ]
-  },
-  {
-   "query": "banksia spp/64518_767862385.jpg",
-   "gt": "banksia spp",
-   "top1": "banksia spp",
-   "score": 0.7987757325172424,
+   "top1": "austrostipa spp",
+   "score": 0.5794834494590759,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
-    "banksia spp",
-    "cirsium vulgare",
-    "carthamus lanatus"
+    "austrostipa spp",
+    "hyparrhenia hirta",
+    "themeda triandra"
    ]
   },
   {
    "query": "banksia spp/64518_767866500.jpg",
    "gt": "banksia spp",
    "top1": "banksia spp",
-   "score": 0.9483587741851807,
+   "score": 0.9552359580993652,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "banksia spp",
-    "callistemon spp",
-    "galium aparine"
+    "trifolium pratense",
+    "callistemon spp"
    ]
   },
   {
-   "query": "barley grass/52796_767339278.jpg",
+   "query": "banksia spp/64518_768132634.jpg",
+   "gt": "banksia spp",
+   "top1": "banksia spp",
+   "score": 0.4865873157978058,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "banksia spp",
+    "callistemon spp"
+   ]
+  },
+  {
+   "query": "barley grass/52796_767339279.jpg",
    "gt": "hordeum leporinum",
    "top1": "hordeum leporinum",
-   "score": 0.7827049493789673,
+   "score": 0.7493268251419067,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "hordeum leporinum",
-    "anthoxanthum odoratum",
-    "poa trivialis"
+    "pennisetum setaceum",
+    "setaria viridis"
    ]
   },
   {
-   "query": "barley grass/52796_768256470.jpg",
+   "query": "barley grass/52796_768361118.jpg",
    "gt": "hordeum leporinum",
-   "top1": "setaria viridis",
-   "score": 0.5785475373268127,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "setaria viridis",
-    "hordeum leporinum",
-    "pennisetum setaceum"
-   ]
-  },
-  {
-   "query": "baumea juncea/323898_727846660.jpg",
-   "gt": "baumea juncea",
-   "top1": "baumea juncea",
-   "score": 0.40649908781051636,
+   "top1": "hordeum leporinum",
+   "score": 0.7405803203582764,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
+   "top3": [
+    "hordeum leporinum"
+   ]
+  },
+  {
+   "query": "baumea juncea/323898_769275940.jpg",
+   "gt": "baumea juncea",
+   "top1": "baumea juncea",
+   "score": 0.7923334240913391,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
    "top3": [
     "baumea juncea",
     "lepidosperma spp",
-    "bent grass"
+    "andropogon gayanus"
    ]
   },
   {
-   "query": "baumea juncea/323898_766140455.jpg",
+   "query": "baumea juncea/323898_769275991.jpg",
    "gt": "baumea juncea",
-   "top1": "deschampsia cespitosa",
-   "score": 0.4002208113670349,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
+   "top1": "baumea juncea",
+   "score": 0.702103853225708,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
    "top3": [
-    "deschampsia cespitosa",
-    "austrostipa spp",
+    "baumea juncea",
+    "poa labillardierei",
     "lepidosperma spp"
    ]
   },
   {
-   "query": "bellis perennis/55563_768348530.jpg",
+   "query": "bellis perennis/55563_768539292.jpg",
    "gt": "bellis perennis",
-   "top1": "bellis perennis",
-   "score": 0.3714393377304077,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "bellis perennis",
-    "taraxacum officinale",
-    "sonchus arvensis"
-   ]
-  },
-  {
-   "query": "bellis perennis/55563_768478045.jpg",
-   "gt": "bellis perennis",
-   "top1": "bellis perennis",
-   "score": 0.5909211039543152,
-   "hit1": true,
+   "top1": "rumex acetosella",
+   "score": 0.5540104508399963,
+   "hit1": false,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
+    "rumex acetosella",
     "bellis perennis",
-    "hypochaeris radicata",
-    "prunella vulgaris"
+    "veronica officinalis"
    ]
   },
   {
-   "query": "bent grass/288066_766998478.jpg",
-   "gt": "bent grass",
-   "top1": "gahnia spp",
-   "score": 0.44219231605529785,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "gahnia spp",
-    "bent grass",
-    "juncus effusus"
-   ]
-  },
-  {
-   "query": "bent grass/288066_767367214.jpg",
-   "gt": "bent grass",
-   "top1": "bent grass",
-   "score": 0.8235489130020142,
+   "query": "bellis perennis/55563_769436769.jpg",
+   "gt": "bellis perennis",
+   "top1": "bellis perennis",
+   "score": 0.6551598310470581,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "bent grass",
-    "lepidosperma spp",
-    "austrodanthonia spp"
+    "bellis perennis",
+    "plantago major",
+    "cerastium fontanum"
    ]
   },
   {
-   "query": "brassica tournefortii/75870_761489234.jpg",
-   "gt": "brassica tournefortii",
-   "top1": "brassica tournefortii",
-   "score": 0.5109034776687622,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "brassica tournefortii",
-    "carrichtera annua",
-    "digitaria sanguinalis"
-   ]
-  },
-  {
-   "query": "brassica tournefortii/75870_768083491.jpg",
-   "gt": "brassica tournefortii",
-   "top1": "austrocylindropuntia spp",
-   "score": 0.36430323123931885,
+   "query": "bent grass/288066_766998514.jpg",
+   "gt": "bent grass",
+   "top1": "cerastium fontanum",
+   "score": 0.3761667013168335,
    "hit1": false,
    "hit3": false,
    "verdict": "unknown",
    "top3": [
-    "austrocylindropuntia spp",
-    "taraxacum officinale",
-    "sonchus oleraceus"
+    "cerastium fontanum",
+    "deschampsia cespitosa",
+    "nassella neesiana"
    ]
   },
   {
-   "query": "bromus hordeaceus/52703_763428975.jpg",
-   "gt": "bromus hordeaceus",
-   "top1": "bromus hordeaceus",
-   "score": 0.8574917912483215,
+   "query": "bent grass/288066_769103551.jpg",
+   "gt": "bent grass",
+   "top1": "bent grass",
+   "score": 0.7255262732505798,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "bromus hordeaceus",
-    "dactylis glomerata",
-    "poa trivialis"
+    "bent grass",
+    "arrhenatherum elatius",
+    "calamagrostis epigejos"
    ]
   },
   {
-   "query": "bromus hordeaceus/52703_764060413.jpg",
+   "query": "brassica tournefortii/75870_723023959.jpg",
+   "gt": "brassica tournefortii",
+   "top1": "brassica tournefortii",
+   "score": 0.6386085748672485,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "brassica tournefortii",
+    "raphanus raphanistrum",
+    "sisymbrium irio"
+   ]
+  },
+  {
+   "query": "brassica tournefortii/75870_723023962.jpg",
+   "gt": "brassica tournefortii",
+   "top1": "brassica tournefortii",
+   "score": 0.6515161991119385,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "brassica tournefortii",
+    "raphanus raphanistrum",
+    "sisymbrium irio"
+   ]
+  },
+  {
+   "query": "bromus hordeaceus/52703_759412433.jpg",
    "gt": "bromus hordeaceus",
    "top1": "bromus hordeaceus",
-   "score": 0.8498659133911133,
+   "score": 0.894837498664856,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "bromus hordeaceus",
     "anthoxanthum odoratum",
-    "festuca rubra"
+    "poa trivialis"
    ]
   },
   {
-   "query": "calamagrostis epigejos/204260_767775552.jpg",
-   "gt": "calamagrostis epigejos",
-   "top1": "calamagrostis epigejos",
-   "score": 0.6849507093429565,
+   "query": "bromus hordeaceus/52703_768152067.jpg",
+   "gt": "bromus hordeaceus",
+   "top1": "bromus hordeaceus",
+   "score": 0.7135529518127441,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "calamagrostis epigejos",
-    "phalaris arundinacea",
-    "phragmites australis"
+    "bromus hordeaceus",
+    "calamagrostis epigejos"
    ]
   },
   {
-   "query": "calamagrostis epigejos/204260_768378120.jpg",
+   "query": "calamagrostis epigejos/204260_768378298.jpg",
    "gt": "calamagrostis epigejos",
    "top1": "calamagrostis epigejos",
-   "score": 0.9822434186935425,
+   "score": 0.9830138087272644,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "calamagrostis epigejos",
-    "agrostis stolonifera",
-    "phragmites australis"
+    "calamagrostis epigejos"
    ]
   },
   {
-   "query": "callistemon spp/72232_767465711.jpg",
+   "query": "calamagrostis epigejos/204260_769278462.jpg",
+   "gt": "calamagrostis epigejos",
+   "top1": "poa annua",
+   "score": 0.4945700764656067,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "poa annua",
+    "lolium perenne",
+    "andropogon gayanus"
+   ]
+  },
+  {
+   "query": "callistemon spp/72232_768664499.jpg",
    "gt": "callistemon spp",
    "top1": "callistemon spp",
-   "score": 0.447409451007843,
+   "score": 0.6493662595748901,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
     "callistemon spp",
-    "eucalyptus camaldulensis",
-    "mimosa pigra"
+    "sclerolaena muricata",
+    "carthamus lanatus"
    ]
   },
   {
-   "query": "callistemon spp/72232_767740719.jpg",
+   "query": "callistemon spp/72232_769173538.jpg",
    "gt": "callistemon spp",
-   "top1": "hypericum perforatum",
-   "score": 0.44259580969810486,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "hypericum perforatum",
-    "hakea spp",
-    "melaleuca quinquenervia"
-   ]
-  },
-  {
-   "query": "capsella bursa-pastoris/56121_767544473.jpg",
-   "gt": "capsella bursa-pastoris",
-   "top1": "parthenium hysterophorus",
-   "score": 0.338140606880188,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "parthenium hysterophorus",
-    "capsella bursa-pastoris",
-    "carex hirta"
-   ]
-  },
-  {
-   "query": "capsella bursa-pastoris/56121_767883925.jpg",
-   "gt": "capsella bursa-pastoris",
-   "top1": "capsella bursa-pastoris",
-   "score": 0.4558908939361572,
+   "top1": "callistemon spp",
+   "score": 0.5768697261810303,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "capsella bursa-pastoris",
-    "stellaria media",
-    "sisymbrium irio"
+    "callistemon spp",
+    "melaleuca quinquenervia",
+    "allocasuarina verticillata"
    ]
   },
   {
-   "query": "cardamine hirsuta/55829_764439520.jpg",
+   "query": "capsella bursa-pastoris/56121_768942458.jpg",
+   "gt": "capsella bursa-pastoris",
+   "top1": "achillea millefolium",
+   "score": 0.36569929122924805,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "achillea millefolium",
+    "saxifraga granulata",
+    "capsella bursa-pastoris"
+   ]
+  },
+  {
+   "query": "capsella bursa-pastoris/56121_769944809.jpg",
+   "gt": "capsella bursa-pastoris",
+   "top1": "capsella bursa-pastoris",
+   "score": 0.6864010095596313,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "capsella bursa-pastoris"
+   ]
+  },
+  {
+   "query": "cardamine hirsuta/55829_757528885.jpg",
    "gt": "cardamine hirsuta",
    "top1": "cardamine hirsuta",
-   "score": 0.7252069115638733,
+   "score": 0.7878580093383789,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "cardamine hirsuta",
-    "viola odorata",
-    "ficaria verna"
+    "saxifraga granulata",
+    "viola arvensis"
    ]
   },
   {
-   "query": "cardamine hirsuta/55829_766928957.jpg",
+   "query": "cardamine hirsuta/55829_760199334.jpg",
    "gt": "cardamine hirsuta",
    "top1": "cardamine hirsuta",
-   "score": 0.473505437374115,
+   "score": 0.619526207447052,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "cardamine hirsuta",
-    "stellaria media",
-    "mentha aquatica"
+    "stellaria media"
    ]
   },
   {
-   "query": "carex hirta/159973_759327906.jpg",
+   "query": "carex hirta/159973_723851496.jpg",
    "gt": "carex hirta",
-   "top1": "alopecurus pratensis",
-   "score": 0.5051794648170471,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
+   "top1": "carex hirta",
+   "score": 0.8074367046356201,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
    "top3": [
-    "alopecurus pratensis",
-    "bromus hordeaceus",
-    "cenchrus ciliaris"
+    "carex hirta",
+    "asphodelus fistulosus",
+    "gahnia spp"
    ]
   },
   {
    "query": "carex hirta/159973_762491313.jpg",
    "gt": "carex hirta",
    "top1": "carex hirta",
-   "score": 0.786873459815979,
+   "score": 0.7837628722190857,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -955,805 +947,777 @@
    ]
   },
   {
-   "query": "carrichtera annua/76132_754389520.jpg",
+   "query": "carrichtera annua/76132_726217408.jpg",
    "gt": "carrichtera annua",
    "top1": "carrichtera annua",
-   "score": 0.4984810948371887,
+   "score": 0.5553889274597168,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "carrichtera annua",
-    "sclerolaena muricata",
-    "salsola australis"
+    "parthenium hysterophorus",
+    "matricaria discoidea"
    ]
   },
   {
-   "query": "carrichtera annua/76132_754545196.jpg",
+   "query": "carrichtera annua/76132_742154273.jpg",
    "gt": "carrichtera annua",
    "top1": "carrichtera annua",
-   "score": 0.6976991891860962,
+   "score": 0.5111891031265259,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "carrichtera annua",
+    "raphanus raphanistrum",
+    "brassica tournefortii"
+   ]
+  },
+  {
+   "query": "carthamus lanatus/64232_710739706.jpg",
+   "gt": "carthamus lanatus",
+   "top1": "carthamus lanatus",
+   "score": 0.8582068681716919,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "carrichtera annua",
-    "echinochloa colona",
-    "scrophularia nodosa"
+    "carthamus lanatus"
    ]
   },
   {
-   "query": "carthamus lanatus/64232_723046732.jpg",
+   "query": "carthamus lanatus/64232_721910358.jpg",
    "gt": "carthamus lanatus",
    "top1": "carthamus lanatus",
-   "score": 0.5851658582687378,
+   "score": 0.9573867917060852,
    "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
-    "carthamus lanatus",
-    "cirsium vulgare",
-    "onopordum acanthium"
+    "carthamus lanatus"
    ]
   },
   {
-   "query": "carthamus lanatus/64232_740416243.jpg",
-   "gt": "carthamus lanatus",
-   "top1": "carthamus lanatus",
-   "score": 0.5815976858139038,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "carthamus lanatus",
-    "argemone mexicana"
-   ]
-  },
-  {
-   "query": "cenchrus ciliaris/199408_766995543.jpg",
+   "query": "cenchrus ciliaris/199408_763382045.jpg",
    "gt": "cenchrus ciliaris",
-   "top1": "pennisetum setaceum",
-   "score": 0.6453638076782227,
+   "top1": "setaria viridis",
+   "score": 0.544424831867218,
    "hit1": false,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
-    "pennisetum setaceum",
-    "sclerolaena muricata",
-    "cenchrus ciliaris"
+    "setaria viridis",
+    "cenchrus ciliaris",
+    "hordeum leporinum"
    ]
   },
   {
-   "query": "cenchrus ciliaris/199408_767194949.jpg",
+   "query": "cenchrus ciliaris/199408_765352113.jpg",
    "gt": "cenchrus ciliaris",
    "top1": "cenchrus ciliaris",
-   "score": 0.428232342004776,
+   "score": 0.48534053564071655,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
     "cenchrus ciliaris",
     "setaria viridis",
-    "urochloa panicoides"
+    "amaranthus retroflexus"
    ]
   },
   {
-   "query": "cerastium fontanum/53307_759366229.jpg",
+   "query": "cerastium fontanum/53307_752143314.jpg",
    "gt": "cerastium fontanum",
    "top1": "cerastium fontanum",
-   "score": 0.5768029689788818,
+   "score": 0.5807256698608398,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "cerastium fontanum",
-    "saxifraga granulata",
-    "spergula arvensis"
+    "silene latifolia",
+    "stellaria media"
    ]
   },
   {
-   "query": "cerastium fontanum/53307_760739981.jpg",
+   "query": "cerastium fontanum/53307_755640947.jpg",
    "gt": "cerastium fontanum",
-   "top1": "cerastium fontanum",
-   "score": 0.5386331081390381,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "cerastium fontanum",
-    "galium aparine",
-    "veronica officinalis"
-   ]
-  },
-  {
-   "query": "chenopodium album/58127_764912950.jpg",
-   "gt": "chenopodium album",
-   "top1": "rumex crispus",
-   "score": 0.4485308527946472,
+   "top1": "galium aparine",
+   "score": 0.38211971521377563,
    "hit1": false,
-   "hit3": false,
+   "hit3": true,
    "verdict": "unknown",
    "top3": [
-    "rumex crispus",
-    "amaranthus retroflexus",
+    "galium aparine",
+    "hypericum perforatum",
+    "cerastium fontanum"
+   ]
+  },
+  {
+   "query": "chenopodium album/58127_763455036.jpg",
+   "gt": "chenopodium album",
+   "top1": "chenopodium album",
+   "score": 0.8011723160743713,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "chenopodium album",
+    "cryptostegia grandiflora",
+    "banksia spp"
+   ]
+  },
+  {
+   "query": "chenopodium album/58127_766638938.jpg",
+   "gt": "chenopodium album",
+   "top1": "chenopodium album",
+   "score": 0.4612054228782654,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "chenopodium album",
+    "heliotropium europaeum",
     "rumex obtusifolius"
    ]
   },
   {
-   "query": "chenopodium album/58127_766617943.jpg",
-   "gt": "chenopodium album",
-   "top1": "chenopodium album",
-   "score": 0.43091028928756714,
+   "query": "chloris gayana/76292_721309967.jpg",
+   "gt": "chloris gayana",
+   "top1": "chloris gayana",
+   "score": 0.614641010761261,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
-    "chenopodium album",
-    "rumex obtusifolius",
-    "rumex crispus"
+    "chloris gayana",
+    "urochloa panicoides",
+    "elymus repens"
    ]
   },
   {
-   "query": "chloris gayana/76292_762207557.jpg",
+   "query": "chloris gayana/76292_724194506.jpg",
    "gt": "chloris gayana",
    "top1": "chloris gayana",
-   "score": 0.9632585048675537,
+   "score": 0.7388982176780701,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "chloris gayana",
-    "mimosa pigra",
-    "digitaria ciliaris"
+    "cynodon dactylon"
    ]
   },
   {
-   "query": "chloris gayana/76292_766033369.jpg",
-   "gt": "chloris gayana",
-   "top1": "chloris gayana",
-   "score": 0.6567292213439941,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "chloris gayana",
-    "poa trivialis",
-    "digitaria sanguinalis"
-   ]
-  },
-  {
-   "query": "cirsium arvense/60132_767824316.jpg",
+   "query": "cirsium arvense/60132_767438483.jpg",
    "gt": "cirsium arvense",
-   "top1": "lagurus ovatus",
-   "score": 0.26939657330513,
+   "top1": "sonchus arvensis",
+   "score": 0.48497357964515686,
    "hit1": false,
    "hit3": false,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
-    "lagurus ovatus",
-    "andropogon gayanus",
-    "dactylis glomerata"
+    "sonchus arvensis",
+    "lactuca serriola",
+    "rumex obtusifolius"
    ]
   },
   {
-   "query": "cirsium arvense/60132_768090650.jpg",
+   "query": "cirsium arvense/60132_768090676.jpg",
    "gt": "cirsium arvense",
    "top1": "cirsium arvense",
-   "score": 0.7481364011764526,
+   "score": 0.6682791709899902,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "cirsium arvense",
     "cirsium vulgare",
-    "argemone mexicana"
+    "cirsium palustre"
    ]
   },
   {
-   "query": "cirsium palustre/160623_763094921.jpg",
+   "query": "cirsium palustre/160623_763369312.jpg",
    "gt": "cirsium palustre",
-   "top1": "cirsium vulgare",
-   "score": 0.6604857444763184,
-   "hit1": false,
+   "top1": "cirsium palustre",
+   "score": 0.8899706602096558,
+   "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "cirsium vulgare",
+    "cirsium palustre",
     "cirsium arvense",
-    "cirsium palustre"
+    "onopordum acanthium"
    ]
   },
   {
    "query": "cirsium palustre/160623_767214623.jpg",
    "gt": "cirsium palustre",
    "top1": "cirsium palustre",
-   "score": 0.6703847646713257,
+   "score": 0.665412187576294,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "cirsium palustre",
-    "onopordum acanthium",
-    "cirsium vulgare"
+    "cirsium vulgare",
+    "onopordum acanthium"
    ]
   },
   {
-   "query": "cirsium spp/48561_768439618.jpg",
+   "query": "cirsium spp/48561_769518501.jpg",
    "gt": "cirsium vulgare",
    "top1": "cirsium vulgare",
-   "score": 0.8326033353805542,
+   "score": 0.5376859307289124,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "cirsium vulgare",
-    "argemone mexicana",
+    "onopordum acanthium",
     "carthamus lanatus"
    ]
   },
   {
-   "query": "cirsium vulgare/52989_767955401.jpg",
+   "query": "cirsium vulgare/52989_767958653.jpg",
    "gt": "cirsium vulgare",
    "top1": "cirsium vulgare",
-   "score": 0.8227109909057617,
+   "score": 0.7361706495285034,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "cirsium vulgare",
-    "onopordum acanthium",
-    "cirsium palustre"
+    "onopordum acanthium"
    ]
   },
   {
-   "query": "convolvulus arvensis/53021_765239624.jpg",
+   "query": "convolvulus arvensis/53021_765239592.jpg",
    "gt": "convolvulus arvensis",
    "top1": "convolvulus arvensis",
-   "score": 0.9346600770950317,
+   "score": 0.6394792795181274,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "convolvulus arvensis",
     "achillea millefolium",
-    "conyza bonariensis"
+    "urtica dioica"
    ]
   },
   {
-   "query": "convolvulus arvensis/53021_767273980.jpg",
+   "query": "convolvulus arvensis/53021_769002863.jpg",
    "gt": "convolvulus arvensis",
    "top1": "convolvulus arvensis",
-   "score": 0.3460004925727844,
+   "score": 0.8825928568840027,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "convolvulus arvensis",
-    "silene latifolia",
-    "bellis perennis"
+    "convolvulus arvensis"
    ]
   },
   {
-   "query": "conyza bonariensis/76904_763792676.jpg",
+   "query": "conyza bonariensis/76904_757075974.jpg",
    "gt": "conyza bonariensis",
    "top1": "conyza bonariensis",
-   "score": 0.4598314166069031,
+   "score": 0.46513015031814575,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "conyza bonariensis",
-    "senecio vulgaris",
-    "conyza canadensis"
-   ]
-  },
-  {
-   "query": "conyza bonariensis/76904_766639010.jpg",
-   "gt": "conyza bonariensis",
-   "top1": "cirsium palustre",
-   "score": 0.3266936242580414,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "cirsium palustre",
-    "conyza bonariensis",
-    "salsola australis"
-   ]
-  },
-  {
-   "query": "conyza canadensis/76907_768198080.jpg",
-   "gt": "conyza canadensis",
-   "top1": "conyza canadensis",
-   "score": 0.41391563415527344,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "conyza canadensis",
-    "portulaca oleracea",
-    "festuca rubra"
-   ]
-  },
-  {
-   "query": "conyza canadensis/76907_768198107.jpg",
-   "gt": "conyza canadensis",
-   "top1": "conyza canadensis",
-   "score": 0.9018133878707886,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "conyza canadensis",
-    "conyza bonariensis",
+    "senecio madagascariensis",
     "senecio vulgaris"
    ]
   },
   {
-   "query": "crataegus monogyna/51147_767093389.jpg",
-   "gt": "crataegus monogyna",
-   "top1": "crataegus monogyna",
-   "score": 0.6980000734329224,
+   "query": "conyza bonariensis/76904_760701111.jpg",
+   "gt": "conyza bonariensis",
+   "top1": "parthenium hysterophorus",
+   "score": 0.4974610209465027,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "parthenium hysterophorus",
+    "conyza canadensis",
+    "conyza bonariensis"
+   ]
+  },
+  {
+   "query": "conyza canadensis/76907_768539034.jpg",
+   "gt": "conyza canadensis",
+   "top1": "conyza canadensis",
+   "score": 0.8913727402687073,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "crataegus monogyna",
-    "geranium robertianum"
+    "conyza canadensis",
+    "senecio vulgaris",
+    "conyza bonariensis"
    ]
   },
   {
-   "query": "crataegus monogyna/51147_767628118.jpg",
-   "gt": "crataegus monogyna",
-   "top1": "crataegus monogyna",
-   "score": 0.6941506862640381,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
+   "query": "conyza canadensis/76907_769113261.jpg",
+   "gt": "conyza canadensis",
+   "top1": "rhagodia spinescens",
+   "score": 0.46492305397987366,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
    "top3": [
-    "crataegus monogyna",
-    "artemisia vulgaris"
+    "rhagodia spinescens",
+    "maireana brevifolia",
+    "atriplex nummularia"
    ]
   },
   {
-   "query": "crepis capillaris/54050_740632385.jpg",
-   "gt": "crepis capillaris",
-   "top1": "crepis capillaris",
-   "score": 0.4143383204936981,
-   "hit1": true,
+   "query": "crataegus monogyna/51147_766491068.jpg",
+   "gt": "crataegus monogyna",
+   "top1": "geranium robertianum",
+   "score": 0.3418216109275818,
+   "hit1": false,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
-    "crepis capillaris",
-    "lapsana communis",
-    "senecio madagascariensis"
+    "geranium robertianum",
+    "crataegus monogyna",
+    "oenanthe crocata"
    ]
   },
   {
-   "query": "crepis capillaris/54050_760739810.jpg",
-   "gt": "crepis capillaris",
-   "top1": "hypochaeris radicata",
-   "score": 0.7187960147857666,
-   "hit1": false,
-   "hit3": false,
+   "query": "crataegus monogyna/51147_767550125.jpg",
+   "gt": "crataegus monogyna",
+   "top1": "crataegus monogyna",
+   "score": 0.7620052099227905,
+   "hit1": true,
+   "hit3": true,
    "verdict": "auto",
    "top3": [
-    "hypochaeris radicata",
-    "rumex acetosa",
-    "taraxacum officinale"
+    "crataegus monogyna"
    ]
   },
   {
-   "query": "cryptostegia grandiflora/84815_761538716.jpg",
+   "query": "crepis capillaris/54050_727561970.jpg",
+   "gt": "crepis capillaris",
+   "top1": "hypochaeris radicata",
+   "score": 0.4322010278701782,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "hypochaeris radicata",
+    "rumex acetosella",
+    "crepis capillaris"
+   ]
+  },
+  {
+   "query": "crepis capillaris/54050_768438154.jpg",
+   "gt": "crepis capillaris",
+   "top1": "crepis capillaris",
+   "score": 0.47503048181533813,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "crepis capillaris",
+    "hypochaeris radicata",
+    "sonchus arvensis"
+   ]
+  },
+  {
+   "query": "cryptostegia grandiflora/84815_761042772.jpg",
    "gt": "cryptostegia grandiflora",
    "top1": "cryptostegia grandiflora",
-   "score": 0.8865581750869751,
+   "score": 0.7786253094673157,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "cryptostegia grandiflora",
-    "eucalyptus sideroxylon",
-    "melaleuca quinquenervia"
+    "lantana camara"
    ]
   },
   {
    "query": "cryptostegia grandiflora/84815_764509058.jpg",
    "gt": "cryptostegia grandiflora",
    "top1": "cryptostegia grandiflora",
-   "score": 0.7332850098609924,
+   "score": 0.7394096851348877,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "cryptostegia grandiflora",
-    "malva parviflora",
-    "phalaris arundinacea"
+    "baumea juncea",
+    "allocasuarina verticillata"
    ]
   },
   {
-   "query": "cynodon dactylon/58371_766908157.jpg",
+   "query": "cynodon dactylon/58371_769108689.jpg",
    "gt": "cynodon dactylon",
-   "top1": "cynodon dactylon",
-   "score": 0.5875774621963501,
-   "hit1": true,
+   "top1": "paspalum dilatatum",
+   "score": 0.3879546523094177,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "unknown",
+   "top3": [
+    "paspalum dilatatum",
+    "sorghum halepense",
+    "urochloa panicoides"
+   ]
+  },
+  {
+   "query": "cynodon dactylon/58371_769264251.jpg",
+   "gt": "cynodon dactylon",
+   "top1": "chloris gayana",
+   "score": 0.5953013896942139,
+   "hit1": false,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "cynodon dactylon",
     "chloris gayana",
-    "digitaria sanguinalis"
+    "cynodon dactylon",
+    "mimosa pigra"
    ]
   },
   {
-   "query": "cynodon dactylon/58371_767932535.jpg",
-   "gt": "cynodon dactylon",
-   "top1": "agrostis stolonifera",
-   "score": 0.38800209760665894,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "agrostis stolonifera",
-    "festuca rubra",
-    "equisetum arvense"
-   ]
-  },
-  {
-   "query": "dactylis glomerata/52720_768439323.jpg",
-   "gt": "dactylis glomerata",
-   "top1": "alopecurus pratensis",
-   "score": 0.37954849004745483,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "alopecurus pratensis",
-    "echinochloa crus-galli",
-    "calamagrostis epigejos"
-   ]
-  },
-  {
-   "query": "dactylis glomerata/52720_768457990.jpg",
+   "query": "dactylis glomerata/52720_768600525.jpg",
    "gt": "dactylis glomerata",
    "top1": "dactylis glomerata",
-   "score": 0.8444681167602539,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "dactylis glomerata",
-    "poa annua",
-    "phalaris arundinacea"
-   ]
-  },
-  {
-   "query": "dactyloctenium radulans/85477_678814904.jpg",
-   "gt": "dactyloctenium radulans",
-   "top1": "dactyloctenium radulans",
-   "score": 0.514678955078125,
+   "score": 0.578457772731781,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "dactyloctenium radulans",
     "dactylis glomerata",
-    "onopordum acanthium"
+    "holcus lanatus",
+    "achillea millefolium"
    ]
   },
   {
-   "query": "dactyloctenium radulans/85477_737249887.jpg",
-   "gt": "dactyloctenium radulans",
-   "top1": "dactyloctenium radulans",
-   "score": 0.4306526184082031,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "dactyloctenium radulans",
-    "lagurus ovatus",
-    "juncus effusus"
-   ]
-  },
-  {
-   "query": "deschampsia cespitosa/76639_752444716.jpg",
-   "gt": "deschampsia cespitosa",
-   "top1": "agrostis capillaris",
-   "score": 0.5596370697021484,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "agrostis capillaris",
-    "deschampsia cespitosa",
-    "dactylis glomerata"
-   ]
-  },
-  {
-   "query": "deschampsia cespitosa/76639_764945316.jpg",
-   "gt": "deschampsia cespitosa",
-   "top1": "hyparrhenia hirta",
-   "score": 0.46675577759742737,
+   "query": "dactylis glomerata/52720_769707463.jpg",
+   "gt": "dactylis glomerata",
+   "top1": "holcus lanatus",
+   "score": 0.6233011484146118,
    "hit1": false,
    "hit3": false,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
-    "hyparrhenia hirta",
-    "andropogon gayanus",
+    "holcus lanatus",
+    "bromus hordeaceus",
     "festuca rubra"
    ]
   },
   {
-   "query": "dianella spp/53691_768038544.jpg",
-   "gt": "dianella spp",
-   "top1": "dianella spp",
-   "score": 0.5132747888565063,
+   "query": "dactyloctenium radulans/85477_599892487.jpg",
+   "gt": "dactyloctenium radulans",
+   "top1": "dactyloctenium radulans",
+   "score": 0.7534085512161255,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "dactyloctenium radulans",
+    "plantago lanceolata",
+    "parthenium hysterophorus"
+   ]
+  },
+  {
+   "query": "dactyloctenium radulans/85477_637523546.jpg",
+   "gt": "dactyloctenium radulans",
+   "top1": "dactyloctenium radulans",
+   "score": 0.49589070677757263,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "dianella spp",
-    "ficaria verna",
-    "veronica chamaedrys"
+    "dactyloctenium radulans",
+    "plantago lanceolata",
+    "galium aparine"
    ]
   },
   {
-   "query": "dianella spp/53691_768082273.jpg",
-   "gt": "dianella spp",
-   "top1": "poa labillardierei",
-   "score": 0.4322383403778076,
-   "hit1": false,
+   "query": "deschampsia cespitosa/76639_735953842.jpg",
+   "gt": "deschampsia cespitosa",
+   "top1": "deschampsia cespitosa",
+   "score": 0.9297850728034973,
+   "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "poa labillardierei",
-    "dianella spp",
-    "paspalum dilatatum"
+    "deschampsia cespitosa",
+    "agrostis capillaris",
+    "holcus lanatus"
    ]
   },
   {
-   "query": "digitaria ciliaris/76657_757544399.jpg",
+   "query": "deschampsia cespitosa/76639_752444788.jpg",
+   "gt": "deschampsia cespitosa",
+   "top1": "deschampsia cespitosa",
+   "score": 0.5003085732460022,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "deschampsia cespitosa",
+    "nassella neesiana",
+    "lepidosperma spp"
+   ]
+  },
+  {
+   "query": "dianella spp/53691_769733486.jpg",
+   "gt": "dianella spp",
+   "top1": "dianella spp",
+   "score": 0.8824135065078735,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "dianella spp",
+    "solanum elaeagnifolium"
+   ]
+  },
+  {
+   "query": "dianella spp/53691_769733492.jpg",
+   "gt": "dianella spp",
+   "top1": "dianella spp",
+   "score": 0.8305350542068481,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "dianella spp",
+    "solanum elaeagnifolium"
+   ]
+  },
+  {
+   "query": "digitaria ciliaris/76657_721018218.jpg",
    "gt": "digitaria ciliaris",
    "top1": "digitaria ciliaris",
-   "score": 0.8561282753944397,
+   "score": 0.6481974124908447,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "digitaria ciliaris",
-    "astrebia spp",
+    "paspalum dilatatum",
+    "poa trivialis"
+   ]
+  },
+  {
+   "query": "digitaria ciliaris/76657_757582690.jpg",
+   "gt": "digitaria ciliaris",
+   "top1": "digitaria ciliaris",
+   "score": 0.5900934934616089,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "digitaria ciliaris",
+    "holcus lanatus",
+    "arrhenatherum elatius"
+   ]
+  },
+  {
+   "query": "digitaria sanguinalis/51633_768241161.jpg",
+   "gt": "digitaria sanguinalis",
+   "top1": "digitaria sanguinalis",
+   "score": 0.7125856876373291,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "digitaria sanguinalis",
+    "spergula arvensis",
+    "cynodon dactylon"
+   ]
+  },
+  {
+   "query": "digitaria sanguinalis/51633_769664391.jpg",
+   "gt": "digitaria sanguinalis",
+   "top1": "digitaria sanguinalis",
+   "score": 0.5966867208480835,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "digitaria sanguinalis",
+    "paspalum dilatatum",
+    "plantago lanceolata"
+   ]
+  },
+  {
+   "query": "echinochloa colona/76755_764882051.jpg",
+   "gt": "echinochloa colona",
+   "top1": "echinochloa colona",
+   "score": 0.42354512214660645,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "echinochloa colona",
+    "poa annua",
+    "digitaria sanguinalis"
+   ]
+  },
+  {
+   "query": "echinochloa colona/76755_766839630.jpg",
+   "gt": "echinochloa colona",
+   "top1": "echinochloa colona",
+   "score": 0.6087973117828369,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "echinochloa colona",
+    "gahnia spp",
+    "carrichtera annua"
+   ]
+  },
+  {
+   "query": "echinochloa crus galli/60283_760238102.jpg",
+   "gt": "echinochloa crus-galli",
+   "top1": "echinochloa crus-galli",
+   "score": 0.5024381279945374,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "echinochloa crus-galli",
+    "sorghum halepense",
     "echinochloa colona"
    ]
   },
   {
-   "query": "digitaria ciliaris/76657_757584734.jpg",
-   "gt": "digitaria ciliaris",
-   "top1": "digitaria ciliaris",
-   "score": 0.5764257907867432,
-   "hit1": true,
+   "query": "echinochloa crus galli/60283_761692770.jpg",
+   "gt": "echinochloa crus-galli",
+   "top1": "persicaria hydropiper",
+   "score": 0.5731626749038696,
+   "hit1": false,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "digitaria ciliaris",
-    "cenchrus ciliaris",
-    "austrodanthonia spp"
-   ]
-  },
-  {
-   "query": "digitaria sanguinalis/51633_763515414.jpg",
-   "gt": "digitaria sanguinalis",
-   "top1": "digitaria sanguinalis",
-   "score": 0.8596684336662292,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "digitaria sanguinalis",
-    "lactuca serriola",
-    "rumex acetosella"
-   ]
-  },
-  {
-   "query": "digitaria sanguinalis/51633_767550294.jpg",
-   "gt": "digitaria sanguinalis",
-   "top1": "digitaria sanguinalis",
-   "score": 0.41160160303115845,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "digitaria sanguinalis",
+    "persicaria hydropiper",
     "echinochloa crus-galli",
     "agrostis stolonifera"
    ]
   },
   {
-   "query": "echinochloa colona/76755_765540710.jpg",
-   "gt": "echinochloa colona",
-   "top1": "echinochloa colona",
-   "score": 0.8549253344535828,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "echinochloa colona",
-    "portulaca oleracea",
-    "carex hirta"
-   ]
-  },
-  {
-   "query": "echinochloa colona/76755_766839590.jpg",
-   "gt": "echinochloa colona",
-   "top1": "echinochloa colona",
-   "score": 0.6827545166015625,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "echinochloa colona",
-    "echinochloa crus-galli",
-    "sorghum halepense"
-   ]
-  },
-  {
-   "query": "echinochloa crus galli/60283_761692631.jpg",
-   "gt": "echinochloa crus-galli",
-   "top1": "echinochloa crus-galli",
-   "score": 0.8702109456062317,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "echinochloa crus-galli",
-    "hymenachne amplexicaulis",
-    "gahnia spp"
-   ]
-  },
-  {
-   "query": "echinochloa crus galli/60283_766195460.jpg",
-   "gt": "echinochloa crus-galli",
-   "top1": "echinochloa crus-galli",
-   "score": 0.8630366325378418,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "echinochloa crus-galli",
-    "echinochloa colona",
-    "amaranthus retroflexus"
-   ]
-  },
-  {
-   "query": "eichhornia crassipes/962637_767433617.jpg",
+   "query": "eichhornia crassipes/962637_766888503.jpg",
    "gt": "eichhornia crassipes",
    "top1": "eichhornia crassipes",
-   "score": 0.8437230587005615,
+   "score": 0.9005932807922363,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "eichhornia crassipes",
-    "deschampsia cespitosa",
-    "filipendula ulmaria"
-   ]
-  },
-  {
-   "query": "eichhornia crassipes/962637_767960859.jpg",
-   "gt": "eichhornia crassipes",
-   "top1": "hymenachne amplexicaulis",
-   "score": 0.3927782475948334,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "hymenachne amplexicaulis",
-    "digitaria sanguinalis",
     "eichhornia crassipes"
    ]
   },
   {
-   "query": "elymus repens/60284_751934667.jpg",
-   "gt": "elymus repens",
-   "top1": "elymus repens",
-   "score": 0.3358681797981262,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "elymus repens",
-    "tormentilla erecta",
-    "phalaris arundinacea"
-   ]
-  },
-  {
-   "query": "elymus repens/60284_761893164.jpg",
-   "gt": "elymus repens",
-   "top1": "elymus repens",
-   "score": 0.4422156512737274,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "elymus repens",
-    "arrhenatherum elatius",
-    "holcus lanatus"
-   ]
-  },
-  {
-   "query": "emex australis/915563_741460222.jpg",
-   "gt": "emex australis",
-   "top1": "emex australis",
-   "score": 0.5665472745895386,
+   "query": "eichhornia crassipes/962637_769619010.jpg",
+   "gt": "eichhornia crassipes",
+   "top1": "eichhornia crassipes",
+   "score": 0.5250178575515747,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "emex australis",
-    "cardamine hirsuta",
-    "stellaria media"
+    "eichhornia crassipes",
+    "ficaria verna",
+    "dianella spp"
+   ]
+  },
+  {
+   "query": "elymus repens/60284_741433254.jpg",
+   "gt": "elymus repens",
+   "top1": "elymus repens",
+   "score": 0.7960126996040344,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "elymus repens",
+    "agrostis capillaris",
+    "urochloa panicoides"
+   ]
+  },
+  {
+   "query": "elymus repens/60284_764269756.jpg",
+   "gt": "elymus repens",
+   "top1": "hakea spp",
+   "score": 0.46533289551734924,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "hakea spp",
+    "lagurus ovatus",
+    "paspalum dilatatum"
+   ]
+  },
+  {
+   "query": "emex australis/915563_731949001.jpg",
+   "gt": "emex australis",
+   "top1": "emex australis",
+   "score": 0.7119367122650146,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "emex australis"
    ]
   },
   {
    "query": "emex australis/915563_749446173.jpg",
    "gt": "emex australis",
    "top1": "emex australis",
-   "score": 0.9100387692451477,
+   "score": 0.9102524518966675,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "emex australis",
     "veronica persica",
-    "stellaria media"
+    "convolvulus arvensis"
    ]
   },
   {
-   "query": "epilobium angustifolium/564969_766680327.jpg",
+   "query": "epilobium angustifolium/564969_765716791.jpg",
    "gt": "epilobium angustifolium",
    "top1": "epilobium angustifolium",
-   "score": 0.4516074061393738,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "epilobium angustifolium",
-    "epilobium hirsutum",
-    "hakea spp"
-   ]
-  },
-  {
-   "query": "epilobium angustifolium/564969_768313046.jpg",
-   "gt": "epilobium angustifolium",
-   "top1": "epilobium angustifolium",
-   "score": 0.8362644910812378,
+   "score": 0.7149736285209656,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "epilobium angustifolium",
-    "persicaria hydropiper",
-    "persicaria maculosa"
+    "parkinsonia aculeata",
+    "conyza canadensis"
    ]
   },
   {
-   "query": "epilobium hirsutum/84517_764796840.jpg",
-   "gt": "epilobium hirsutum",
-   "top1": "epilobium hirsutum",
-   "score": 0.6304307579994202,
+   "query": "epilobium angustifolium/564969_770016773.jpg",
+   "gt": "epilobium angustifolium",
+   "top1": "epilobium angustifolium",
+   "score": 0.7284886240959167,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "epilobium hirsutum",
-    "melandrium rubrum",
-    "lantana camara"
+    "epilobium angustifolium",
+    "juncus spp",
+    "sagina procumbens"
    ]
   },
   {
-   "query": "epilobium hirsutum/84517_764796852.jpg",
+   "query": "epilobium hirsutum/84517_762139219.jpg",
    "gt": "epilobium hirsutum",
    "top1": "epilobium hirsutum",
-   "score": 0.6777217984199524,
+   "score": 0.7242939472198486,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -1763,598 +1727,604 @@
    ]
   },
   {
-   "query": "equisetum arvense/52724_767883771.jpg",
-   "gt": "equisetum arvense",
-   "top1": "equisetum arvense",
-   "score": 0.41385141015052795,
+   "query": "epilobium hirsutum/84517_767863329.jpg",
+   "gt": "epilobium hirsutum",
+   "top1": "epilobium hirsutum",
+   "score": 0.8188701868057251,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "equisetum arvense",
-    "festuca rubra",
-    "gahnia spp"
+    "epilobium hirsutum",
+    "epilobium angustifolium"
    ]
   },
   {
-   "query": "equisetum arvense/52724_768016126.jpg",
+   "query": "equisetum arvense/52724_766312925.jpg",
    "gt": "equisetum arvense",
    "top1": "equisetum arvense",
-   "score": 0.622542142868042,
+   "score": 0.6988906860351562,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "equisetum arvense",
-    "festuca rubra",
-    "parkinsonia aculeata"
+    "tamarix aphylla"
    ]
   },
   {
-   "query": "eucalyptus camaldulensis/64128_763383352.jpg",
+   "query": "equisetum arvense/52724_768016144.jpg",
+   "gt": "equisetum arvense",
+   "top1": "equisetum arvense",
+   "score": 0.6746190190315247,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "equisetum arvense"
+   ]
+  },
+  {
+   "query": "eucalyptus camaldulensis/64128_760603007.jpg",
    "gt": "eucalyptus camaldulensis",
+   "top1": "eucalyptus camaldulensis",
+   "score": 0.850652813911438,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "eucalyptus camaldulensis",
+    "eucalyptus sideroxylon"
+   ]
+  },
+  {
+   "query": "eucalyptus camaldulensis/64128_762527039.jpg",
+   "gt": "eucalyptus camaldulensis",
+   "top1": "eucalyptus camaldulensis",
+   "score": 0.8492511510848999,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "eucalyptus camaldulensis",
+    "eucalyptus sideroxylon"
+   ]
+  },
+  {
+   "query": "eucalyptus sideroxylon/77092_642858539.jpg",
+   "gt": "eucalyptus sideroxylon",
    "top1": "eucalyptus sideroxylon",
-   "score": 0.6184941530227661,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "auto",
-   "top3": [
-    "eucalyptus sideroxylon",
-    "melaleuca quinquenervia",
-    "salix spp"
-   ]
-  },
-  {
-   "query": "eucalyptus camaldulensis/64128_767624285.jpg",
-   "gt": "eucalyptus camaldulensis",
-   "top1": "salix spp",
-   "score": 0.641455888748169,
-   "hit1": false,
+   "score": 0.7949866652488708,
+   "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "salix spp",
     "eucalyptus sideroxylon",
     "eucalyptus camaldulensis"
    ]
   },
   {
-   "query": "eucalyptus sideroxylon/77092_705969671.jpg",
+   "query": "eucalyptus sideroxylon/77092_661100667.jpg",
    "gt": "eucalyptus sideroxylon",
    "top1": "eucalyptus sideroxylon",
-   "score": 0.7247341871261597,
+   "score": 0.6964071393013,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "eucalyptus sideroxylon",
-    "eucalyptus camaldulensis",
-    "melaleuca quinquenervia"
+    "eucalyptus camaldulensis"
    ]
   },
   {
-   "query": "eucalyptus sideroxylon/77092_719950389.jpg",
-   "gt": "eucalyptus sideroxylon",
-   "top1": "eucalyptus sideroxylon",
-   "score": 0.9071037769317627,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "eucalyptus sideroxylon",
-    "eucalyptus camaldulensis",
-    "callistemon spp"
-   ]
-  },
-  {
-   "query": "festuca rubra/61061_758728499.jpg",
+   "query": "festuca rubra/61061_751101295.jpg",
    "gt": "festuca rubra",
-   "top1": "festuca rubra",
-   "score": 0.7712185382843018,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
+   "top1": "austrostipa spp",
+   "score": 0.3944513499736786,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "unknown",
    "top3": [
-    "festuca rubra",
-    "bromus hordeaceus",
-    "dactylis glomerata"
+    "austrostipa spp",
+    "juncus bufonius",
+    "dactyloctenium radulans"
    ]
   },
   {
-   "query": "festuca rubra/61061_768091683.jpg",
+   "query": "festuca rubra/61061_769222855.jpg",
    "gt": "festuca rubra",
-   "top1": "festuca rubra",
-   "score": 0.7107231616973877,
+   "top1": "arrhenatherum elatius",
+   "score": 0.612032413482666,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "arrhenatherum elatius",
+    "poa trivialis",
+    "elymus repens"
+   ]
+  },
+  {
+   "query": "filipendula ulmaria/63134_764202520.jpg",
+   "gt": "filipendula ulmaria",
+   "top1": "filipendula ulmaria",
+   "score": 0.6614504456520081,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "festuca rubra",
-    "poa labillardierei",
-    "anthoxanthum odoratum"
+    "filipendula ulmaria",
+    "veronica chamaedrys",
+    "potentilla anserina"
    ]
   },
   {
    "query": "filipendula ulmaria/63134_765066680.jpg",
    "gt": "filipendula ulmaria",
    "top1": "echinochloa crus-galli",
-   "score": 0.41263502836227417,
+   "score": 0.41220855712890625,
    "hit1": false,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
     "echinochloa crus-galli",
-    "amaranthus retroflexus",
-    "filipendula ulmaria"
+    "filipendula ulmaria",
+    "phalaris arundinacea"
    ]
   },
   {
-   "query": "filipendula ulmaria/63134_767612049.jpg",
-   "gt": "filipendula ulmaria",
-   "top1": "carex hirta",
-   "score": 0.33972612023353577,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "carex hirta",
-    "persicaria hydropiper",
-    "echinochloa crus-galli"
-   ]
-  },
-  {
-   "query": "gahnia spp/147015_766192018.jpg",
+   "query": "gahnia spp/147015_762308981.jpg",
    "gt": "gahnia spp",
-   "top1": "juncus acutus",
-   "score": 0.3952392339706421,
-   "hit1": false,
+   "top1": "gahnia spp",
+   "score": 0.7132225036621094,
+   "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "juncus acutus",
     "gahnia spp",
+    "juncus effusus",
+    "poa labillardierei"
+   ]
+  },
+  {
+   "query": "gahnia spp/147015_766635748.jpg",
+   "gt": "gahnia spp",
+   "top1": "gahnia spp",
+   "score": 0.5676834583282471,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "gahnia spp",
+    "lepidosperma spp",
     "carex hirta"
    ]
   },
   {
-   "query": "gahnia spp/147015_766913062.jpg",
-   "gt": "gahnia spp",
-   "top1": "gahnia spp",
-   "score": 0.7237427234649658,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "gahnia spp",
-    "juncus acutus",
-    "verbascum thapsus"
-   ]
-  },
-  {
-   "query": "galium aparine/53059_768347407.jpg",
+   "query": "galium aparine/53059_768479400.jpg",
    "gt": "galium aparine",
    "top1": "galium aparine",
-   "score": 0.7147159576416016,
+   "score": 0.6636963486671448,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "galium aparine",
-    "sagina procumbens",
-    "spergula arvensis"
+    "cerastium fontanum"
    ]
   },
   {
-   "query": "galium aparine/53059_768402959.jpg",
+   "query": "galium aparine/53059_769784820.jpg",
    "gt": "galium aparine",
    "top1": "galium aparine",
-   "score": 0.6476923823356628,
+   "score": 0.6998800039291382,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "galium aparine",
-    "sagina procumbens",
-    "tormentilla erecta"
+    "urtica urens",
+    "cerastium fontanum"
    ]
   },
   {
-   "query": "geranium robertianum/55925_766577485.jpg",
+   "query": "geranium robertianum/55925_766945620.jpg",
    "gt": "geranium robertianum",
    "top1": "geranium robertianum",
-   "score": 0.6360453963279724,
+   "score": 0.704867422580719,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "geranium robertianum",
-    "melandrium rubrum",
+    "oenanthe crocata"
+   ]
+  },
+  {
+   "query": "geranium robertianum/55925_770006224.jpg",
+   "gt": "geranium robertianum",
+   "top1": "geranium robertianum",
+   "score": 0.5801692008972168,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "geranium robertianum"
+   ]
+  },
+  {
+   "query": "geum urbanum/55891_769449234.jpg",
+   "gt": "geum urbanum",
+   "top1": "geum urbanum",
+   "score": 0.6364644169807434,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "geum urbanum",
+    "ranunculus repens",
     "raphanus raphanistrum"
    ]
   },
   {
-   "query": "geranium robertianum/55925_768285280.jpg",
-   "gt": "geranium robertianum",
-   "top1": "geranium robertianum",
-   "score": 0.5527500510215759,
-   "hit1": true,
+   "query": "geum urbanum/55891_769554821.jpg",
+   "gt": "geum urbanum",
+   "top1": "tormentilla erecta",
+   "score": 0.5922254323959351,
+   "hit1": false,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "geranium robertianum",
-    "melandrium rubrum",
-    "carrichtera annua"
-   ]
-  },
-  {
-   "query": "geum urbanum/55891_766273828.jpg",
-   "gt": "geum urbanum",
-   "top1": "geum urbanum",
-   "score": 0.7093067169189453,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "geum urbanum",
     "tormentilla erecta",
+    "geum urbanum",
     "ranunculus repens"
    ]
   },
   {
-   "query": "geum urbanum/55891_768312197.jpg",
-   "gt": "geum urbanum",
-   "top1": "geum urbanum",
-   "score": 0.6397764682769775,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "geum urbanum",
-    "viola odorata",
-    "glechoma hederacea"
-   ]
-  },
-  {
-   "query": "glechoma hederacea/55830_767612270.jpg",
-   "gt": "glechoma hederacea",
-   "top1": "lamium album",
-   "score": 0.4284191131591797,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "lamium album",
-    "glechoma hederacea",
-    "tussilago farfara"
-   ]
-  },
-  {
-   "query": "glechoma hederacea/55830_767730330.jpg",
+   "query": "glechoma hederacea/55830_768357576.jpg",
    "gt": "glechoma hederacea",
    "top1": "glechoma hederacea",
-   "score": 0.4946063756942749,
+   "score": 0.6282608509063721,
    "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
     "glechoma hederacea",
-    "lamium album",
-    "ranunculus repens"
+    "veronica chamaedrys",
+    "ficaria verna"
    ]
   },
   {
-   "query": "guildford grass/68896_754765946.jpg",
+   "query": "glechoma hederacea/55830_768540154.jpg",
+   "gt": "glechoma hederacea",
+   "top1": "glechoma hederacea",
+   "score": 0.7278330326080322,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "glechoma hederacea",
+    "lamium purpureum",
+    "viola odorata"
+   ]
+  },
+  {
+   "query": "guildford grass/68896_748825661.jpg",
    "gt": "romulea rosea",
    "top1": "romulea rosea",
-   "score": 0.7747772932052612,
+   "score": 0.7318502068519592,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "romulea rosea"
+   ]
+  },
+  {
+   "query": "guildford grass/68896_756603431.jpg",
+   "gt": "romulea rosea",
+   "top1": "romulea rosea",
+   "score": 0.8932583332061768,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "romulea rosea",
-    "asphodelus fistulosus",
-    "dianella spp"
+    "spergula arvensis"
    ]
   },
   {
-   "query": "guildford grass/68896_760336211.jpg",
-   "gt": "romulea rosea",
-   "top1": "romulea rosea",
-   "score": 0.7894924879074097,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "romulea rosea",
-    "ficaria verna",
-    "solanum elaeagnifolium"
-   ]
-  },
-  {
-   "query": "hakea spp/148286_767455033.jpg",
+   "query": "hakea spp/148286_768427710.jpg",
    "gt": "hakea spp",
-   "top1": "hakea spp",
-   "score": 0.5068554878234863,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "hakea spp",
-    "parkinsonia aculeata",
-    "allocasuarina verticillata"
-   ]
-  },
-  {
-   "query": "hakea spp/148286_768072204.jpg",
-   "gt": "hakea spp",
-   "top1": "hakea spp",
-   "score": 0.9623503684997559,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "hakea spp",
-    "prosopis spp",
-    "banksia spp"
-   ]
-  },
-  {
-   "query": "hedera helix/55882_768143048.jpg",
-   "gt": "hedera helix",
-   "top1": "hedera helix",
-   "score": 0.5778499841690063,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "hedera helix",
-    "glechoma hederacea",
-    "malva parviflora"
-   ]
-  },
-  {
-   "query": "hedera helix/55882_768183953.jpg",
-   "gt": "hedera helix",
-   "top1": "hedera helix",
-   "score": 0.819972038269043,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "hedera helix",
-    "malva parviflora",
-    "malva sylvestris"
-   ]
-  },
-  {
-   "query": "heliotropium europaeum/77365_759495200.jpg",
-   "gt": "heliotropium europaeum",
-   "top1": "heliotropium europaeum",
-   "score": 0.6177847385406494,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "heliotropium europaeum",
-    "brassica tournefortii",
-    "carrichtera annua"
-   ]
-  },
-  {
-   "query": "heliotropium europaeum/77365_763263383.jpg",
-   "gt": "heliotropium europaeum",
-   "top1": "heliotropium europaeum",
-   "score": 0.7031844854354858,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "heliotropium europaeum",
-    "mentha aquatica",
-    "galium aparine"
-   ]
-  },
-  {
-   "query": "holcus lanatus/52793_767290501.jpg",
-   "gt": "holcus lanatus",
-   "top1": "anthoxanthum odoratum",
-   "score": 0.301960825920105,
+   "top1": "allocasuarina verticillata",
+   "score": 0.3264773190021515,
    "hit1": false,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
-    "anthoxanthum odoratum",
-    "agrostis capillaris",
+    "allocasuarina verticillata",
+    "hakea spp",
+    "prosopis spp"
+   ]
+  },
+  {
+   "query": "hakea spp/148286_769438649.jpg",
+   "gt": "hakea spp",
+   "top1": "hakea spp",
+   "score": 0.7928873300552368,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "hakea spp",
+    "eucalyptus camaldulensis",
+    "rhagodia spinescens"
+   ]
+  },
+  {
+   "query": "hedera helix/55882_768890705.jpg",
+   "gt": "hedera helix",
+   "top1": "hedera helix",
+   "score": 0.7108531594276428,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "hedera helix",
+    "tussilago farfara",
+    "urtica urens"
+   ]
+  },
+  {
+   "query": "hedera helix/55882_769067430.jpg",
+   "gt": "hedera helix",
+   "top1": "hedera helix",
+   "score": 0.8344287276268005,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "hedera helix"
+   ]
+  },
+  {
+   "query": "heliotropium europaeum/77365_768776581.jpg",
+   "gt": "heliotropium europaeum",
+   "top1": "heliotropium europaeum",
+   "score": 0.8249322175979614,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "heliotropium europaeum",
+    "paspalum dilatatum",
+    "rumex obtusifolius"
+   ]
+  },
+  {
+   "query": "heliotropium europaeum/77365_769156323.jpg",
+   "gt": "heliotropium europaeum",
+   "top1": "heliotropium europaeum",
+   "score": 0.5624339580535889,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "heliotropium europaeum"
+   ]
+  },
+  {
+   "query": "holcus lanatus/52793_769391100.jpg",
+   "gt": "holcus lanatus",
+   "top1": "holcus lanatus",
+   "score": 0.481362521648407,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "holcus lanatus",
+    "phalaris arundinacea",
+    "bromus hordeaceus"
+   ]
+  },
+  {
+   "query": "holcus lanatus/52793_769785283.jpg",
+   "gt": "holcus lanatus",
+   "top1": "paspalum dilatatum",
+   "score": 0.4408532977104187,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "paspalum dilatatum",
+    "sorghum halepense",
     "holcus lanatus"
    ]
   },
   {
-   "query": "holcus lanatus/52793_768254822.jpg",
-   "gt": "holcus lanatus",
-   "top1": "digitaria ciliaris",
-   "score": 0.500318706035614,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
-   "top3": [
-    "digitaria ciliaris",
-    "phalaris arundinacea",
-    "hordeum leporinum"
-   ]
-  },
-  {
-   "query": "hymenachne amplexicaulis/163909_738089975.jpg",
+   "query": "hymenachne amplexicaulis/163909_738619550.jpg",
    "gt": "hymenachne amplexicaulis",
    "top1": "hymenachne amplexicaulis",
-   "score": 0.6614784002304077,
+   "score": 0.6717442274093628,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "hymenachne amplexicaulis",
-    "urochloa panicoides",
+    "paspalum dilatatum",
     "setaria viridis"
    ]
   },
   {
-   "query": "hymenachne amplexicaulis/163909_768107242.jpg",
+   "query": "hymenachne amplexicaulis/163909_752641894.jpg",
    "gt": "hymenachne amplexicaulis",
    "top1": "hymenachne amplexicaulis",
-   "score": 0.5647913217544556,
+   "score": 0.5830307006835938,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "hymenachne amplexicaulis",
-    "phragmites australis",
-    "sorghum halepense"
+    "plantago major",
+    "paspalum dilatatum"
    ]
   },
   {
-   "query": "hyparrhenia hirta/77479_757460161.jpg",
+   "query": "hyparrhenia hirta/77479_741280161.jpg",
    "gt": "hyparrhenia hirta",
    "top1": "hyparrhenia hirta",
-   "score": 0.4803137481212616,
+   "score": 0.9140819311141968,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "hyparrhenia hirta",
+    "austrostipa spp",
+    "brassica tournefortii"
+   ]
+  },
+  {
+   "query": "hyparrhenia hirta/77479_757460106.jpg",
+   "gt": "hyparrhenia hirta",
+   "top1": "hyparrhenia hirta",
+   "score": 0.5368980765342712,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "hyparrhenia hirta",
-    "themeda triandra",
-    "nassella neesiana"
+    "lepidosperma spp",
+    "festuca rubra"
    ]
   },
   {
-   "query": "hyparrhenia hirta/77479_758726856.jpg",
-   "gt": "hyparrhenia hirta",
-   "top1": "festuca rubra",
-   "score": 0.42593055963516235,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "festuca rubra",
-    "deschampsia cespitosa",
-    "sorghum halepense"
-   ]
-  },
-  {
-   "query": "hypericum perforatum/56077_767056019.jpg",
-   "gt": "hypericum perforatum",
-   "top1": "brassica tournefortii",
-   "score": 0.3328092098236084,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "brassica tournefortii",
-    "sclerolaena muricata",
-    "elymus repens"
-   ]
-  },
-  {
-   "query": "hypericum perforatum/56077_767740685.jpg",
+   "query": "hypericum perforatum/56077_767055995.jpg",
    "gt": "hypericum perforatum",
    "top1": "hypericum perforatum",
-   "score": 0.6827046871185303,
+   "score": 0.4746232330799103,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "hypericum perforatum",
+    "vicia sepium",
+    "vicia cracca"
+   ]
+  },
+  {
+   "query": "hypericum perforatum/56077_769108364.jpg",
+   "gt": "hypericum perforatum",
+   "top1": "hypericum perforatum",
+   "score": 0.6818927526473999,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "hypericum perforatum",
-    "vicia cracca",
-    "cerastium fontanum"
+    "hypericum perforatum"
    ]
   },
   {
-   "query": "hypochaeris radicata/53104_767936562.jpg",
+   "query": "hypochaeris radicata/53104_769448962.jpg",
    "gt": "hypochaeris radicata",
-   "top1": "eichhornia crassipes",
-   "score": 0.28389790654182434,
+   "top1": "sonchus arvensis",
+   "score": 0.5573460459709167,
    "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "eichhornia crassipes",
-    "solanum elaeagnifolium",
-    "rumex acetosella"
-   ]
-  },
-  {
-   "query": "hypochaeris radicata/53104_767977110.jpg",
-   "gt": "hypochaeris radicata",
-   "top1": "crepis capillaris",
-   "score": 0.4604109525680542,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
-   "top3": [
-    "crepis capillaris",
-    "lapsana communis",
-    "arctotheca calendula"
-   ]
-  },
-  {
-   "query": "juncus acutus/77550_763422219.jpg",
-   "gt": "juncus acutus",
-   "top1": "juncus acutus",
-   "score": 0.5903583765029907,
-   "hit1": true,
    "hit3": true,
    "verdict": "confirm",
+   "top3": [
+    "sonchus arvensis",
+    "hypochaeris radicata",
+    "senecio madagascariensis"
+   ]
+  },
+  {
+   "query": "hypochaeris radicata/53104_769448988.jpg",
+   "gt": "hypochaeris radicata",
+   "top1": "taraxacum officinale",
+   "score": 0.6273971796035767,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "auto",
+   "top3": [
+    "taraxacum officinale",
+    "senecio madagascariensis",
+    "sonchus oleraceus"
+   ]
+  },
+  {
+   "query": "juncus acutus/77550_764491869.jpg",
+   "gt": "juncus acutus",
+   "top1": "juncus acutus",
+   "score": 0.6331606507301331,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
    "top3": [
     "juncus acutus",
-    "juncus effusus",
-    "juncus conglomeratus"
+    "juncus effusus"
    ]
   },
   {
-   "query": "juncus acutus/77550_764604652.jpg",
+   "query": "juncus acutus/77550_769882952.jpg",
    "gt": "juncus acutus",
    "top1": "juncus acutus",
-   "score": 0.4010859727859497,
+   "score": 0.9699639678001404,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
     "juncus acutus",
     "gahnia spp",
-    "austrostipa spp"
+    "romulea rosea"
    ]
   },
   {
    "query": "juncus bufonius/57107_765611393.jpg",
    "gt": "juncus bufonius",
    "top1": "juncus bufonius",
-   "score": 0.8527145385742188,
+   "score": 0.8613225221633911,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "juncus bufonius",
-    "lolium perenne",
-    "hyparrhenia hirta"
+    "austrodanthonia spp",
+    "lolium perenne"
    ]
   },
   {
-   "query": "juncus bufonius/57107_765966559.jpg",
+   "query": "juncus bufonius/57107_765611876.jpg",
    "gt": "juncus bufonius",
    "top1": "juncus bufonius",
-   "score": 0.372261643409729,
+   "score": 0.9166469573974609,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
     "juncus bufonius",
-    "poa labillardierei",
-    "festuca rubra"
+    "nassella neesiana",
+    "echinochloa colona"
    ]
   },
   {
-   "query": "juncus conglomeratus/204335_737901655.jpg",
+   "query": "juncus conglomeratus/204335_722318659.jpg",
    "gt": "juncus conglomeratus",
    "top1": "juncus conglomeratus",
-   "score": 0.560678243637085,
+   "score": 0.7857643365859985,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "juncus conglomeratus",
+    "juncus acutus",
+    "juncus effusus"
+   ]
+  },
+  {
+   "query": "juncus conglomeratus/204335_727551091.jpg",
+   "gt": "juncus conglomeratus",
+   "top1": "juncus conglomeratus",
+   "score": 0.5355629324913025,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
@@ -2365,360 +2335,336 @@
    ]
   },
   {
-   "query": "juncus conglomeratus/204335_741441650.jpg",
-   "gt": "juncus conglomeratus",
-   "top1": "juncus acutus",
-   "score": 0.42097043991088867,
+   "query": "juncus effusus/56153_769048674.jpg",
+   "gt": "juncus effusus",
+   "top1": "juncus effusus",
+   "score": 0.4911003112792969,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "juncus effusus",
+    "juncus spp",
+    "oenanthe crocata"
+   ]
+  },
+  {
+   "query": "juncus effusus/56153_769171302.jpg",
+   "gt": "juncus effusus",
+   "top1": "juncus effusus",
+   "score": 0.6116252541542053,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "juncus effusus",
+    "juncus acutus",
+    "juncus conglomeratus"
+   ]
+  },
+  {
+   "query": "juncus spp/436134_692311936.jpg",
+   "gt": "juncus spp",
+   "top1": "juncus spp",
+   "score": 0.5469054579734802,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "juncus spp",
+    "cryptostegia grandiflora",
+    "atriplex nummularia"
+   ]
+  },
+  {
+   "query": "juncus spp/436134_692313044.jpg",
+   "gt": "juncus spp",
+   "top1": "juncus spp",
+   "score": 0.6702935695648193,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "juncus spp",
+    "hymenachne amplexicaulis",
+    "cryptostegia grandiflora"
+   ]
+  },
+  {
+   "query": "lactuca serriola/53107_766429032.jpg",
+   "gt": "lactuca serriola",
+   "top1": "conyza bonariensis",
+   "score": 0.38479897379875183,
    "hit1": false,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
-    "juncus acutus",
-    "juncus conglomeratus",
+    "conyza bonariensis",
+    "lactuca serriola",
+    "sonchus arvensis"
+   ]
+  },
+  {
+   "query": "lactuca serriola/53107_769785337.jpg",
+   "gt": "lactuca serriola",
+   "top1": "lactuca serriola",
+   "score": 0.5740224719047546,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "lactuca serriola",
+    "onopordum acanthium",
+    "hakea spp"
+   ]
+  },
+  {
+   "query": "lagurus ovatus/61068_769155805.jpg",
+   "gt": "lagurus ovatus",
+   "top1": "lagurus ovatus",
+   "score": 0.5605299472808838,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "lagurus ovatus"
+   ]
+  },
+  {
+   "query": "lagurus ovatus/61068_769291187.jpg",
+   "gt": "lagurus ovatus",
+   "top1": "lagurus ovatus",
+   "score": 0.5501274466514587,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "lagurus ovatus",
     "lepidosperma spp"
    ]
   },
   {
-   "query": "juncus effusus/56153_767696614.jpg",
-   "gt": "juncus effusus",
-   "top1": "hyparrhenia hirta",
-   "score": 0.4055968225002289,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "hyparrhenia hirta",
-    "austrostipa spp",
-    "agrostis capillaris"
-   ]
-  },
-  {
-   "query": "juncus effusus/56153_768189624.jpg",
-   "gt": "juncus effusus",
-   "top1": "juncus effusus",
-   "score": 0.4609922170639038,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "juncus effusus",
-    "juncus conglomeratus",
-    "spergula arvensis"
-   ]
-  },
-  {
-   "query": "juncus spp/436134_710301309.jpg",
-   "gt": "juncus spp",
-   "top1": "juncus spp",
-   "score": 0.5669445395469666,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "juncus spp",
-    "spergula arvensis",
-    "gahnia spp"
-   ]
-  },
-  {
-   "query": "juncus spp/436134_710301360.jpg",
-   "gt": "juncus spp",
-   "top1": "juncus spp",
-   "score": 0.6533606648445129,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "juncus spp",
-    "oenanthe crocata",
-    "carex hirta"
-   ]
-  },
-  {
-   "query": "lactuca serriola/53107_766429044.jpg",
-   "gt": "lactuca serriola",
-   "top1": "lactuca serriola",
-   "score": 0.5157743692398071,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "lactuca serriola",
-    "sorghum halepense",
-    "urochloa panicoides"
-   ]
-  },
-  {
-   "query": "lactuca serriola/53107_767730020.jpg",
-   "gt": "lactuca serriola",
-   "top1": "solanum elaeagnifolium",
-   "score": 0.3424030542373657,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "solanum elaeagnifolium",
-    "lactuca serriola",
-    "onopordum acanthium"
-   ]
-  },
-  {
-   "query": "lagurus ovatus/61068_768151817.jpg",
-   "gt": "lagurus ovatus",
-   "top1": "lagurus ovatus",
-   "score": 0.6802680492401123,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "lagurus ovatus",
-    "setaria viridis",
-    "hordeum leporinum"
-   ]
-  },
-  {
-   "query": "lagurus ovatus/61068_768417666.jpg",
-   "gt": "lagurus ovatus",
-   "top1": "lagurus ovatus",
-   "score": 0.7207719087600708,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "lagurus ovatus",
-    "setaria viridis",
-    "cenchrus ciliaris"
-   ]
-  },
-  {
-   "query": "lamium album/55876_766392362.jpg",
+   "query": "lamium album/55876_766238439.jpg",
    "gt": "lamium album",
    "top1": "lamium album",
-   "score": 0.6230865716934204,
+   "score": 0.8012617230415344,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "lamium album",
     "stachys sylvatica",
-    "urtica dioica"
+    "stellaria media"
    ]
   },
   {
-   "query": "lamium album/55876_767478710.jpg",
+   "query": "lamium album/55876_769387863.jpg",
    "gt": "lamium album",
-   "top1": "stachys sylvatica",
-   "score": 0.38087987899780273,
-   "hit1": false,
+   "top1": "lamium album",
+   "score": 0.794721245765686,
+   "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "stachys sylvatica",
     "lamium album",
-    "veronica chamaedrys"
+    "stachys sylvatica"
    ]
   },
   {
-   "query": "lamium purpureum/55851_767856748.jpg",
+   "query": "lamium purpureum/55851_767093880.jpg",
    "gt": "lamium purpureum",
    "top1": "lamium purpureum",
-   "score": 0.6419934630393982,
+   "score": 0.6515881419181824,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "lamium purpureum",
-    "lamium album",
-    "urtica dioica"
+    "lamium album"
    ]
   },
   {
-   "query": "lamium purpureum/55851_767856870.jpg",
+   "query": "lamium purpureum/55851_767856698.jpg",
    "gt": "lamium purpureum",
    "top1": "lamium purpureum",
-   "score": 0.7224937677383423,
+   "score": 0.6591718196868896,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "lamium purpureum",
-    "glechoma hederacea",
-    "veronica chamaedrys"
+    "lamium album"
    ]
   },
   {
-   "query": "lantana camara/50333_765989496.jpg",
+   "query": "lantana camara/50333_768391061.jpg",
    "gt": "lantana camara",
    "top1": "lantana camara",
-   "score": 0.44570404291152954,
+   "score": 0.6984813213348389,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "lantana camara",
-    "heliotropium europaeum",
-    "epilobium hirsutum"
+    "lantana camara"
    ]
   },
   {
-   "query": "lantana camara/50333_767368961.jpg",
+   "query": "lantana camara/50333_769832068.jpg",
    "gt": "lantana camara",
    "top1": "lantana camara",
-   "score": 0.6235517263412476,
+   "score": 0.6658508777618408,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "lantana camara",
-    "sinapis arvensis",
-    "achillea millefolium"
+    "cryptostegia grandiflora",
+    "carthamus lanatus"
    ]
   },
   {
-   "query": "lapsana communis/55981_766629278.jpg",
+   "query": "lapsana communis/55981_765969954.jpg",
    "gt": "lapsana communis",
-   "top1": "sinapis arvensis",
-   "score": 0.3487013578414917,
-   "hit1": false,
+   "top1": "lapsana communis",
+   "score": 0.6755932569503784,
+   "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "sinapis arvensis",
     "lapsana communis",
+    "prunella vulgaris",
+    "chenopodium album"
+   ]
+  },
+  {
+   "query": "lapsana communis/55981_766160802.jpg",
+   "gt": "lapsana communis",
+   "top1": "hypochaeris radicata",
+   "score": 0.48130127787590027,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "hypochaeris radicata",
+    "asphodelus fistulosus",
     "crepis capillaris"
    ]
   },
   {
-   "query": "lapsana communis/55981_766629333.jpg",
-   "gt": "lapsana communis",
-   "top1": "sonchus arvensis",
-   "score": 0.3618377447128296,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "sonchus arvensis",
-    "brassica tournefortii",
-    "scrophularia nodosa"
-   ]
-  },
-  {
-   "query": "lepidosperma spp/323410_763824278.jpg",
+   "query": "lepidosperma spp/323410_763824312.jpg",
    "gt": "lepidosperma spp",
-   "top1": "agrostis stolonifera",
-   "score": 0.3629077076911926,
+   "top1": "echinochloa colona",
+   "score": 0.5136972069740295,
    "hit1": false,
    "hit3": false,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
-    "agrostis stolonifera",
-    "cynodon dactylon",
-    "anthoxanthum odoratum"
+    "echinochloa colona",
+    "anthoxanthum odoratum",
+    "juncus conglomeratus"
    ]
   },
   {
-   "query": "lepidosperma spp/323410_767322283.jpg",
+   "query": "lepidosperma spp/323410_769055155.jpg",
    "gt": "lepidosperma spp",
-   "top1": "juncus effusus",
-   "score": 0.3930354714393616,
+   "top1": "baumea juncea",
+   "score": 0.48887819051742554,
    "hit1": false,
    "hit3": false,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
-    "juncus effusus",
-    "hyparrhenia hirta",
-    "austrostipa spp"
+    "baumea juncea",
+    "achillea millefolium",
+    "cenchrus ciliaris"
    ]
   },
   {
-   "query": "lolium perenne/52801_763814071.jpg",
+   "query": "lolium perenne/52801_760672497.jpg",
    "gt": "lolium perenne",
    "top1": "lolium perenne",
-   "score": 0.8965891003608704,
+   "score": 0.4093933701515198,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "unknown",
    "top3": [
     "lolium perenne",
-    "cenchrus ciliaris",
+    "festuca rubra",
     "bromus hordeaceus"
    ]
   },
   {
-   "query": "lolium perenne/52801_764630834.jpg",
+   "query": "lolium perenne/52801_768014415.jpg",
    "gt": "lolium perenne",
-   "top1": "lolium perenne",
-   "score": 0.8046141862869263,
-   "hit1": true,
+   "top1": "elymus repens",
+   "score": 0.559242844581604,
+   "hit1": false,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
+    "elymus repens",
     "lolium perenne",
-    "poa trivialis",
-    "arrhenatherum elatius"
-   ]
-  },
-  {
-   "query": "lycopus europaeus/133036_767164963.jpg",
-   "gt": "lycopus europaeus",
-   "top1": "lycopus europaeus",
-   "score": 0.4400060772895813,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "lycopus europaeus",
-    "geum urbanum",
-    "chenopodium album"
+    "anthoxanthum odoratum"
    ]
   },
   {
    "query": "lycopus europaeus/133036_768463459.jpg",
    "gt": "lycopus europaeus",
    "top1": "lycopus europaeus",
-   "score": 0.5484352707862854,
+   "score": 0.6390666961669922,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "lycopus europaeus",
+    "filipendula ulmaria",
+    "malva parviflora"
+   ]
+  },
+  {
+   "query": "lycopus europaeus/133036_768843548.jpg",
+   "gt": "lycopus europaeus",
+   "top1": "lycopus europaeus",
+   "score": 0.6348791718482971,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "lycopus europaeus",
+    "epilobium angustifolium",
+    "rumex obtusifolius"
+   ]
+  },
+  {
+   "query": "maireana brevifolia/481346_672003486.jpg",
+   "gt": "maireana brevifolia",
+   "top1": "maireana brevifolia",
+   "score": 0.5857012271881104,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "lycopus europaeus",
-    "malva parviflora",
-    "arrhenatherum elatius"
-   ]
-  },
-  {
-   "query": "maireana brevifolia/481346_719458076.jpg",
-   "gt": "maireana brevifolia",
-   "top1": "maireana brevifolia",
-   "score": 0.902319073677063,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "maireana brevifolia",
-    "rumex acetosella",
-    "hypochaeris radicata"
-   ]
-  },
-  {
-   "query": "maireana brevifolia/481346_719942291.jpg",
-   "gt": "maireana brevifolia",
-   "top1": "maireana brevifolia",
-   "score": 0.6224814653396606,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
     "maireana brevifolia",
     "rhagodia spinescens",
-    "sclerolaena muricata"
+    "urtica urens"
    ]
   },
   {
-   "query": "malva parviflora/58202_763720320.jpg",
+   "query": "maireana brevifolia/481346_720485899.jpg",
+   "gt": "maireana brevifolia",
+   "top1": "maireana brevifolia",
+   "score": 0.8449679613113403,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "maireana brevifolia"
+   ]
+  },
+  {
+   "query": "malva parviflora/58202_763720336.jpg",
    "gt": "malva parviflora",
    "top1": "malva parviflora",
-   "score": 0.7598741054534912,
+   "score": 0.7587383985519409,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -2728,10 +2674,10 @@
    ]
   },
   {
-   "query": "malva parviflora/58202_765838680.jpg",
+   "query": "malva parviflora/58202_766460109.jpg",
    "gt": "malva parviflora",
    "top1": "malva parviflora",
-   "score": 0.8678501844406128,
+   "score": 0.7593799829483032,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -2741,10 +2687,10 @@
    ]
   },
   {
-   "query": "malva sylvestris/56162_766653861.jpg",
+   "query": "malva sylvestris/56162_769033871.jpg",
    "gt": "malva sylvestris",
    "top1": "malva sylvestris",
-   "score": 0.8012324571609497,
+   "score": 0.9060537815093994,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -2754,56 +2700,53 @@
    ]
   },
   {
-   "query": "malva sylvestris/56162_766653887.jpg",
+   "query": "malva sylvestris/56162_769945483.jpg",
    "gt": "malva sylvestris",
-   "top1": "malva parviflora",
-   "score": 0.6820290684700012,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "malva parviflora",
-    "malva sylvestris"
-   ]
-  },
-  {
-   "query": "matricaria discoidea/52992_763377791.jpg",
-   "gt": "matricaria discoidea",
-   "top1": "matricaria discoidea",
-   "score": 0.7851034998893738,
+   "top1": "malva sylvestris",
+   "score": 0.6256649494171143,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "matricaria discoidea",
-    "matricaria recutita"
+    "malva sylvestris",
+    "geranium robertianum",
+    "melandrium rubrum"
    ]
   },
   {
-   "query": "matricaria discoidea/52992_764264986.jpg",
+   "query": "matricaria discoidea/52992_763437956.jpg",
    "gt": "matricaria discoidea",
    "top1": "matricaria discoidea",
-   "score": 0.7558034658432007,
+   "score": 0.7600358724594116,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "matricaria discoidea",
-    "matricaria recutita",
-    "achillea millefolium"
+    "matricaria discoidea"
    ]
   },
   {
-   "query": "matricaria recutita/77965_755711493.jpg",
+   "query": "matricaria discoidea/52992_769647780.jpg",
+   "gt": "matricaria discoidea",
+   "top1": "matricaria discoidea",
+   "score": 0.8054506778717041,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "matricaria discoidea"
+   ]
+  },
+  {
+   "query": "matricaria recutita/77965_755714240.jpg",
    "gt": "matricaria recutita",
    "top1": "matricaria recutita",
-   "score": 0.8000231385231018,
+   "score": 0.7088803052902222,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "matricaria recutita",
-    "matricaria discoidea",
     "bellis perennis"
    ]
   },
@@ -2811,1625 +2754,1572 @@
    "query": "matricaria recutita/77965_762732682.jpg",
    "gt": "matricaria recutita",
    "top1": "matricaria recutita",
-   "score": 0.7747920751571655,
+   "score": 0.7683801054954529,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "matricaria recutita",
     "equisetum arvense",
-    "sisymbrium irio"
+    "lepidosperma spp"
    ]
   },
   {
-   "query": "melaleuca quinquenervia/120527_745856329.jpg",
+   "query": "melaleuca quinquenervia/120527_737440412.jpg",
    "gt": "melaleuca quinquenervia",
    "top1": "melaleuca quinquenervia",
-   "score": 0.8647114038467407,
+   "score": 0.5460793375968933,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "melaleuca quinquenervia",
-    "salix spp",
-    "hakea spp"
+    "eucalyptus sideroxylon",
+    "eucalyptus camaldulensis"
    ]
   },
   {
-   "query": "melaleuca quinquenervia/120527_745856379.jpg",
+   "query": "melaleuca quinquenervia/120527_752699759.jpg",
    "gt": "melaleuca quinquenervia",
    "top1": "melaleuca quinquenervia",
-   "score": 0.7804811000823975,
+   "score": 0.4936334192752838,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "melaleuca quinquenervia",
-    "salix spp",
-    "hakea spp"
+    "eucalyptus camaldulensis"
    ]
   },
   {
-   "query": "mentha aquatica/77990_762764569.jpg",
+   "query": "mentha aquatica/77990_760692502.jpg",
    "gt": "mentha aquatica",
    "top1": "mentha aquatica",
-   "score": 0.457364559173584,
+   "score": 0.5089482069015503,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "mentha aquatica",
     "lantana camara",
-    "lagurus ovatus"
+    "stachys sylvatica"
    ]
   },
   {
-   "query": "mentha aquatica/77990_766434053.jpg",
+   "query": "mentha aquatica/77990_766434073.jpg",
    "gt": "mentha aquatica",
    "top1": "mentha aquatica",
-   "score": 0.5553895235061646,
+   "score": 0.3517363667488098,
    "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "unknown",
    "top3": [
     "mentha aquatica",
-    "cerastium fontanum",
-    "prunella vulgaris"
+    "lantana camara",
+    "filipendula ulmaria"
    ]
   },
   {
    "query": "mimosa pigra/47445_767880150.jpg",
    "gt": "mimosa pigra",
    "top1": "mimosa pigra",
-   "score": 0.4880739748477936,
+   "score": 0.5959908962249756,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "mimosa pigra",
     "acacia nilotica",
-    "parkinsonia aculeata"
+    "vicia cracca"
    ]
   },
   {
    "query": "mimosa pigra/47445_767880156.jpg",
    "gt": "mimosa pigra",
    "top1": "mimosa pigra",
-   "score": 0.5545557737350464,
+   "score": 0.6903427839279175,
    "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
     "mimosa pigra",
-    "acacia nilotica",
-    "parkinsonia aculeata"
+    "prosopis spp",
+    "acacia nilotica"
    ]
   },
   {
-   "query": "myosotis arvensis/51726_759555871.jpg",
+   "query": "myosotis arvensis/51726_738376693.jpg",
    "gt": "myosotis arvensis",
    "top1": "myosotis arvensis",
-   "score": 0.42398715019226074,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "myosotis arvensis",
-    "heliotropium europaeum",
-    "veronica chamaedrys"
-   ]
-  },
-  {
-   "query": "myosotis arvensis/51726_761151928.jpg",
-   "gt": "myosotis arvensis",
-   "top1": "myosotis arvensis",
-   "score": 0.931765079498291,
+   "score": 0.7673178315162659,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "myosotis arvensis",
-    "galium aparine",
     "heliotropium europaeum"
    ]
   },
   {
-   "query": "nassella neesiana/165658_699048394.jpg",
-   "gt": "nassella neesiana",
-   "top1": "nassella neesiana",
-   "score": 0.8185358047485352,
+   "query": "myosotis arvensis/51726_741539407.jpg",
+   "gt": "myosotis arvensis",
+   "top1": "myosotis arvensis",
+   "score": 0.585913360118866,
    "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "nassella neesiana",
-    "gahnia spp",
-    "austrostipa spp"
-   ]
-  },
-  {
-   "query": "nassella neesiana/165658_756514403.jpg",
-   "gt": "nassella neesiana",
-   "top1": "nassella neesiana",
-   "score": 0.6959913372993469,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "nassella neesiana",
-    "hordeum leporinum",
-    "austrostipa spp"
-   ]
-  },
-  {
-   "query": "oenanthe crocata/82616_748539606.jpg",
-   "gt": "oenanthe crocata",
-   "top1": "oenanthe crocata",
-   "score": 0.8721852898597717,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "oenanthe crocata",
-    "mimosa pigra",
-    "dactyloctenium radulans"
-   ]
-  },
-  {
-   "query": "oenanthe crocata/82616_760899913.jpg",
-   "gt": "oenanthe crocata",
-   "top1": "oenanthe crocata",
-   "score": 0.6273847818374634,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "oenanthe crocata",
-    "geranium robertianum",
-    "filipendula ulmaria"
-   ]
-  },
-  {
-   "query": "onion weed/55505_762490060.jpg",
-   "gt": "asphodelus fistulosus",
-   "top1": "juncus spp",
-   "score": 0.45550695061683655,
-   "hit1": false,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "juncus spp",
-    "gahnia spp",
-    "asphodelus fistulosus"
+    "myosotis arvensis",
+    "cerastium fontanum",
+    "epilobium hirsutum"
    ]
   },
   {
-   "query": "onion weed/55505_766423638.jpg",
-   "gt": "asphodelus fistulosus",
-   "top1": "asphodelus fistulosus",
-   "score": 0.7698171734809875,
+   "query": "nassella neesiana/165658_657325113.jpg",
+   "gt": "nassella neesiana",
+   "top1": "nassella neesiana",
+   "score": 0.8727194666862488,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "asphodelus fistulosus",
-    "astrebia spp",
-    "saxifraga granulata"
+    "nassella neesiana",
+    "austrodanthonia spp",
+    "hyparrhenia hirta"
    ]
   },
   {
-   "query": "onopordum acanthium/78259_763016822.jpg",
+   "query": "nassella neesiana/165658_687629572.jpg",
+   "gt": "nassella neesiana",
+   "top1": "nassella neesiana",
+   "score": 0.5104520916938782,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "nassella neesiana",
+    "paspalum dilatatum",
+    "lepidosperma spp"
+   ]
+  },
+  {
+   "query": "oenanthe crocata/82616_715025646.jpg",
+   "gt": "oenanthe crocata",
+   "top1": "oenanthe crocata",
+   "score": 0.6314326524734497,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "oenanthe crocata",
+    "parthenium hysterophorus",
+    "sisymbrium irio"
+   ]
+  },
+  {
+   "query": "oenanthe crocata/82616_729863583.jpg",
+   "gt": "oenanthe crocata",
+   "top1": "oenanthe crocata",
+   "score": 0.6622983813285828,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "oenanthe crocata",
+    "juncus acutus",
+    "juncus spp"
+   ]
+  },
+  {
+   "query": "onion weed/55505_768360910.jpg",
+   "gt": "asphodelus fistulosus",
+   "top1": "asphodelus fistulosus",
+   "score": 0.6006878614425659,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "asphodelus fistulosus",
+    "carex hirta",
+    "plantago lanceolata"
+   ]
+  },
+  {
+   "query": "onopordum acanthium/78259_763028444.jpg",
    "gt": "onopordum acanthium",
    "top1": "onopordum acanthium",
-   "score": 0.7286422848701477,
+   "score": 0.7847967743873596,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "onopordum acanthium",
     "cirsium vulgare",
-    "cirsium palustre"
+    "argemone mexicana"
    ]
   },
   {
-   "query": "onopordum acanthium/78259_763028455.jpg",
+   "query": "onopordum acanthium/78259_769795606.jpg",
    "gt": "onopordum acanthium",
    "top1": "onopordum acanthium",
-   "score": 0.8505880832672119,
+   "score": 0.6556835770606995,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "onopordum acanthium",
-    "sonchus arvensis",
-    "verbascum thapsus"
+    "phragmites australis",
+    "filipendula ulmaria"
    ]
   },
   {
-   "query": "opuntia spp/47902_768265732.jpg",
+   "query": "opuntia spp/47902_768315750.jpg",
    "gt": "opuntia spp",
    "top1": "opuntia spp",
-   "score": 0.9205334186553955,
+   "score": 0.5308716297149658,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
-    "opuntia spp",
-    "austrocylindropuntia spp"
+    "opuntia spp"
    ]
   },
   {
-   "query": "opuntia spp/47902_768314847.jpg",
+   "query": "opuntia spp/47902_769767853.jpg",
    "gt": "opuntia spp",
-   "top1": "opuntia spp",
-   "score": 0.7324182391166687,
-   "hit1": true,
+   "top1": "austrocylindropuntia spp",
+   "score": 0.8164610862731934,
+   "hit1": false,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "opuntia spp",
-    "austrocylindropuntia spp"
+    "austrocylindropuntia spp",
+    "opuntia spp"
    ]
   },
   {
-   "query": "papaver rhoeas/54404_762795399.jpg",
+   "query": "papaver rhoeas/54404_73187623.jpg",
    "gt": "papaver rhoeas",
    "top1": "papaver rhoeas",
-   "score": 0.733859121799469,
+   "score": 0.8123558759689331,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "papaver rhoeas",
-    "rhagodia spinescens",
-    "tormentilla erecta"
+    "papaver rhoeas"
    ]
   },
   {
-   "query": "papaver rhoeas/54404_764538038.jpg",
+   "query": "papaver rhoeas/54404_761784646.jpg",
    "gt": "papaver rhoeas",
    "top1": "papaver rhoeas",
-   "score": 0.8145766854286194,
+   "score": 0.7766721248626709,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "papaver rhoeas",
-    "argemone mexicana",
-    "ranunculus acris"
+    "papaver rhoeas"
    ]
   },
   {
-   "query": "parkinsonia aculeata/62829_761035962.jpg",
+   "query": "parkinsonia aculeata/62829_761035950.jpg",
    "gt": "parkinsonia aculeata",
-   "top1": "allocasuarina verticillata",
-   "score": 0.6779699325561523,
-   "hit1": false,
+   "top1": "parkinsonia aculeata",
+   "score": 0.8203659653663635,
+   "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "allocasuarina verticillata",
     "parkinsonia aculeata",
-    "tamarix aphylla"
-   ]
-  },
-  {
-   "query": "parkinsonia aculeata/62829_766304057.jpg",
-   "gt": "parkinsonia aculeata",
-   "top1": "allocasuarina verticillata",
-   "score": 0.6186807751655579,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "allocasuarina verticillata",
-    "parkinsonia aculeata",
-    "tamarix aphylla"
-   ]
-  },
-  {
-   "query": "parthenium hysterophorus/126424_767809225.jpg",
-   "gt": "parthenium hysterophorus",
-   "top1": "conyza canadensis",
-   "score": 0.4690864086151123,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "conyza canadensis",
-    "parthenium hysterophorus",
-    "raphanus raphanistrum"
-   ]
-  },
-  {
-   "query": "parthenium hysterophorus/126424_768295242.jpg",
-   "gt": "parthenium hysterophorus",
-   "top1": "parthenium hysterophorus",
-   "score": 0.7017858624458313,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "parthenium hysterophorus",
-    "achillea millefolium",
-    "senecio vulgaris"
-   ]
-  },
-  {
-   "query": "paspalum dilatatum/60295_766585355.jpg",
-   "gt": "paspalum dilatatum",
-   "top1": "paspalum dilatatum",
-   "score": 0.6140141487121582,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "paspalum dilatatum",
-    "cenchrus ciliaris",
-    "astrebia spp"
-   ]
-  },
-  {
-   "query": "paspalum dilatatum/60295_767458808.jpg",
-   "gt": "paspalum dilatatum",
-   "top1": "paspalum dilatatum",
-   "score": 0.6532599925994873,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "paspalum dilatatum",
-    "digitaria ciliaris",
-    "hymenachne amplexicaulis"
-   ]
-  },
-  {
-   "query": "pennisetum setaceum/430581_767122351.jpg",
-   "gt": "pennisetum setaceum",
-   "top1": "pennisetum setaceum",
-   "score": 0.43717679381370544,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "pennisetum setaceum",
-    "sclerolaena muricata",
-    "astrebia spp"
-   ]
-  },
-  {
-   "query": "pennisetum setaceum/430581_767942797.jpg",
-   "gt": "pennisetum setaceum",
-   "top1": "pennisetum setaceum",
-   "score": 0.698138415813446,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "pennisetum setaceum",
-    "cenchrus ciliaris",
-    "hordeum leporinum"
-   ]
-  },
-  {
-   "query": "persicaria hydropiper/78452_763963731.jpg",
-   "gt": "persicaria hydropiper",
-   "top1": "persicaria hydropiper",
-   "score": 0.5198963284492493,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "persicaria hydropiper",
-    "melaleuca quinquenervia",
-    "baumea juncea"
-   ]
-  },
-  {
-   "query": "persicaria hydropiper/78452_763963766.jpg",
-   "gt": "persicaria hydropiper",
-   "top1": "persicaria hydropiper",
-   "score": 0.5097299814224243,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "persicaria hydropiper",
-    "agrostis stolonifera",
+    "hypericum perforatum",
     "epilobium angustifolium"
    ]
   },
   {
-   "query": "persicaria maculosa/56166_762857196.jpg",
-   "gt": "persicaria maculosa",
-   "top1": "rumex obtusifolius",
-   "score": 0.33922475576400757,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "rumex obtusifolius",
-    "persicaria maculosa",
-    "persicaria hydropiper"
-   ]
-  },
-  {
-   "query": "persicaria maculosa/56166_765519145.jpg",
-   "gt": "persicaria maculosa",
-   "top1": "persicaria maculosa",
-   "score": 0.43661201000213623,
+   "query": "parkinsonia aculeata/62829_768640342.jpg",
+   "gt": "parkinsonia aculeata",
+   "top1": "parkinsonia aculeata",
+   "score": 0.9161413908004761,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "persicaria maculosa",
-    "maireana brevifolia",
-    "lycopus europaeus"
+    "parkinsonia aculeata",
+    "raphanus raphanistrum",
+    "hypericum perforatum"
    ]
   },
   {
-   "query": "phalaris arundinacea/63337_763530016.jpg",
+   "query": "parthenium hysterophorus/126424_767604644.jpg",
+   "gt": "parthenium hysterophorus",
+   "top1": "artemisia vulgaris",
+   "score": 0.6798403263092041,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "artemisia vulgaris",
+    "parthenium hysterophorus",
+    "tanacetum vulgare"
+   ]
+  },
+  {
+   "query": "parthenium hysterophorus/126424_768405325.jpg",
+   "gt": "parthenium hysterophorus",
+   "top1": "parthenium hysterophorus",
+   "score": 0.5868712663650513,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "parthenium hysterophorus",
+    "senecio vulgaris"
+   ]
+  },
+  {
+   "query": "paspalum dilatatum/60295_763997317.jpg",
+   "gt": "paspalum dilatatum",
+   "top1": "agrostis stolonifera",
+   "score": 0.48239725828170776,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "agrostis stolonifera",
+    "nassella neesiana",
+    "paspalum dilatatum"
+   ]
+  },
+  {
+   "query": "paspalum dilatatum/60295_764167014.jpg",
+   "gt": "paspalum dilatatum",
+   "top1": "paspalum dilatatum",
+   "score": 0.6188569068908691,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "paspalum dilatatum",
+    "hyparrhenia hirta",
+    "bromus hordeaceus"
+   ]
+  },
+  {
+   "query": "pennisetum setaceum/430581_767095382.jpg",
+   "gt": "pennisetum setaceum",
+   "top1": "pennisetum setaceum",
+   "score": 0.6744495630264282,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "pennisetum setaceum",
+    "atriplex nummularia"
+   ]
+  },
+  {
+   "query": "pennisetum setaceum/430581_767095414.jpg",
+   "gt": "pennisetum setaceum",
+   "top1": "pennisetum setaceum",
+   "score": 0.6753649711608887,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "pennisetum setaceum",
+    "cenchrus ciliaris",
+    "sclerolaena muricata"
+   ]
+  },
+  {
+   "query": "persicaria hydropiper/78452_757279439.jpg",
+   "gt": "persicaria hydropiper",
+   "top1": "persicaria hydropiper",
+   "score": 0.6868340373039246,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "persicaria hydropiper",
+    "amaranthus retroflexus",
+    "vicia sepium"
+   ]
+  },
+  {
+   "query": "persicaria hydropiper/78452_762306945.jpg",
+   "gt": "persicaria hydropiper",
+   "top1": "persicaria hydropiper",
+   "score": 0.7406678199768066,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "persicaria hydropiper",
+    "filipendula ulmaria",
+    "agrostis stolonifera"
+   ]
+  },
+  {
+   "query": "persicaria maculosa/56166_765517321.jpg",
+   "gt": "persicaria maculosa",
+   "top1": "persicaria maculosa",
+   "score": 0.45274603366851807,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "persicaria maculosa",
+    "sagina procumbens",
+    "phalaris arundinacea"
+   ]
+  },
+  {
+   "query": "persicaria maculosa/56166_769963245.jpg",
+   "gt": "persicaria maculosa",
+   "top1": "persicaria maculosa",
+   "score": 0.5992512106895447,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "persicaria maculosa"
+   ]
+  },
+  {
+   "query": "phalaris arundinacea/63337_763126962.jpg",
    "gt": "phalaris arundinacea",
    "top1": "phalaris arundinacea",
-   "score": 0.8736943006515503,
+   "score": 0.4753931164741516,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "phalaris arundinacea",
+    "andropogon gayanus",
+    "paspalum dilatatum"
+   ]
+  },
+  {
+   "query": "phalaris arundinacea/63337_766234197.jpg",
+   "gt": "phalaris arundinacea",
+   "top1": "phalaris arundinacea",
+   "score": 0.8029749989509583,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "phalaris arundinacea",
-    "holcus lanatus",
-    "agrostis capillaris"
+    "agrostis stolonifera",
+    "phragmites australis"
    ]
   },
   {
-   "query": "phalaris arundinacea/63337_764881554.jpg",
-   "gt": "phalaris arundinacea",
-   "top1": "cynodon dactylon",
-   "score": 0.3572385907173157,
+   "query": "phragmites australis/64237_769564395.jpg",
+   "gt": "phragmites australis",
+   "top1": "phragmites australis",
+   "score": 0.8717672228813171,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "phragmites australis",
+    "calamagrostis epigejos"
+   ]
+  },
+  {
+   "query": "phragmites australis/64237_769574435.jpg",
+   "gt": "phragmites australis",
+   "top1": "phalaris arundinacea",
+   "score": 0.5016375780105591,
    "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "cynodon dactylon",
-    "urtica urens",
-    "urochloa panicoides"
-   ]
-  },
-  {
-   "query": "phragmites australis/64237_767638709.jpg",
-   "gt": "phragmites australis",
-   "top1": "phragmites australis",
-   "score": 0.7365809679031372,
-   "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
+    "phalaris arundinacea",
     "phragmites australis",
-    "calamagrostis epigejos",
-    "dactylis glomerata"
+    "andropogon gayanus"
    ]
   },
   {
-   "query": "phragmites australis/64237_767778667.jpg",
-   "gt": "phragmites australis",
-   "top1": "phragmites australis",
-   "score": 0.9234449863433838,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "phragmites australis",
-    "sorghum halepense",
-    "phalaris arundinacea"
-   ]
-  },
-  {
-   "query": "plantago lanceolata/53178_768167929.jpg",
+   "query": "plantago lanceolata/53178_768195021.jpg",
    "gt": "plantago lanceolata",
    "top1": "plantago lanceolata",
-   "score": 0.8792409896850586,
+   "score": 0.4621380865573883,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "plantago lanceolata",
-    "crepis capillaris",
+    "plantago media",
     "plantago major"
    ]
   },
   {
-   "query": "plantago lanceolata/53178_768461390.jpg",
+   "query": "plantago lanceolata/53178_770013923.jpg",
    "gt": "plantago lanceolata",
    "top1": "plantago lanceolata",
-   "score": 0.9342679977416992,
+   "score": 0.44375428557395935,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "unknown",
    "top3": [
     "plantago lanceolata",
-    "plantago media",
-    "juncus conglomeratus"
+    "juncus conglomeratus",
+    "dactylis glomerata"
    ]
   },
   {
-   "query": "plantago major/58961_768349459.jpg",
+   "query": "plantago major/58961_768349681.jpg",
    "gt": "plantago major",
    "top1": "plantago major",
-   "score": 0.8234544992446899,
+   "score": 0.7748920917510986,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "plantago major",
-    "plantago media"
+    "rumex acetosa"
    ]
   },
   {
    "query": "plantago major/58961_768476251.jpg",
    "gt": "plantago major",
    "top1": "plantago major",
-   "score": 0.6028336882591248,
+   "score": 0.7049629092216492,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "plantago major",
-    "rumex acetosa",
-    "plantago media"
+    "rumex acetosa"
    ]
   },
   {
-   "query": "plantago media/59779_758791012.jpg",
+   "query": "plantago media/59779_755134791.jpg",
    "gt": "plantago media",
    "top1": "plantago media",
-   "score": 0.9307790994644165,
+   "score": 0.6158825159072876,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "plantago media",
     "plantago major",
-    "prunella vulgaris"
+    "plantago lanceolata"
    ]
   },
   {
-   "query": "plantago media/59779_760140590.jpg",
+   "query": "plantago media/59779_758335724.jpg",
    "gt": "plantago media",
-   "top1": "veronica officinalis",
-   "score": 0.40906792879104614,
-   "hit1": false,
+   "top1": "plantago media",
+   "score": 0.5456000566482544,
+   "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
-    "veronica officinalis",
     "plantago media",
+    "plantago lanceolata",
     "plantago major"
    ]
   },
   {
-   "query": "poa annua/52808_766921300.jpg",
+   "query": "poa annua/52808_759169673.jpg",
    "gt": "poa annua",
-   "top1": "paspalum dilatatum",
-   "score": 0.5156682729721069,
+   "top1": "plantago lanceolata",
+   "score": 0.5729254484176636,
    "hit1": false,
-   "hit3": false,
+   "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "paspalum dilatatum",
-    "bromus hordeaceus",
-    "holcus lanatus"
+    "plantago lanceolata",
+    "prunella vulgaris",
+    "poa annua"
    ]
   },
   {
-   "query": "poa annua/52808_767012854.jpg",
+   "query": "poa annua/52808_763621572.jpg",
    "gt": "poa annua",
    "top1": "poa annua",
-   "score": 0.7356361150741577,
+   "score": 0.7304406762123108,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "poa annua",
-    "holcus lanatus",
-    "agrostis capillaris"
+    "portulaca oleracea",
+    "conyza canadensis"
    ]
   },
   {
-   "query": "poa labillardierei/323470_713674052.jpg",
+   "query": "poa labillardierei/323470_465313037.jpg",
    "gt": "poa labillardierei",
    "top1": "poa labillardierei",
-   "score": 0.9024530649185181,
+   "score": 0.45639026165008545,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "poa labillardierei",
+    "agrostis capillaris",
+    "bent grass"
+   ]
+  },
+  {
+   "query": "poa labillardierei/323470_612257620.jpg",
+   "gt": "poa labillardierei",
+   "top1": "poa labillardierei",
+   "score": 0.7673443555831909,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "poa labillardierei",
-    "juncus conglomeratus",
+    "austrostipa spp",
     "austrodanthonia spp"
    ]
   },
   {
-   "query": "poa labillardierei/323470_755364295.jpg",
-   "gt": "poa labillardierei",
-   "top1": "poa labillardierei",
-   "score": 0.8921369314193726,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "poa labillardierei",
-    "lepidosperma spp",
-    "austrostipa spp"
-   ]
-  },
-  {
-   "query": "poa trivialis/78657_762487318.jpg",
+   "query": "poa trivialis/78657_708369050.jpg",
    "gt": "poa trivialis",
-   "top1": "poa trivialis",
-   "score": 0.6047423481941223,
-   "hit1": true,
-   "hit3": true,
+   "top1": "agrostis capillaris",
+   "score": 0.69825679063797,
+   "hit1": false,
+   "hit3": false,
    "verdict": "auto",
    "top3": [
-    "poa trivialis",
-    "poa annua",
-    "arrhenatherum elatius"
-   ]
-  },
-  {
-   "query": "poa trivialis/78657_763312039.jpg",
-   "gt": "poa trivialis",
-   "top1": "poa trivialis",
-   "score": 0.7978954315185547,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "poa trivialis",
     "agrostis capillaris",
-    "arrhenatherum elatius"
+    "elymus repens",
+    "festuca rubra"
    ]
   },
   {
-   "query": "portulaca oleracea/58991_768197260.jpg",
+   "query": "poa trivialis/78657_752676375.jpg",
+   "gt": "poa trivialis",
+   "top1": "poa trivialis",
+   "score": 0.6000717878341675,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "poa trivialis",
+    "plantago lanceolata",
+    "bromus hordeaceus"
+   ]
+  },
+  {
+   "query": "portulaca oleracea/58991_768084871.jpg",
    "gt": "portulaca oleracea",
    "top1": "portulaca oleracea",
-   "score": 0.8463563919067383,
+   "score": 0.5868546962738037,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "portulaca oleracea",
-    "amaranthus retroflexus",
-    "conyza canadensis"
+    "cynodon dactylon",
+    "echinochloa colona"
    ]
   },
   {
    "query": "portulaca oleracea/58991_768505932.jpg",
    "gt": "portulaca oleracea",
    "top1": "portulaca oleracea",
-   "score": 0.6060133576393127,
+   "score": 0.6143321394920349,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "portulaca oleracea",
-    "sclerolaena muricata",
-    "sagina procumbens"
+    "matricaria discoidea",
+    "trifolium repens"
    ]
   },
   {
-   "query": "potentilla anserina/158615_764253696.jpg",
+   "query": "potentilla anserina/158615_763131205.jpg",
    "gt": "potentilla anserina",
    "top1": "potentilla anserina",
-   "score": 0.6497469544410706,
+   "score": 0.46533986926078796,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "potentilla anserina",
-    "vicia cracca",
-    "cardamine hirsuta"
-   ]
-  },
-  {
-   "query": "potentilla anserina/158615_764850664.jpg",
-   "gt": "potentilla anserina",
-   "top1": "potentilla anserina",
-   "score": 0.6693965196609497,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "potentilla anserina",
-    "oenanthe crocata",
+    "tanacetum vulgare",
     "filipendula ulmaria"
    ]
   },
   {
-   "query": "potentilla erecta/132622_757268061.jpg",
+   "query": "potentilla anserina/158615_763200419.jpg",
+   "gt": "potentilla anserina",
+   "top1": "potentilla anserina",
+   "score": 0.7013752460479736,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "potentilla anserina",
+    "geum urbanum",
+    "filipendula ulmaria"
+   ]
+  },
+  {
+   "query": "potentilla erecta/132622_752974247.jpg",
    "gt": "tormentilla erecta",
    "top1": "tormentilla erecta",
-   "score": 0.3891803026199341,
+   "score": 0.8578221797943115,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "tormentilla erecta",
+    "ranunculus repens"
+   ]
+  },
+  {
+   "query": "potentilla erecta/132622_756275069.jpg",
+   "gt": "tormentilla erecta",
+   "top1": "tormentilla erecta",
+   "score": 0.3861769139766693,
    "hit1": true,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
     "tormentilla erecta",
-    "sinapis arvensis",
-    "veronica chamaedrys"
+    "ranunculus repens",
+    "crataegus monogyna"
    ]
   },
   {
-   "query": "potentilla erecta/132622_763060591.jpg",
-   "gt": "tormentilla erecta",
-   "top1": "tormentilla erecta",
-   "score": 0.6933963298797607,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "tormentilla erecta",
-    "ranunculus acris",
-    "galium aparine"
-   ]
-  },
-  {
-   "query": "prosopis spp/48060_744835367.jpg",
+   "query": "prosopis spp/48060_727285438.jpg",
    "gt": "prosopis spp",
    "top1": "prosopis spp",
-   "score": 0.8313162922859192,
+   "score": 0.8067123889923096,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "prosopis spp",
-    "acacia nilotica",
-    "hypericum perforatum"
-   ]
-  },
-  {
-   "query": "prosopis spp/48060_755039393.jpg",
-   "gt": "prosopis spp",
-   "top1": "rhagodia spinescens",
-   "score": 0.5261235237121582,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
-   "top3": [
     "rhagodia spinescens",
-    "atriplex nummularia",
-    "solanum elaeagnifolium"
+    "acacia nilotica"
    ]
   },
   {
-   "query": "prunella vulgaris/52764_767960222.jpg",
-   "gt": "prunella vulgaris",
-   "top1": "prunella vulgaris",
-   "score": 0.6608266830444336,
+   "query": "prosopis spp/48060_744835274.jpg",
+   "gt": "prosopis spp",
+   "top1": "prosopis spp",
+   "score": 0.8399316072463989,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
+   "top3": [
+    "prosopis spp",
+    "acacia nilotica"
+   ]
+  },
+  {
+   "query": "prunella vulgaris/52764_768045820.jpg",
+   "gt": "prunella vulgaris",
+   "top1": "prunella vulgaris",
+   "score": 0.5893880128860474,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "prunella vulgaris",
+    "stellaria media",
+    "rumex acetosa"
+   ]
+  },
+  {
+   "query": "prunella vulgaris/52764_769834460.jpg",
+   "gt": "prunella vulgaris",
+   "top1": "prunella vulgaris",
+   "score": 0.4748372435569763,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
    "top3": [
     "prunella vulgaris",
     "mentha aquatica",
-    "persicaria maculosa"
+    "lantana camara"
    ]
   },
   {
-   "query": "prunella vulgaris/52764_768287493.jpg",
-   "gt": "prunella vulgaris",
-   "top1": "prunella vulgaris",
-   "score": 0.5065465569496155,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "prunella vulgaris",
-    "lamium purpureum",
-    "vicia cracca"
-   ]
-  },
-  {
-   "query": "ranunculus acris/56064_763564888.jpg",
+   "query": "ranunculus acris/56064_759271223.jpg",
    "gt": "ranunculus acris",
-   "top1": "ranunculus repens",
-   "score": 0.5747190713882446,
+   "top1": "brassica tournefortii",
+   "score": 0.33379462361335754,
    "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
+   "hit3": false,
+   "verdict": "unknown",
    "top3": [
-    "ranunculus repens",
-    "ranunculus acris",
-    "tormentilla erecta"
+    "brassica tournefortii",
+    "plantago major",
+    "spergula arvensis"
    ]
   },
   {
-   "query": "ranunculus acris/56064_767388936.jpg",
+   "query": "ranunculus acris/56064_765233904.jpg",
    "gt": "ranunculus acris",
    "top1": "ranunculus acris",
-   "score": 0.685198187828064,
+   "score": 0.6882467269897461,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "ranunculus acris",
-    "senecio madagascariensis",
-    "chloris gayana"
+    "ranunculus repens",
+    "crepis capillaris"
    ]
   },
   {
-   "query": "ranunculus ficaria/204321_767980831.jpg",
+   "query": "ranunculus ficaria/204321_769381032.jpg",
    "gt": "ficaria verna",
    "top1": "ficaria verna",
-   "score": 0.5416620373725891,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "ficaria verna",
-    "crepis capillaris",
-    "sonchus arvensis"
-   ]
-  },
-  {
-   "query": "ranunculus ficaria/204321_768478529.jpg",
-   "gt": "ficaria verna",
-   "top1": "ficaria verna",
-   "score": 0.6056317090988159,
+   "score": 0.7142165303230286,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "ficaria verna",
-    "tussilago farfara",
-    "glechoma hederacea"
+    "ranunculus acris",
+    "ranunculus repens"
    ]
   },
   {
-   "query": "ranunculus repens/48229_766946710.jpg",
+   "query": "ranunculus ficaria/204321_769381036.jpg",
+   "gt": "ficaria verna",
+   "top1": "ficaria verna",
+   "score": 0.6641913056373596,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "ficaria verna",
+    "ranunculus acris"
+   ]
+  },
+  {
+   "query": "ranunculus repens/48229_767078569.jpg",
    "gt": "ranunculus repens",
    "top1": "ranunculus repens",
-   "score": 0.6716387271881104,
+   "score": 0.7510510087013245,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "ranunculus repens",
+    "ranunculus acris"
+   ]
+  },
+  {
+   "query": "ranunculus repens/48229_768538778.jpg",
+   "gt": "ranunculus repens",
+   "top1": "ranunculus repens",
+   "score": 0.8993558883666992,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "ranunculus repens",
     "malva sylvestris",
-    "tormentilla erecta"
+    "ranunculus acris"
    ]
   },
   {
-   "query": "ranunculus repens/48229_767544241.jpg",
-   "gt": "ranunculus repens",
-   "top1": "ranunculus repens",
-   "score": 0.6144357919692993,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "ranunculus repens",
-    "veronica chamaedrys",
-    "geum urbanum"
-   ]
-  },
-  {
-   "query": "raphanus raphanistrum/55411_766843556.jpg",
-   "gt": "raphanus raphanistrum",
-   "top1": "brassica tournefortii",
-   "score": 0.4399372935295105,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "brassica tournefortii",
-    "sinapis arvensis",
-    "raphanus raphanistrum"
-   ]
-  },
-  {
-   "query": "raphanus raphanistrum/55411_767497513.jpg",
+   "query": "raphanus raphanistrum/55411_767497477.jpg",
    "gt": "raphanus raphanistrum",
    "top1": "raphanus raphanistrum",
-   "score": 0.8469287157058716,
+   "score": 0.6594358682632446,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "raphanus raphanistrum",
-    "sinapis arvensis",
-    "carrichtera annua"
+    "sinapis arvensis"
    ]
   },
   {
-   "query": "rhagodia spinescens/627162_542160783.jpg",
-   "gt": "rhagodia spinescens",
-   "top1": "rhagodia spinescens",
-   "score": 0.3932383060455322,
-   "hit1": true,
+   "query": "raphanus raphanistrum/55411_769973225.jpg",
+   "gt": "raphanus raphanistrum",
+   "top1": "melandrium rubrum",
+   "score": 0.3484327793121338,
+   "hit1": false,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
-    "rhagodia spinescens",
-    "sclerolaena muricata",
-    "mimosa pigra"
+    "melandrium rubrum",
+    "raphanus raphanistrum",
+    "sonchus oleraceus"
    ]
   },
   {
-   "query": "rhagodia spinescens/627162_620496798.jpg",
+   "query": "rhagodia spinescens/627162_482068106.jpg",
    "gt": "rhagodia spinescens",
    "top1": "rhagodia spinescens",
-   "score": 0.7976623177528381,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "rhagodia spinescens",
-    "atriplex vesicaria",
-    "solanum elaeagnifolium"
-   ]
-  },
-  {
-   "query": "rumex acetosa/55821_762312407.jpg",
-   "gt": "rumex acetosa",
-   "top1": "rumex acetosa",
-   "score": 0.6072939038276672,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "rumex acetosa",
-    "rumex acetosella",
-    "stellaria media"
-   ]
-  },
-  {
-   "query": "rumex acetosa/55821_767083098.jpg",
-   "gt": "rumex acetosa",
-   "top1": "rumex acetosa",
-   "score": 0.6586450338363647,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "rumex acetosa",
-    "hypochaeris radicata",
-    "plantago major"
-   ]
-  },
-  {
-   "query": "rumex acetosella/53195_767016301.jpg",
-   "gt": "rumex acetosella",
-   "top1": "rumex acetosella",
-   "score": 0.5447652339935303,
+   "score": 0.603716254234314,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "rumex acetosella",
-    "bellis perennis",
-    "cerastium fontanum"
+    "rhagodia spinescens",
+    "atriplex vesicaria"
    ]
   },
   {
-   "query": "rumex acetosella/53195_768086180.jpg",
-   "gt": "rumex acetosella",
-   "top1": "rumex acetosella",
-   "score": 0.4363757371902466,
+   "query": "rhagodia spinescens/627162_482068198.jpg",
+   "gt": "rhagodia spinescens",
+   "top1": "rhagodia spinescens",
+   "score": 0.8063132762908936,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "auto",
    "top3": [
-    "rumex acetosella",
-    "rumex obtusifolius",
-    "amaranthus retroflexus"
+    "rhagodia spinescens",
+    "atriplex vesicaria"
    ]
   },
   {
-   "query": "rumex crispus/53197_768194928.jpg",
-   "gt": "rumex crispus",
-   "top1": "sonchus arvensis",
-   "score": 0.6154189705848694,
+   "query": "rumex acetosa/55821_758326567.jpg",
+   "gt": "rumex acetosa",
+   "top1": "rumex acetosa",
+   "score": 0.8878633975982666,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "rumex acetosa",
+    "rumex acetosella"
+   ]
+  },
+  {
+   "query": "rumex acetosa/55821_762542310.jpg",
+   "gt": "rumex acetosa",
+   "top1": "rumex acetosa",
+   "score": 0.6393756866455078,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "rumex acetosa",
+    "prunella vulgaris"
+   ]
+  },
+  {
+   "query": "rumex acetosella/53195_766347736.jpg",
+   "gt": "rumex acetosella",
+   "top1": "rumex acetosella",
+   "score": 0.8366758823394775,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "rumex acetosella",
+    "rumex acetosa",
+    "sonchus oleraceus"
+   ]
+  },
+  {
+   "query": "rumex acetosella/53195_768171644.jpg",
+   "gt": "rumex acetosella",
+   "top1": "rumex acetosa",
+   "score": 0.409421443939209,
    "hit1": false,
    "hit3": false,
-   "verdict": "auto",
+   "verdict": "unknown",
    "top3": [
-    "sonchus arvensis",
-    "hypochaeris radicata",
-    "onopordum acanthium"
-   ]
-  },
-  {
-   "query": "rumex crispus/53197_768431788.jpg",
-   "gt": "rumex crispus",
-   "top1": "rumex crispus",
-   "score": 0.4802703261375427,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "rumex crispus",
-    "epilobium angustifolium",
-    "rumex acetosa"
-   ]
-  },
-  {
-   "query": "rumex obtusifolius/63371_767244917.jpg",
-   "gt": "rumex obtusifolius",
-   "top1": "rumex obtusifolius",
-   "score": 0.812476634979248,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "rumex obtusifolius",
-    "lapsana communis",
-    "cardamine hirsuta"
-   ]
-  },
-  {
-   "query": "rumex obtusifolius/63371_767967946.jpg",
-   "gt": "rumex obtusifolius",
-   "top1": "rumex obtusifolius",
-   "score": 0.4599381685256958,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "rumex obtusifolius",
     "rumex acetosa",
+    "plantago major",
+    "plantago lanceolata"
+   ]
+  },
+  {
+   "query": "rumex crispus/53197_766394768.jpg",
+   "gt": "rumex crispus",
+   "top1": "taraxacum officinale",
+   "score": 0.5866464972496033,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "taraxacum officinale",
+    "crepis capillaris",
     "rumex crispus"
    ]
   },
   {
-   "query": "sagina procumbens/55667_765471361.jpg",
-   "gt": "sagina procumbens",
-   "top1": "sagina procumbens",
-   "score": 0.4877190887928009,
+   "query": "rumex crispus/53197_768235333.jpg",
+   "gt": "rumex crispus",
+   "top1": "rumex crispus",
+   "score": 0.7651114463806152,
    "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
-    "sagina procumbens",
-    "rumex acetosella",
-    "poa annua"
+    "rumex crispus",
+    "rumex obtusifolius",
+    "urtica urens"
    ]
   },
   {
-   "query": "sagina procumbens/55667_766795517.jpg",
-   "gt": "sagina procumbens",
-   "top1": "sagina procumbens",
-   "score": 0.47664302587509155,
-   "hit1": true,
+   "query": "rumex obtusifolius/63371_767123327.jpg",
+   "gt": "rumex obtusifolius",
+   "top1": "rumex crispus",
+   "score": 0.6998153924942017,
+   "hit1": false,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
-    "sagina procumbens",
-    "tormentilla erecta",
-    "spergula arvensis"
+    "rumex crispus",
+    "rumex obtusifolius",
+    "echinochloa colona"
    ]
   },
   {
-   "query": "salix spp/58316_760319900.jpg",
+   "query": "rumex obtusifolius/63371_769557213.jpg",
+   "gt": "rumex obtusifolius",
+   "top1": "rumex obtusifolius",
+   "score": 0.6505964994430542,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "rumex obtusifolius",
+    "rumex crispus",
+    "rumex acetosa"
+   ]
+  },
+  {
+   "query": "sagina procumbens/55667_761182683.jpg",
+   "gt": "sagina procumbens",
+   "top1": "sagina procumbens",
+   "score": 0.6857263445854187,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "sagina procumbens",
+    "portulaca oleracea",
+    "cynodon dactylon"
+   ]
+  },
+  {
+   "query": "sagina procumbens/55667_763839100.jpg",
+   "gt": "sagina procumbens",
+   "top1": "sagina procumbens",
+   "score": 0.6203629970550537,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "sagina procumbens",
+    "epilobium angustifolium",
+    "romulea rosea"
+   ]
+  },
+  {
+   "query": "salix spp/58316_749591516.jpg",
    "gt": "salix spp",
    "top1": "salix spp",
-   "score": 0.6575953364372253,
+   "score": 0.8375056982040405,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "salix spp",
-    "prosopis spp",
-    "eucalyptus sideroxylon"
+    "prosopis spp"
    ]
   },
   {
-   "query": "salix spp/58316_760319902.jpg",
+   "query": "salix spp/58316_756844516.jpg",
    "gt": "salix spp",
    "top1": "salix spp",
-   "score": 0.7169243097305298,
+   "score": 0.8734568357467651,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "salix spp",
-    "allocasuarina verticillata",
-    "hypericum perforatum"
+    "salix spp"
+   ]
+  },
+  {
+   "query": "salsola australis/78955_763739960.jpg",
+   "gt": "salsola australis",
+   "top1": "salsola australis",
+   "score": 0.6287018656730652,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "salsola australis"
    ]
   },
   {
    "query": "salsola australis/78955_766379971.jpg",
    "gt": "salsola australis",
-   "top1": "salsola australis",
-   "score": 0.5561697483062744,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "salsola australis",
-    "raphanus raphanistrum",
-    "rhagodia spinescens"
-   ]
-  },
-  {
-   "query": "salsola australis/78955_766501392.jpg",
-   "gt": "salsola australis",
-   "top1": "salsola australis",
-   "score": 0.5103551149368286,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "salsola australis",
-    "sclerolaena muricata"
-   ]
-  },
-  {
-   "query": "saxifraga granulata/124135_756511184.jpg",
-   "gt": "saxifraga granulata",
-   "top1": "saxifraga granulata",
-   "score": 0.8652033805847168,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "saxifraga granulata",
-    "parthenium hysterophorus",
-    "cerastium fontanum"
-   ]
-  },
-  {
-   "query": "saxifraga granulata/124135_760599241.jpg",
-   "gt": "saxifraga granulata",
-   "top1": "sagina procumbens",
-   "score": 0.3415880501270294,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "sagina procumbens",
-    "veronica officinalis",
-    "poa annua"
-   ]
-  },
-  {
-   "query": "sclerolaena muricata/787836_613109068.jpg",
-   "gt": "sclerolaena muricata",
    "top1": "sclerolaena muricata",
-   "score": 0.7991968393325806,
-   "hit1": true,
+   "score": 0.5818020105361938,
+   "hit1": false,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "sclerolaena muricata",
-    "argemone mexicana",
-    "rhagodia spinescens"
-   ]
-  },
-  {
-   "query": "sclerolaena muricata/787836_704387076.jpg",
-   "gt": "sclerolaena muricata",
-   "top1": "rhagodia spinescens",
-   "score": 0.5320845246315002,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
-   "top3": [
-    "rhagodia spinescens",
     "salsola australis",
     "raphanus raphanistrum"
    ]
   },
   {
-   "query": "scrophularia nodosa/124485_767053970.jpg",
-   "gt": "scrophularia nodosa",
-   "top1": "scrophularia nodosa",
-   "score": 0.7900552749633789,
+   "query": "saxifraga granulata/124135_750826731.jpg",
+   "gt": "saxifraga granulata",
+   "top1": "stellaria media",
+   "score": 0.4895749092102051,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "stellaria media",
+    "silene latifolia",
+    "persicaria maculosa"
+   ]
+  },
+  {
+   "query": "saxifraga granulata/124135_753463102.jpg",
+   "gt": "saxifraga granulata",
+   "top1": "spergula arvensis",
+   "score": 0.4358637034893036,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "spergula arvensis",
+    "asphodelus fistulosus",
+    "saxifraga granulata"
+   ]
+  },
+  {
+   "query": "sclerolaena muricata/787836_613109101.jpg",
+   "gt": "sclerolaena muricata",
+   "top1": "sclerolaena muricata",
+   "score": 0.7401285171508789,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "scrophularia nodosa",
-    "tussilago farfara",
-    "parthenium hysterophorus"
+    "sclerolaena muricata",
+    "rhagodia spinescens"
    ]
   },
   {
-   "query": "scrophularia nodosa/124485_767169008.jpg",
-   "gt": "scrophularia nodosa",
-   "top1": "scrophularia nodosa",
-   "score": 0.5240901112556458,
+   "query": "sclerolaena muricata/787836_613109121.jpg",
+   "gt": "sclerolaena muricata",
+   "top1": "sclerolaena muricata",
+   "score": 0.8014919757843018,
    "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
+   "top3": [
+    "sclerolaena muricata",
+    "rhagodia spinescens"
+   ]
+  },
+  {
+   "query": "scrophularia nodosa/124485_765549375.jpg",
+   "gt": "scrophularia nodosa",
+   "top1": "scrophularia nodosa",
+   "score": 0.8349530100822449,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
    "top3": [
     "scrophularia nodosa",
     "lamium album",
-    "stellaria media"
+    "urtica dioica"
    ]
   },
   {
-   "query": "senecio jacobaea/62498_765687912.jpg",
+   "query": "scrophularia nodosa/124485_767457336.jpg",
+   "gt": "scrophularia nodosa",
+   "top1": "scrophularia nodosa",
+   "score": 0.8995993137359619,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "scrophularia nodosa",
+    "prunella vulgaris",
+    "filipendula ulmaria"
+   ]
+  },
+  {
+   "query": "senecio jacobaea/62498_765268515.jpg",
+   "gt": "senecio jacobaea",
+   "top1": "emex australis",
+   "score": 0.353723406791687,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "unknown",
+   "top3": [
+    "emex australis",
+    "solanum elaeagnifolium",
+    "persicaria hydropiper"
+   ]
+  },
+  {
+   "query": "senecio jacobaea/62498_768661341.jpg",
    "gt": "senecio jacobaea",
    "top1": "senecio jacobaea",
-   "score": 0.6912233829498291,
+   "score": 0.7322517037391663,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "senecio jacobaea",
-    "oenanthe crocata",
-    "geum urbanum"
+    "senecio madagascariensis"
    ]
   },
   {
-   "query": "senecio jacobaea/62498_767060322.jpg",
-   "gt": "senecio jacobaea",
+   "query": "senecio madagascariensis/168820_761887537.jpg",
+   "gt": "senecio madagascariensis",
+   "top1": "ranunculus acris",
+   "score": 0.7206635475158691,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "auto",
+   "top3": [
+    "ranunculus acris",
+    "sinapis arvensis",
+    "chloris gayana"
+   ]
+  },
+  {
+   "query": "senecio madagascariensis/168820_761897563.jpg",
+   "gt": "senecio madagascariensis",
    "top1": "senecio madagascariensis",
-   "score": 0.5113482475280762,
-   "hit1": false,
+   "score": 0.8812577128410339,
+   "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
     "senecio madagascariensis",
-    "senecio jacobaea",
-    "hypericum perforatum"
+    "senecio jacobaea"
    ]
   },
   {
-   "query": "senecio madagascariensis/168820_761894680.jpg",
-   "gt": "senecio madagascariensis",
-   "top1": "senecio jacobaea",
-   "score": 0.5252385139465332,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "senecio jacobaea",
-    "senecio madagascariensis",
-    "crepis capillaris"
-   ]
-  },
-  {
-   "query": "senecio madagascariensis/168820_768002900.jpg",
-   "gt": "senecio madagascariensis",
-   "top1": "senecio jacobaea",
-   "score": 0.5686356425285339,
-   "hit1": false,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "senecio jacobaea",
-    "senecio madagascariensis",
-    "matricaria recutita"
-   ]
-  },
-  {
-   "query": "senecio vulgaris/53211_768164632.jpg",
+   "query": "senecio vulgaris/53211_768383715.jpg",
    "gt": "senecio vulgaris",
    "top1": "senecio vulgaris",
-   "score": 0.6587493419647217,
+   "score": 0.851141095161438,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
+    "senecio vulgaris"
+   ]
+  },
+  {
+   "query": "senecio vulgaris/53211_768674950.jpg",
+   "gt": "senecio vulgaris",
+   "top1": "senecio vulgaris",
+   "score": 0.5622105598449707,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
     "senecio vulgaris",
-    "senecio madagascariensis",
+    "conyza bonariensis",
     "sonchus oleraceus"
    ]
   },
   {
-   "query": "senecio vulgaris/53211_768506380.jpg",
-   "gt": "senecio vulgaris",
-   "top1": "senecio vulgaris",
-   "score": 0.8297907114028931,
+   "query": "setaria viridis/79070_767431641.jpg",
+   "gt": "setaria viridis",
+   "top1": "setaria viridis",
+   "score": 0.6840057373046875,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
-   "top3": [
-    "senecio vulgaris",
-    "sonchus oleraceus",
-    "cirsium palustre"
-   ]
-  },
-  {
-   "query": "setaria viridis/79070_763218096.jpg",
-   "gt": "setaria viridis",
-   "top1": "setaria viridis",
-   "score": 0.5052834749221802,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
    "top3": [
     "setaria viridis",
     "cenchrus ciliaris",
-    "pennisetum setaceum"
+    "anthoxanthum odoratum"
    ]
   },
   {
-   "query": "setaria viridis/79070_766223179.jpg",
+   "query": "setaria viridis/79070_769478770.jpg",
    "gt": "setaria viridis",
    "top1": "setaria viridis",
-   "score": 0.6487200260162354,
+   "score": 0.6930886507034302,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "setaria viridis",
-    "lagurus ovatus",
-    "cenchrus ciliaris"
+    "cenchrus ciliaris",
+    "hordeum leporinum"
    ]
   },
   {
-   "query": "silene dioica/55759_763787301.jpg",
+   "query": "silene dioica/55759_761753567.jpg",
    "gt": "melandrium rubrum",
    "top1": "melandrium rubrum",
-   "score": 0.5001065135002136,
+   "score": 0.6654880046844482,
    "hit1": true,
    "hit3": true,
-   "verdict": "confirm",
+   "verdict": "auto",
    "top3": [
-    "melandrium rubrum",
-    "epilobium hirsutum",
-    "silene latifolia"
+    "melandrium rubrum"
    ]
   },
   {
    "query": "silene dioica/55759_767090187.jpg",
    "gt": "melandrium rubrum",
    "top1": "melandrium rubrum",
-   "score": 0.8677101135253906,
+   "score": 0.8648713827133179,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "melandrium rubrum",
-    "silene latifolia"
+    "melandrium rubrum"
    ]
   },
   {
-   "query": "silene latifolia/79109_767590569.jpg",
+   "query": "silene latifolia/79109_767554705.jpg",
    "gt": "silene latifolia",
    "top1": "silene latifolia",
-   "score": 0.9307462573051453,
+   "score": 0.5877367258071899,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "silene latifolia",
-    "melandrium rubrum",
-    "stellaria media"
-   ]
-  },
-  {
-   "query": "silene latifolia/79109_767980681.jpg",
-   "gt": "silene latifolia",
-   "top1": "silene latifolia",
-   "score": 0.6120419502258301,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "silene latifolia",
     "melandrium rubrum"
    ]
   },
   {
-   "query": "sinapis arvensis/1562069_759372367.jpg",
-   "gt": "sinapis arvensis",
-   "top1": "sinapis arvensis",
-   "score": 0.3811643719673157,
+   "query": "silene latifolia/79109_769155940.jpg",
+   "gt": "silene latifolia",
+   "top1": "silene latifolia",
+   "score": 0.6081453561782837,
    "hit1": true,
    "hit3": true,
-   "verdict": "unknown",
+   "verdict": "confirm",
    "top3": [
-    "sinapis arvensis",
-    "tanacetum vulgare",
-    "senecio vulgaris"
+    "silene latifolia",
+    "rumex acetosa",
+    "plantago lanceolata"
    ]
   },
   {
-   "query": "sinapis arvensis/1562069_763366882.jpg",
+   "query": "sinapis arvensis/1562069_747276156.jpg",
    "gt": "sinapis arvensis",
    "top1": "sinapis arvensis",
-   "score": 0.81591796875,
+   "score": 0.5427215695381165,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "sinapis arvensis",
+    "hypericum perforatum",
+    "sisymbrium irio"
+   ]
+  },
+  {
+   "query": "sinapis arvensis/1562069_752226645.jpg",
+   "gt": "sinapis arvensis",
+   "top1": "sinapis arvensis",
+   "score": 0.7682268619537354,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "sinapis arvensis",
-    "lamium purpureum",
-    "chenopodium album"
+    "sinapis arvensis"
    ]
   },
   {
-   "query": "sisymbrium irio/58085_714854421.jpg",
+   "query": "sisymbrium irio/58085_685306728.jpg",
    "gt": "sisymbrium irio",
    "top1": "sisymbrium irio",
-   "score": 0.6831001043319702,
+   "score": 0.4463632106781006,
    "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "sisymbrium irio",
-    "brassica tournefortii",
-    "crepis capillaris"
-   ]
-  },
-  {
-   "query": "sisymbrium irio/58085_716763135.jpg",
-   "gt": "sisymbrium irio",
-   "top1": "rumex crispus",
-   "score": 0.30748552083969116,
-   "hit1": false,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
-    "rumex crispus",
     "sisymbrium irio",
-    "rumex obtusifolius"
+    "sonchus oleraceus",
+    "argemone mexicana"
    ]
   },
   {
-   "query": "solanum elaeagnifolium/79137_767000762.jpg",
-   "gt": "solanum elaeagnifolium",
-   "top1": "solanum elaeagnifolium",
-   "score": 0.6842234134674072,
+   "query": "sisymbrium irio/58085_712018435.jpg",
+   "gt": "sisymbrium irio",
+   "top1": "sisymbrium irio",
+   "score": 0.6691420674324036,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "solanum elaeagnifolium",
-    "atriplex nummularia",
-    "lycopus europaeus"
+    "sisymbrium irio",
+    "sinapis arvensis",
+    "brassica tournefortii"
    ]
   },
   {
-   "query": "solanum elaeagnifolium/79137_767938796.jpg",
+   "query": "solanum elaeagnifolium/79137_767000758.jpg",
    "gt": "solanum elaeagnifolium",
    "top1": "solanum elaeagnifolium",
-   "score": 0.5321574211120605,
+   "score": 0.5398627519607544,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "solanum elaeagnifolium",
-    "senecio madagascariensis",
-    "atriplex vesicaria"
+    "verbascum thapsus"
    ]
   },
   {
-   "query": "sonchus arvensis/79156_767438484.jpg",
-   "gt": "sonchus arvensis",
-   "top1": "sonchus arvensis",
-   "score": 0.6866469383239746,
+   "query": "solanum elaeagnifolium/79137_768652363.jpg",
+   "gt": "solanum elaeagnifolium",
+   "top1": "solanum elaeagnifolium",
+   "score": 0.5315485000610352,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
-    "sonchus arvensis",
-    "lactuca serriola",
-    "cirsium arvense"
+    "solanum elaeagnifolium",
+    "epilobium angustifolium"
    ]
   },
   {
    "query": "sonchus arvensis/79156_767544503.jpg",
    "gt": "sonchus arvensis",
-   "top1": "conyza bonariensis",
-   "score": 0.4606393277645111,
-   "hit1": false,
-   "hit3": false,
+   "top1": "sonchus arvensis",
+   "score": 0.51622474193573,
+   "hit1": true,
+   "hit3": true,
    "verdict": "confirm",
    "top3": [
+    "sonchus arvensis",
     "conyza bonariensis",
-    "senecio vulgaris",
+    "senecio madagascariensis"
+   ]
+  },
+  {
+   "query": "sonchus arvensis/79156_768143192.jpg",
+   "gt": "sonchus arvensis",
+   "top1": "sonchus arvensis",
+   "score": 0.6784346699714661,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "sonchus arvensis",
+    "sisymbrium irio",
+    "tanacetum vulgare"
+   ]
+  },
+  {
+   "query": "sonchus oleraceus/53294_769502437.jpg",
+   "gt": "sonchus oleraceus",
+   "top1": "sinapis arvensis",
+   "score": 0.3995763659477234,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "sinapis arvensis",
+    "stachys sylvatica",
     "sonchus oleraceus"
    ]
   },
   {
-   "query": "sonchus oleraceus/53294_768486853.jpg",
+   "query": "sonchus oleraceus/53294_770000961.jpg",
    "gt": "sonchus oleraceus",
    "top1": "sonchus oleraceus",
-   "score": 0.3652169704437256,
+   "score": 0.3470543324947357,
    "hit1": true,
    "hit3": true,
    "verdict": "unknown",
    "top3": [
     "sonchus oleraceus",
-    "sonchus arvensis",
-    "atriplex nummularia"
+    "hakea spp",
+    "rumex obtusifolius"
    ]
   },
   {
-   "query": "sonchus oleraceus/53294_768486864.jpg",
-   "gt": "sonchus oleraceus",
-   "top1": "sonchus oleraceus",
-   "score": 0.3533598780632019,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "unknown",
-   "top3": [
-    "sonchus oleraceus",
-    "sonchus arvensis",
-    "stellaria media"
-   ]
-  },
-  {
-   "query": "sorghum halepense/58387_767891976.jpg",
+   "query": "sorghum halepense/58387_768674296.jpg",
    "gt": "sorghum halepense",
    "top1": "sorghum halepense",
-   "score": 0.9760890007019043,
+   "score": 0.6070060729980469,
    "hit1": true,
    "hit3": true,
-   "verdict": "auto",
+   "verdict": "confirm",
    "top3": [
     "sorghum halepense",
-    "arrhenatherum elatius",
-    "poa trivialis"
+    "poa trivialis",
+    "holcus lanatus"
    ]
   },
   {
-   "query": "sorghum halepense/58387_767937541.jpg",
+   "query": "sorghum halepense/58387_769536381.jpg",
    "gt": "sorghum halepense",
-   "top1": "hymenachne amplexicaulis",
-   "score": 0.439187616109848,
+   "top1": "festuca rubra",
+   "score": 0.5414621233940125,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "festuca rubra",
+    "digitaria ciliaris",
+    "paspalum dilatatum"
+   ]
+  },
+  {
+   "query": "spergula arvensis/57005_763605340.jpg",
+   "gt": "spergula arvensis",
+   "top1": "stellaria media",
+   "score": 0.4596989154815674,
    "hit1": false,
    "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "stellaria media",
+    "cerastium fontanum",
+    "spergula arvensis"
+   ]
+  },
+  {
+   "query": "spergula arvensis/57005_768354649.jpg",
+   "gt": "spergula arvensis",
+   "top1": "spergula arvensis",
+   "score": 0.34551796317100525,
+   "hit1": true,
+   "hit3": true,
    "verdict": "unknown",
-   "top3": [
-    "hymenachne amplexicaulis",
-    "phragmites australis",
-    "sorghum halepense"
-   ]
-  },
-  {
-   "query": "spergula arvensis/57005_766290408.jpg",
-   "gt": "spergula arvensis",
-   "top1": "spergula arvensis",
-   "score": 0.6456695795059204,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "spergula arvensis",
-    "matricaria recutita",
-    "equisetum arvense"
-   ]
-  },
-  {
-   "query": "spergula arvensis/57005_766290422.jpg",
-   "gt": "spergula arvensis",
-   "top1": "spergula arvensis",
-   "score": 0.7916200160980225,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
    "top3": [
     "spergula arvensis",
     "equisetum arvense",
-    "matricaria recutita"
+    "tormentilla erecta"
    ]
   },
   {
-   "query": "stachys sylvatica/129850_766788182.jpg",
+   "query": "stachys sylvatica/129850_762791229.jpg",
    "gt": "stachys sylvatica",
    "top1": "stachys sylvatica",
-   "score": 0.629489541053772,
+   "score": 0.7945151329040527,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "stachys sylvatica",
-    "lamium album",
+    "mentha aquatica",
     "urtica dioica"
    ]
   },
   {
-   "query": "stachys sylvatica/129850_767074462.jpg",
+   "query": "stachys sylvatica/129850_768661209.jpg",
    "gt": "stachys sylvatica",
    "top1": "stachys sylvatica",
-   "score": 0.7513844966888428,
+   "score": 0.6866159439086914,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -4440,453 +4330,455 @@
    ]
   },
   {
-   "query": "stellaria media/53298_767883836.jpg",
+   "query": "stellaria media/53298_769023713.jpg",
    "gt": "stellaria media",
    "top1": "stellaria media",
-   "score": 0.5607239007949829,
+   "score": 0.6608459949493408,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "stellaria media",
+    "persicaria hydropiper",
+    "heliotropium europaeum"
+   ]
+  },
+  {
+   "query": "stellaria media/53298_769647726.jpg",
+   "gt": "stellaria media",
+   "top1": "stellaria media",
+   "score": 0.7303789854049683,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "stellaria media",
+    "cerastium fontanum",
+    "lamium album"
+   ]
+  },
+  {
+   "query": "stinging nettle/160765_750241456.jpg",
+   "gt": "urtica urens",
+   "top1": "urtica urens",
+   "score": 0.49631643295288086,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
-    "stellaria media",
-    "lamium album",
-    "silene latifolia"
-   ]
-  },
-  {
-   "query": "stellaria media/53298_768019480.jpg",
-   "gt": "stellaria media",
-   "top1": "stellaria media",
-   "score": 0.7770510911941528,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "stellaria media",
-    "atriplex vesicaria",
-    "cardamine hirsuta"
-   ]
-  },
-  {
-   "query": "stinging nettle/160765_763717972.jpg",
-   "gt": "urtica urens",
-   "top1": "ranunculus acris",
-   "score": 0.4186687469482422,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "unknown",
-   "top3": [
-    "ranunculus acris",
-    "galium aparine",
-    "hedera helix"
-   ]
-  },
-  {
-   "query": "stinging nettle/160765_768519854.jpg",
-   "gt": "urtica urens",
-   "top1": "urtica urens",
-   "score": 0.7387003898620605,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
     "urtica urens",
-    "raphanus raphanistrum",
-    "hypericum perforatum"
-   ]
-  },
-  {
-   "query": "tamarix aphylla/56017_762456309.jpg",
-   "gt": "tamarix aphylla",
-   "top1": "tamarix aphylla",
-   "score": 0.6074021458625793,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "tamarix aphylla",
-    "allocasuarina verticillata",
-    "callistemon spp"
-   ]
-  },
-  {
-   "query": "tamarix aphylla/56017_766852904.jpg",
-   "gt": "tamarix aphylla",
-   "top1": "tamarix aphylla",
-   "score": 0.7709721922874451,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "tamarix aphylla",
-    "equisetum arvense",
-    "matricaria recutita"
-   ]
-  },
-  {
-   "query": "tanacetum vulgare/55971_768116151.jpg",
-   "gt": "tanacetum vulgare",
-   "top1": "tanacetum vulgare",
-   "score": 0.8017357587814331,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "tanacetum vulgare",
-    "conyza canadensis",
+    "hypochaeris radicata",
     "cirsium vulgare"
    ]
   },
   {
-   "query": "tanacetum vulgare/55971_768116426.jpg",
-   "gt": "tanacetum vulgare",
-   "top1": "tanacetum vulgare",
-   "score": 0.5022464394569397,
-   "hit1": true,
-   "hit3": true,
+   "query": "stinging nettle/160765_753457288.jpg",
+   "gt": "urtica urens",
+   "top1": "agrostis stolonifera",
+   "score": 0.4572257101535797,
+   "hit1": false,
+   "hit3": false,
    "verdict": "confirm",
    "top3": [
-    "tanacetum vulgare",
-    "parthenium hysterophorus",
-    "achillea millefolium"
+    "agrostis stolonifera",
+    "cenchrus ciliaris",
+    "phalaris arundinacea"
    ]
   },
   {
-   "query": "taraxacum officinale/47602_768442245.jpg",
-   "gt": "taraxacum officinale",
-   "top1": "taraxacum officinale",
-   "score": 0.6806432008743286,
+   "query": "tamarix aphylla/56017_757405554.jpg",
+   "gt": "tamarix aphylla",
+   "top1": "parkinsonia aculeata",
+   "score": 0.46981316804885864,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "parkinsonia aculeata",
+    "tamarix aphylla",
+    "allocasuarina verticillata"
+   ]
+  },
+  {
+   "query": "tamarix aphylla/56017_761679873.jpg",
+   "gt": "tamarix aphylla",
+   "top1": "tamarix aphylla",
+   "score": 0.7411727905273438,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "taraxacum officinale",
-    "tussilago farfara",
-    "crepis capillaris"
+    "tamarix aphylla",
+    "parkinsonia aculeata",
+    "hakea spp"
    ]
   },
   {
-   "query": "taraxacum officinale/47602_768442835.jpg",
+   "query": "tanacetum vulgare/55971_767964490.jpg",
+   "gt": "tanacetum vulgare",
+   "top1": "tanacetum vulgare",
+   "score": 0.7415805459022522,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "tanacetum vulgare",
+    "parthenium hysterophorus",
+    "potentilla anserina"
+   ]
+  },
+  {
+   "query": "tanacetum vulgare/55971_768507261.jpg",
+   "gt": "tanacetum vulgare",
+   "top1": "tanacetum vulgare",
+   "score": 0.6592048406600952,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "tanacetum vulgare",
+    "senecio vulgaris",
+    "parthenium hysterophorus"
+   ]
+  },
+  {
+   "query": "taraxacum officinale/47602_768170764.jpg",
+   "gt": "taraxacum officinale",
+   "top1": "rumex crispus",
+   "score": 0.48106756806373596,
+   "hit1": false,
+   "hit3": false,
+   "verdict": "confirm",
+   "top3": [
+    "rumex crispus",
+    "rumex acetosa",
+    "rumex obtusifolius"
+   ]
+  },
+  {
+   "query": "taraxacum officinale/47602_768457211.jpg",
    "gt": "taraxacum officinale",
    "top1": "taraxacum officinale",
-   "score": 0.7529383897781372,
+   "score": 0.8312604427337646,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "taraxacum officinale",
     "hypochaeris radicata",
-    "sonchus arvensis"
+    "crepis capillaris"
    ]
   },
   {
-   "query": "themeda triandra/208571_767540479.jpg",
-   "gt": "themeda triandra",
-   "top1": "atriplex nummularia",
-   "score": 0.47624996304512024,
-   "hit1": false,
-   "hit3": false,
-   "verdict": "confirm",
-   "top3": [
-    "atriplex nummularia",
-    "sclerolaena muricata",
-    "rhagodia spinescens"
-   ]
-  },
-  {
-   "query": "themeda triandra/208571_767750106.jpg",
+   "query": "themeda triandra/208571_768829163.jpg",
    "gt": "themeda triandra",
    "top1": "themeda triandra",
-   "score": 0.46742841601371765,
+   "score": 0.5453312397003174,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "themeda triandra",
-    "andropogon gayanus",
-    "arrhenatherum elatius"
+    "nassella neesiana",
+    "bent grass"
    ]
   },
   {
-   "query": "trifolium pratense/51875_768347778.jpg",
-   "gt": "trifolium pratense",
-   "top1": "trifolium pratense",
-   "score": 0.5154882073402405,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "trifolium pratense",
-    "trifolium repens"
-   ]
-  },
-  {
-   "query": "trifolium pratense/51875_768456517.jpg",
-   "gt": "trifolium pratense",
-   "top1": "trifolium pratense",
-   "score": 0.6691625118255615,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "trifolium pratense",
-    "trifolium repens"
-   ]
-  },
-  {
-   "query": "trifolium repens/55745_768086035.jpg",
-   "gt": "trifolium repens",
-   "top1": "trifolium repens",
-   "score": 0.6801039576530457,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "trifolium repens",
-    "trifolium pratense"
-   ]
-  },
-  {
-   "query": "trifolium repens/55745_768397694.jpg",
-   "gt": "trifolium repens",
-   "top1": "trifolium repens",
-   "score": 0.7517543435096741,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "trifolium repens",
-    "trifolium pratense"
-   ]
-  },
-  {
-   "query": "tussilago farfara/56222_767282699.jpg",
-   "gt": "tussilago farfara",
-   "top1": "tussilago farfara",
-   "score": 0.9629706144332886,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "tussilago farfara",
-    "bellis perennis",
-    "senecio jacobaea"
-   ]
-  },
-  {
-   "query": "tussilago farfara/56222_767299295.jpg",
-   "gt": "tussilago farfara",
-   "top1": "tussilago farfara",
-   "score": 0.5267965793609619,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "tussilago farfara",
-    "malva sylvestris",
-    "juncus effusus"
-   ]
-  },
-  {
-   "query": "urochloa panicoides/170077_729413805.jpg",
-   "gt": "urochloa panicoides",
-   "top1": "urochloa panicoides",
-   "score": 0.7640442848205566,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "urochloa panicoides",
-    "cynodon dactylon",
-    "persicaria hydropiper"
-   ]
-  },
-  {
-   "query": "urochloa panicoides/170077_729413809.jpg",
-   "gt": "urochloa panicoides",
-   "top1": "urochloa panicoides",
-   "score": 0.7467918992042542,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "urochloa panicoides",
-    "dactyloctenium radulans",
-    "hypochaeris radicata"
-   ]
-  },
-  {
-   "query": "urtica dioica/51884_768107298.jpg",
-   "gt": "urtica dioica",
-   "top1": "urtica dioica",
-   "score": 0.6422379612922668,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "urtica dioica",
-    "stachys sylvatica",
-    "urtica urens"
-   ]
-  },
-  {
-   "query": "urtica dioica/51884_768107482.jpg",
-   "gt": "urtica dioica",
-   "top1": "mentha aquatica",
-   "score": 0.5230907797813416,
+   "query": "themeda triandra/208571_769796300.jpg",
+   "gt": "themeda triandra",
+   "top1": "asphodelus fistulosus",
+   "score": 0.4768458604812622,
    "hit1": false,
    "hit3": false,
    "verdict": "confirm",
    "top3": [
-    "mentha aquatica",
-    "stellaria media",
+    "asphodelus fistulosus",
+    "festuca rubra",
+    "austrostipa spp"
+   ]
+  },
+  {
+   "query": "trifolium pratense/51875_769278227.jpg",
+   "gt": "trifolium pratense",
+   "top1": "trifolium pratense",
+   "score": 0.7341728806495667,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "trifolium pratense",
+    "trifolium repens"
+   ]
+  },
+  {
+   "query": "trifolium pratense/51875_769658974.jpg",
+   "gt": "trifolium pratense",
+   "top1": "trifolium pratense",
+   "score": 0.5391260385513306,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "trifolium pratense",
+    "trifolium repens"
+   ]
+  },
+  {
+   "query": "trifolium repens/55745_768809684.jpg",
+   "gt": "trifolium repens",
+   "top1": "trifolium repens",
+   "score": 0.5916767120361328,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "trifolium repens",
+    "trifolium pratense",
+    "alopecurus pratensis"
+   ]
+  },
+  {
+   "query": "trifolium repens/55745_769235415.jpg",
+   "gt": "trifolium repens",
+   "top1": "trifolium repens",
+   "score": 0.6670749187469482,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "trifolium repens"
+   ]
+  },
+  {
+   "query": "tussilago farfara/56222_769381198.jpg",
+   "gt": "tussilago farfara",
+   "top1": "tussilago farfara",
+   "score": 0.9432804584503174,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "tussilago farfara"
+   ]
+  },
+  {
+   "query": "tussilago farfara/56222_769604100.jpg",
+   "gt": "tussilago farfara",
+   "top1": "tussilago farfara",
+   "score": 0.9509144425392151,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "tussilago farfara"
+   ]
+  },
+  {
+   "query": "urochloa panicoides/170077_482049882.jpg",
+   "gt": "urochloa panicoides",
+   "top1": "urochloa panicoides",
+   "score": 0.7580550909042358,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "urochloa panicoides",
+    "echinochloa colona",
+    "hymenachne amplexicaulis"
+   ]
+  },
+  {
+   "query": "urochloa panicoides/170077_768009865.jpg",
+   "gt": "urochloa panicoides",
+   "top1": "urochloa panicoides",
+   "score": 0.5567513108253479,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "urochloa panicoides",
+    "banksia spp",
+    "rumex acetosa"
+   ]
+  },
+  {
+   "query": "urtica dioica/51884_769102322.jpg",
+   "gt": "urtica dioica",
+   "top1": "urtica dioica",
+   "score": 0.4112251400947571,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "urtica dioica",
+    "lycopus europaeus",
     "urtica urens"
    ]
   },
   {
-   "query": "verbascum thapsus/59029_768089750.jpg",
-   "gt": "verbascum thapsus",
-   "top1": "verbascum thapsus",
-   "score": 0.6035237312316895,
-   "hit1": true,
+   "query": "urtica dioica/51884_769294166.jpg",
+   "gt": "urtica dioica",
+   "top1": "urtica urens",
+   "score": 0.7012346386909485,
+   "hit1": false,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "verbascum thapsus",
-    "plantago media",
-    "rhagodia spinescens"
-   ]
-  },
-  {
-   "query": "verbascum thapsus/59029_768223587.jpg",
-   "gt": "verbascum thapsus",
-   "top1": "verbascum thapsus",
-   "score": 0.7596724629402161,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "verbascum thapsus",
-    "plantago media",
-    "atriplex nummularia"
-   ]
-  },
-  {
-   "query": "veronica chamaedrys/51610_764900922.jpg",
-   "gt": "veronica chamaedrys",
-   "top1": "veronica chamaedrys",
-   "score": 0.9244422316551208,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "veronica chamaedrys",
-    "myosotis arvensis",
-    "veronica persica"
-   ]
-  },
-  {
-   "query": "veronica chamaedrys/51610_765016441.jpg",
-   "gt": "veronica chamaedrys",
-   "top1": "veronica chamaedrys",
-   "score": 0.5540770888328552,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "veronica chamaedrys",
-    "myosotis arvensis",
-    "veronica persica"
-   ]
-  },
-  {
-   "query": "veronica officinalis/129020_765982517.jpg",
-   "gt": "veronica officinalis",
-   "top1": "veronica officinalis",
-   "score": 0.5332350730895996,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "veronica officinalis",
-    "glechoma hederacea",
+    "urtica urens",
+    "urtica dioica",
     "lamium album"
    ]
   },
   {
-   "query": "veronica officinalis/129020_767562436.jpg",
+   "query": "verbascum thapsus/59029_769889739.jpg",
+   "gt": "verbascum thapsus",
+   "top1": "verbascum thapsus",
+   "score": 0.609250009059906,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "verbascum thapsus"
+   ]
+  },
+  {
+   "query": "verbascum thapsus/59029_769937080.jpg",
+   "gt": "verbascum thapsus",
+   "top1": "verbascum thapsus",
+   "score": 0.8390576839447021,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "verbascum thapsus"
+   ]
+  },
+  {
+   "query": "veronica chamaedrys/51610_764200623.jpg",
+   "gt": "veronica chamaedrys",
+   "top1": "veronica chamaedrys",
+   "score": 0.898593008518219,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "veronica chamaedrys",
+    "veronica persica"
+   ]
+  },
+  {
+   "query": "veronica chamaedrys/51610_764445493.jpg",
+   "gt": "veronica chamaedrys",
+   "top1": "veronica persica",
+   "score": 0.6051234602928162,
+   "hit1": false,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "veronica persica",
+    "veronica chamaedrys",
+    "lamium purpureum"
+   ]
+  },
+  {
+   "query": "veronica officinalis/129020_764269969.jpg",
    "gt": "veronica officinalis",
    "top1": "veronica officinalis",
-   "score": 0.5899257659912109,
+   "score": 0.5195052623748779,
    "hit1": true,
    "hit3": true,
    "verdict": "confirm",
    "top3": [
     "veronica officinalis",
-    "carex hirta",
-    "scrophularia nodosa"
+    "geum urbanum"
    ]
   },
   {
-   "query": "veronica persica/55666_767935828.jpg",
-   "gt": "veronica persica",
-   "top1": "veronica persica",
-   "score": 0.5258229970932007,
-   "hit1": true,
-   "hit3": true,
+   "query": "veronica officinalis/129020_766805076.jpg",
+   "gt": "veronica officinalis",
+   "top1": "senecio jacobaea",
+   "score": 0.5519027709960938,
+   "hit1": false,
+   "hit3": false,
    "verdict": "confirm",
    "top3": [
-    "veronica persica",
-    "veronica chamaedrys"
+    "senecio jacobaea",
+    "hedera helix",
+    "gahnia spp"
    ]
   },
   {
-   "query": "veronica persica/55666_767935870.jpg",
+   "query": "veronica persica/55666_767172140.jpg",
    "gt": "veronica persica",
    "top1": "veronica persica",
-   "score": 0.656480073928833,
+   "score": 0.7082164287567139,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
     "veronica persica",
     "lamium album",
-    "veronica chamaedrys"
+    "lamium purpureum"
    ]
   },
   {
-   "query": "vicia cracca/52471_766768556.jpg",
-   "gt": "vicia cracca",
-   "top1": "vicia cracca",
-   "score": 0.4661164879798889,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "confirm",
-   "top3": [
-    "vicia cracca",
-    "hypericum perforatum",
-    "vicia sepium"
-   ]
-  },
-  {
-   "query": "vicia cracca/52471_768506103.jpg",
-   "gt": "vicia cracca",
-   "top1": "vicia cracca",
-   "score": 0.9321554899215698,
+   "query": "veronica persica/55666_767985887.jpg",
+   "gt": "veronica persica",
+   "top1": "veronica persica",
+   "score": 0.849079430103302,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "vicia cracca",
-    "vicia sepium",
-    "prunella vulgaris"
+    "veronica persica",
+    "veronica chamaedrys"
    ]
   },
   {
-   "query": "vicia sepium/127345_767730324.jpg",
+   "query": "vicia cracca/52471_764866115.jpg",
+   "gt": "vicia cracca",
+   "top1": "vicia cracca",
+   "score": 0.4140978455543518,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "unknown",
+   "top3": [
+    "vicia cracca",
+    "spergula arvensis",
+    "juncus acutus"
+   ]
+  },
+  {
+   "query": "vicia cracca/52471_768506152.jpg",
+   "gt": "vicia cracca",
+   "top1": "vicia cracca",
+   "score": 0.9129003882408142,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "auto",
+   "top3": [
+    "vicia cracca"
+   ]
+  },
+  {
+   "query": "vicia sepium/127345_765230801.jpg",
    "gt": "vicia sepium",
    "top1": "vicia sepium",
-   "score": 0.8994462490081787,
+   "score": 0.5785261988639832,
+   "hit1": true,
+   "hit3": true,
+   "verdict": "confirm",
+   "top3": [
+    "vicia sepium",
+    "vicia cracca",
+    "potentilla anserina"
+   ]
+  },
+  {
+   "query": "vicia sepium/127345_765295141.jpg",
+   "gt": "vicia sepium",
+   "top1": "vicia sepium",
+   "score": 0.6474570631980896,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
@@ -4896,73 +4788,51 @@
    ]
   },
   {
-   "query": "vicia sepium/127345_767730336.jpg",
-   "gt": "vicia sepium",
-   "top1": "vicia sepium",
-   "score": 0.90569669008255,
+   "query": "viola arvensis/55760_762136823.jpg",
+   "gt": "viola arvensis",
+   "top1": "viola arvensis",
+   "score": 0.6611478328704834,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "vicia sepium",
-    "vicia cracca",
-    "trifolium repens"
+    "viola arvensis"
    ]
   },
   {
    "query": "viola arvensis/55760_766377667.jpg",
    "gt": "viola arvensis",
    "top1": "viola arvensis",
-   "score": 0.8152769804000854,
+   "score": 0.8426818251609802,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "viola arvensis",
-    "tormentilla erecta",
-    "parthenium hysterophorus"
+    "viola arvensis"
    ]
   },
   {
-   "query": "viola arvensis/55760_766378031.jpg",
-   "gt": "viola arvensis",
-   "top1": "viola arvensis",
-   "score": 0.8451906442642212,
-   "hit1": true,
-   "hit3": true,
-   "verdict": "auto",
-   "top3": [
-    "viola arvensis",
-    "vicia sepium",
-    "ranunculus acris"
-   ]
-  },
-  {
-   "query": "viola odorata/55845_767165486.jpg",
+   "query": "viola odorata/55845_764915137.jpg",
    "gt": "viola odorata",
    "top1": "viola odorata",
-   "score": 0.6459810733795166,
+   "score": 0.8607253432273865,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "viola odorata",
-    "geranium robertianum",
-    "vicia cracca"
+    "viola odorata"
    ]
   },
   {
-   "query": "viola odorata/55845_767444051.jpg",
+   "query": "viola odorata/55845_765750127.jpg",
    "gt": "viola odorata",
    "top1": "viola odorata",
-   "score": 0.8445321321487427,
+   "score": 0.8929943442344666,
    "hit1": true,
    "hit3": true,
    "verdict": "auto",
    "top3": [
-    "viola odorata",
-    "sonchus oleraceus",
-    "stachys sylvatica"
+    "viola odorata"
    ]
   }
  ]
