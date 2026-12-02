@@ -1,0 +1,18 @@
+{
+ "counts": {
+  "R_all_indicators": 6501,
+  "R_single_indicator": 17336,
+  "G_grounded": 2167,
+  "R_taxon": 2167,
+  "R_compare": 2014,
+  "R_reverse": 12,
+  "R_unknown": 8
+ },
+ "train": 27154,
+ "val": 3051,
+ "holdout_eval": 190,
+ "val_species": 221,
+ "db_species": 2313,
+ "holdout_species": 100,
+ "seed": 20261202
+}

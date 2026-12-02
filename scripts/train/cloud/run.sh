@@ -23,7 +23,7 @@ PUSH="${PUSH:-0}"
 BASE_MODEL="${BASE_MODEL:-openbmb/MiniCPM-V-4.7-1B}"
 RUN_NAME="${RUN_NAME:-augury-vlm-${METHOD}}"
 REPO_ID="${REPO_ID:-RegeneratusLabs/augury-vlm-1b}"
-DATA_DIR="data/training/conversations"
+DATA_DIR="data/training/sft"
 YAML_SRC="scripts/train/cloud/train.yaml"
 YAML_RUN="scripts/train/cloud/.train.${RUN_NAME}.yaml"
 
@@ -32,7 +32,12 @@ die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 
 # ── preflight ────────────────────────────────────────────────────────────────
 log "preflight"
-[[ -f "$DATA_DIR/train.jsonl" ]] || die "missing $DATA_DIR/train.jsonl — build it with scripts/build_conversation_dataset.py"
+if [[ ! -f data/training/sft/train.jsonl ]]; then
+  log "merging conversation + knowledge sets"
+  python3 scripts/merge_sft_datasets.py || die "dataset merge failed"
+fi
+DATA_DIR="data/training/sft"
+[[ -f "$DATA_DIR/train.jsonl" ]] || die "missing $DATA_DIR/train.jsonl"
 [[ -f "$DATA_DIR/val.jsonl" ]]   || die "missing $DATA_DIR/val.jsonl"
 [[ -f "$DATA_DIR/dataset_info.json" ]] || die "missing $DATA_DIR/dataset_info.json"
 [[ -d data/vision/images ]] || die "missing data/vision/images — rsync the gallery (see README)"
@@ -42,7 +47,7 @@ import json, sys
 from pathlib import Path
 bad = missing = rows = 0
 for split in ("train", "val"):
-    for line in Path(f"data/training/conversations/{split}.jsonl").open():
+    for line in Path(f"data/training/sft/{split}.jsonl").open():
         r = json.loads(line); rows += 1
         if not any(m["role"] == "assistant" for m in r["messages"]):
             bad += 1

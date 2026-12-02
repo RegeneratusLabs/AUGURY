@@ -28,9 +28,9 @@ freeze_vision_tower: false
 image_max_pixels: 12845056
 
 ### dataset
-dataset: augury_conv
-eval_dataset: augury_conv_val
-dataset_dir: data/training/conversations
+dataset: augury_sft
+eval_dataset: augury_sft_val
+dataset_dir: data/training/sft
 template: minicpmv4_7
 cutoff_len: 2048
 preprocessing_num_workers: 8
@@ -50,7 +50,7 @@ overwrite_output_dir: true
 per_device_train_batch_size: 1
 gradient_accumulation_steps: 8
 learning_rate: 2.0e-4
-num_train_epochs: 2
+num_train_epochs: 3   # knowledge needs repetition; 2 under-fits recall
 lr_scheduler_type: cosine
 warmup_ratio: 0.05
 bf16: true
