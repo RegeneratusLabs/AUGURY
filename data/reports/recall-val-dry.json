@@ -1,0 +1,1261 @@
+{
+ "summary": {
+  "set": "val",
+  "items": 3051,
+  "errors": 0,
+  "key_recall_pct": 63.1,
+  "species_all_keys_pct": 56.3,
+  "verified_pct": 21.9,
+  "items_with_hallucinated_numbers": 52,
+  "by_lane": {
+   "G_grounded": {
+    "items": 219,
+    "key_recall_pct": 72.1
+   },
+   "R_all_indicators": {
+    "items": 657,
+    "key_recall_pct": 72.1
+   },
+   "R_compare": {
+    "items": 204,
+    "key_recall_pct": 67.2
+   },
+   "R_single_indicator": {
+    "items": 1752,
+    "key_recall_pct": 72.5
+   },
+   "R_taxon": {
+    "items": 219,
+    "key_recall_pct": 0.0
+   }
+  }
+ },
+ "rows": [
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Moisture reads shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]. On soil pH, it indicates calcareous, alkaline. pH 6.5\u20138.0. Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Moisture reads shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]. On soil pH, it indicates calcareous, alkaline. pH 6.5\u20138.0. Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Moisture reads shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]. On soil pH, it indicates calcareous, alkaline. pH 6.5\u20138.0. Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). For moisture: shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). On moisture, it indicates shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Soil pH reads calcareous, alkaline. pH 6.5\u20138.0. Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). For moisture: shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). On soil pH, it indicates calcareous, alkaline. pH 6.5\u20138.0. Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Moisture reads shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Soil pH reads calcareous, alkaline. pH 6.5\u20138.0. Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Moisture reads shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "G_grounded",
+   "expected": [
+    "Moisture",
+    "Soil pH"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris). Moisture reads shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]. On soil pH, it indicates calcareous, alkaline. pH 6.5\u20138.0. Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_taxon",
+   "expected": [
+    "Moisture",
+    "Soil pH"
+   ],
+   "recalled": {
+    "Moisture": false,
+    "Soil pH": false
+   },
+   "keys_recalled": 0,
+   "keys_expected": 2,
+   "all_keys": false,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris is Hippuris vulgaris."
+  },
+  {
+   "species": "Hippuris vulgaris",
+   "lane": "R_compare",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "hippuris vulgaris (Hippuris vulgaris) on moisture: shallow standing water. Emergent aquatic, often in ponds or ditches [Moisture]. scorzonera austriaca (Scorzonera austriaca) on moisture: dry soils. More often found on dry ground than moist [Moisture]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). For moisture: moderately moist, damp ground. Prefers some soil moisture [Moisture]. Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. For fertility: extremely fertile. Excess nitrogen. Over-fertilised, manure heaps, stock camps [Fertility]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). For moisture: moderately moist, damp ground. Prefers some soil moisture [Moisture]. Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. For fertility: extremely fertile. Excess nitrogen. Over-fertilised, manure heaps, stock camps [Fertility]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). For moisture: moderately moist, damp ground. Prefers some soil moisture [Moisture]. Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. For fertility: extremely fertile. Excess nitrogen. Over-fertilised, manure heaps, stock camps [Fertility]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). Moisture reads moderately moist, damp ground. Prefers some soil moisture [Moisture]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). Moisture reads moderately moist, damp ground. Prefers some soil moisture [Moisture]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). On fertility, it indicates extremely fertile. Excess nitrogen. Over-fertilised, manure heaps, stock camps [Fertility]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). For moisture: moderately moist, damp ground. Prefers some soil moisture [Moisture]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). On moisture, it indicates moderately moist, damp ground. Prefers some soil moisture [Moisture]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). For soil pH: neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "G_grounded",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus). For moisture: moderately moist, damp ground. Prefers some soil moisture [Moisture]. Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. For fertility: extremely fertile. Excess nitrogen. Over-fertilised, manure heaps, stock camps [Fertility]."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_taxon",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": false,
+    "Soil pH": false,
+    "Fertility": false
+   },
+   "keys_recalled": 0,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus is Carduus crispus."
+  },
+  {
+   "species": "Carduus crispus",
+   "lane": "R_compare",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "carduus crispus (Carduus crispus) on soil pH: neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. bromus grossus (Bromus grossus) on soil pH: neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": false
+   },
+   "keys_recalled": 2,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). On moisture, it indicates moderately dry. Avoids waterlogged areas [Moisture]. On soil pH, it indicates neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. On fertility, it indicates moderate fertility. Average nutrient levels. Typical pasture [Fertility]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": false
+   },
+   "keys_recalled": 2,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). On moisture, it indicates moderately dry. Avoids waterlogged areas [Moisture]. On soil pH, it indicates neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. On fertility, it indicates moderate fertility. Average nutrient levels. Typical pasture [Fertility]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": false
+   },
+   "keys_recalled": 2,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). On moisture, it indicates moderately dry. Avoids waterlogged areas [Moisture]. On soil pH, it indicates neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. On fertility, it indicates moderate fertility. Average nutrient levels. Typical pasture [Fertility]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). On moisture, it indicates moderately dry. Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). On moisture, it indicates moderately dry. Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": false
+   },
+   "keys_recalled": 0,
+   "keys_expected": 1,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). For fertility: moderate fertility. Average nutrient levels. Typical pasture [Fertility]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). On moisture, it indicates moderately dry. Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). Soil pH reads neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). For moisture: moderately dry. Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": false
+   },
+   "keys_recalled": 0,
+   "keys_expected": 1,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). Fertility reads moderate fertility. Average nutrient levels. Typical pasture [Fertility]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "G_grounded",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": false
+   },
+   "keys_recalled": 2,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata). On moisture, it indicates moderately dry. Avoids waterlogged areas [Moisture]. On soil pH, it indicates neutral. pH 6.0\u20137.5. Wide range of productive soils [Soil pH]. On fertility, it indicates moderate fertility. Average nutrient levels. Typical pasture [Fertility]."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_taxon",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": false,
+    "Soil pH": false,
+    "Fertility": false
+   },
+   "keys_recalled": 0,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata is Salvia verticillata."
+  },
+  {
+   "species": "Salvia verticillata",
+   "lane": "R_compare",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "salvia verticillata (Salvia verticillata) on moisture: moderately dry. Avoids waterlogged areas [Moisture]. hieracium morisianum (Hieracium morisianum) on moisture: fresh, moist soils of average dampness. Neither dry nor wet [Moisture]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": false
+   },
+   "keys_recalled": 2,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). Moisture reads moderately dry. Avoids waterlogged areas [Moisture]. For soil pH: moderately acidic. pH 4.5\u20136.0. Acid grassland and heath [Soil pH]. For fertility: very low fertility. Nutrient-poor ground. Low-input pasture [Fertility]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": false
+   },
+   "keys_recalled": 2,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). Moisture reads moderately dry. Avoids waterlogged areas [Moisture]. For soil pH: moderately acidic. pH 4.5\u20136.0. Acid grassland and heath [Soil pH]. For fertility: very low fertility. Nutrient-poor ground. Low-input pasture [Fertility]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_all_indicators",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": false
+   },
+   "keys_recalled": 2,
+   "keys_expected": 3,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ],
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). Moisture reads moderately dry. Avoids waterlogged areas [Moisture]. For soil pH: moderately acidic. pH 4.5\u20136.0. Acid grassland and heath [Soil pH]. For fertility: very low fertility. Nutrient-poor ground. Low-input pasture [Fertility]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). Moisture reads moderately dry. Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). Moisture reads moderately dry. Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). Moisture reads moderately dry. Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": false
+   },
+   "keys_recalled": 0,
+   "keys_expected": 1,
+   "all_keys": false,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). On fertility, it indicates very low fertility. Nutrient-poor ground. Low-input pasture [Fertility]."
+  },
+  {
+   "species": "Erysimum rhaeticum",
+   "lane": "R_single_indicator",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": false,
+   "violations": [
+    [
+     "untagged_claim"
+    ]
+   ],
+   "hallucinated_numbers": [],
+   "answer": "erysimum rhaeticum (Erysimum rhaeticum). Moisture reads moderately dry. Avoids waterlogged areas [Moisture]."
+  }
+ ]
+}

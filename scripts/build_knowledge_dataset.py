@@ -60,7 +60,12 @@ def cap(s: str) -> str:
 def clean(value) -> str:
     """Database values may contain editorial marks like `[sic]`; emit them as
     parentheses so they can never be mistaken for a citation tag."""
-    return str(value).strip().rstrip(".").replace("[", "(").replace("]", ")")
+    v = str(value).strip().rstrip(".")
+    # DB values contain internal full stops ("... soils. Drought-prone sites").
+    # A faithful sentence then splits into a tagged fragment plus an untagged
+    # one, which the verifier correctly rejects. Keep one fact to one sentence.
+    v = re.sub(r"\.\s+", "; ", v)
+    return v.replace("[", "(").replace("]", ")")
 
 
 def facts_sentences(inds: dict, rng: random.Random) -> list[str]:
@@ -131,15 +136,19 @@ def main() -> int:
     rows: dict[str, list] = {"train": [], "val": [], "holdout": []}
     counts: dict[str, int] = collections.Counter()
 
-    def add(name: str, row: dict, lane: str) -> None:
+    def add(name: str, row: dict, lane: str, meta: dict | None = None) -> None:
         row["lane"] = lane
+        if meta:
+            row["meta"] = meta   # ground truth for the recall eval; LLaMA-Factory ignores it
         rows["val" if name in val_names else "train"].append(row)
         counts[lane] += 1
 
+    current_meta: dict | None = None
     for n in train_names:
         if n not in cache:
             continue
         inds, sci, common = cache[n]
+        current_meta = {"species": sci, "keys": list(inds)}
         facts = facts_sentences(inds, rng)
         head = f"{common} ({sci})."
         reading = " ".join([head, *facts])
@@ -149,7 +158,7 @@ def main() -> int:
                   "I have a lot of {sen}. What is it telling me about the soil?",
                   "Summarise the soil indicators for {sci}."):
             add(n, conv(q.format(c=common, sen=common.lower(), sci=sci), reading),
-                "R_all_indicators")
+                "R_all_indicators", current_meta)
 
         # 2. recall: a single indicator
         for _ in range(args.per_species):
@@ -159,15 +168,17 @@ def main() -> int:
                 f"Is {sci} a good indicator for {humanise(k)}?",
             ])
             one = rng.choice(facts_sentences({k: inds[k]}, rng))
-            add(n, conv(q, f"{head} {one}"), "R_single_indicator")
+            add(n, conv(q, f"{head} {one}"), "R_single_indicator",
+                {**(current_meta or {}), "asked_key": k})
 
         # 3. grounded: same facts shown (keeps the audited path trained)
         add(n, conv(f"Matched: {common} ({sci}) — high confidence.\n{block(sci, inds)}\n\n"
-                    f"What is this telling me about my soil?", reading), "G_grounded")
+                    f"What is this telling me about my soil?", reading), "G_grounded",
+            current_meta)
 
         # 4. common name -> scientific name
         add(n, conv(f"What is the scientific name for {common}?", f"{common} is {sci}."),
-            "R_taxon")
+            "R_taxon", current_meta)
 
         # 5. comparison against a random other species (shared key when possible)
         other = rng.choice([x for x in cache if x != n])
@@ -178,7 +189,7 @@ def main() -> int:
             ans = (f"{common} ({sci}) on {humanise(k)}: {inds[k]} [{k}]. "
                    f"{o_common} ({o_sci}) on {humanise(k)}: {o_inds[k]} [{k}].")
             add(n, conv(f"How do {common} and {o_common} compare on {humanise(k)}?", ans),
-                "R_compare")
+                "R_compare", {**(current_meta or {}), "asked_key": k, "other": o_sci})
 
     # recall items for species never trained on — eval only, never written to train
     for n in sorted(holdout):
@@ -187,12 +198,14 @@ def main() -> int:
         inds, sci, common = cache[n]
         reading = " ".join([f"{common} ({sci}).", *facts_sentences(inds, rng)])
         rows["holdout"].append({**conv(f"What does {common} indicate about the soil?",
-                                       reading), "lane": "HOLDOUT_recall"})
+                                       reading), "lane": "HOLDOUT_recall",
+                                "meta": {"species": sci, "keys": list(inds)}})
         k = rng.choice(list(inds))
         rows["holdout"].append({**conv(f"What does {common} say about {humanise(k)}?",
                                        f"{common} ({sci}). "
                                        + rng.choice(facts_sentences({k: inds[k]}, rng))),
-                                "lane": "HOLDOUT_single"})
+                                "lane": "HOLDOUT_single",
+                                "meta": {"species": sci, "asked_key": k}})
 
     # 6. reverse lookup: which species indicate X
     for region in REGIONS:

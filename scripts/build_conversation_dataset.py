@@ -134,7 +134,7 @@ def facts_sentences(indicators: dict, rng: random.Random) -> list[str]:
             continue
         out.append(rng.choice(FACT_TMPL).format(
             label=humanise(key), Label=cap(humanise(key)),
-            value=str(value).strip().rstrip("."), key=key))
+            value=re.sub(r"\.\s+", "; ", str(value).strip().rstrip(".")), key=key))
     return out
 
 

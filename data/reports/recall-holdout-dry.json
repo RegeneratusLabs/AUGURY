@@ -1,0 +1,973 @@
+{
+ "summary": {
+  "set": "holdout",
+  "items": 190,
+  "errors": 0,
+  "key_recall_pct": 100.0,
+  "species_all_keys_pct": 100.0,
+  "verified_pct": 100.0,
+  "items_with_hallucinated_numbers": 0,
+  "by_lane": {
+   "HOLDOUT_recall": {
+    "items": 95,
+    "key_recall_pct": 100.0
+   },
+   "HOLDOUT_single": {
+    "items": 95,
+    "key_recall_pct": 100.0
+   }
+  }
+ },
+ "rows": [
+  {
+   "species": "Alsine jacquinii",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Minuartia fastigiata (Alsine jacquinii). For moisture: very dry, well-drained soils; Drought-prone sites [Moisture]. For soil pH: calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. Fertility reads extremely infertile; Very low nitrogen; Starved, leached soils [Fertility]."
+  },
+  {
+   "species": "Alsine jacquinii",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Minuartia fastigiata (Alsine jacquinii). Fertility reads extremely infertile; Very low nitrogen; Starved, leached soils [Fertility]."
+  },
+  {
+   "species": "Androsace maxima",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility",
+    "Salinity"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true,
+    "Salinity": true
+   },
+   "keys_recalled": 4,
+   "keys_expected": 4,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "androsace maxima (Androsace maxima). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. For soil pH: neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. For fertility: low fertility; Infertile soils, low nitrogen availability [Fertility]. Salinity reads slightly salt-tolerant; Mostly on non-saline soils, occasional brackish margins [Salinity]."
+  },
+  {
+   "species": "Androsace maxima",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Salinity"
+   ],
+   "recalled": {
+    "Salinity": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "androsace maxima (Androsace maxima). Salinity reads slightly salt-tolerant; Mostly on non-saline soils, occasional brackish margins [Salinity]."
+  },
+  {
+   "species": "Annual meadowgrass",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "General indicators"
+   ],
+   "recalled": {
+    "General indicators": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "annual meadowgrass (Annual meadowgrass). General indicators reads soils compaction, erosion and leaching of soils with low retention capacity / humid soil [General indicators]."
+  },
+  {
+   "species": "Annual meadowgrass",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "General indicators"
+   ],
+   "recalled": {
+    "General indicators": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "annual meadowgrass (Annual meadowgrass). For general indicators: soils compaction, erosion and leaching of soils with low retention capacity / humid soil [General indicators]."
+  },
+  {
+   "species": "Anthemis ruthenica",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "anthemis ruthenica (Anthemis ruthenica). Moisture reads dry soils; More often found on dry ground than moist [Moisture]. Soil pH reads neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. On fertility, it indicates moderately infertile; Below-average nutrient levels [Fertility]."
+  },
+  {
+   "species": "Anthemis ruthenica",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "anthemis ruthenica (Anthemis ruthenica). On moisture, it indicates dry soils; More often found on dry ground than moist [Moisture]."
+  },
+  {
+   "species": "Arctium tomentosum",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "arctium tomentosum (Arctium tomentosum). On moisture, it indicates fresh, moist soils of average dampness; Neither dry nor wet [Moisture]. On soil pH, it indicates calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. For fertility: extremely fertile; Excess nitrogen; Over-fertilised, manure heaps, stock camps [Fertility]."
+  },
+  {
+   "species": "Arctium tomentosum",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "arctium tomentosum (Arctium tomentosum). Moisture reads fresh, moist soils of average dampness; Neither dry nor wet [Moisture]."
+  },
+  {
+   "species": "Asperugo procumbens",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "asperugo procumbens (Asperugo procumbens). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. For soil pH: calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. For fertility: extremely fertile; Excess nitrogen; Over-fertilised, manure heaps, stock camps [Fertility]."
+  },
+  {
+   "species": "Asperugo procumbens",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "asperugo procumbens (Asperugo procumbens). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Asplenium fissum",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "asplenium fissum (Asplenium fissum). For moisture: fresh, moist soils of average dampness; Neither dry nor wet [Moisture]. For soil pH: calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. On fertility, it indicates low fertility; Infertile soils, low nitrogen availability [Fertility]."
+  },
+  {
+   "species": "Asplenium fissum",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "asplenium fissum (Asplenium fissum). On fertility, it indicates low fertility; Infertile soils, low nitrogen availability [Fertility]."
+  },
+  {
+   "species": "austrocylindropuntia spp",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "General indicators",
+    "Structure"
+   ],
+   "recalled": {
+    "General indicators": true,
+    "Structure": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Prickly Pear (austrocylindropuntia spp). General indicators reads Key indicator of arid and semi-arid rangeland vulnerability to invasion \u2014 cacti are drought-resistant through Crassulacean Acid Metabolism (CAM photosynthesis).; Strong indicator of past human settlement disturbance \u2014 \"cacti flourish around old homesteads, dumps and mine sites.\" Most spread in Australia has been by people.; Dense infestations indicate severe rangeland degradation \u2014 compete with native vegetation, limit grazing, harbour pest animals.; Spread along watercourses indicates flood-dispersed weed invasion pathways.; All Australian states and territories (except ACT) [General indicators]. On structure, it indicates No soil preference \u2014 found on calcareous loam, shallow granite, red earths, and clay soils; Can establish in >150 mm annual rainfall [Structure]."
+  },
+  {
+   "species": "austrocylindropuntia spp",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "General indicators"
+   ],
+   "recalled": {
+    "General indicators": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Prickly Pear (austrocylindropuntia spp). For general indicators: Key indicator of arid and semi-arid rangeland vulnerability to invasion \u2014 cacti are drought-resistant through Crassulacean Acid Metabolism (CAM photosynthesis).; Strong indicator of past human settlement disturbance \u2014 \"cacti flourish around old homesteads, dumps and mine sites.\" Most spread in Australia has been by people.; Dense infestations indicate severe rangeland degradation \u2014 compete with native vegetation, limit grazing, harbour pest animals.; Spread along watercourses indicates flood-dispersed weed invasion pathways.; All Australian states and territories (except ACT) [General indicators]."
+  },
+  {
+   "species": "Avena fatua",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Soil pH",
+    "Moisture",
+    "Soil type",
+    "Disturbance",
+    "General indicators"
+   ],
+   "recalled": {
+    "Soil pH": true,
+    "Moisture": true,
+    "Soil type": true,
+    "Disturbance": true,
+    "General indicators": true
+   },
+   "keys_recalled": 5,
+   "keys_expected": 5,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Wild oat (Avena fatua). On soil pH, it indicates HerbiGuide states wild oat 'grows on a wide range of soil acidities from pH 4.5-9' - i.e; it is not a useful pH indicator, spanning strongly acidic to alkaline soils [Soil pH]. For moisture: Germination is moisture-driven: HerbiGuide records that it 'germinates from autumn to spring with a flush in autumn and is dependent on moisture, soil disturbance, temperature and short term dormancy', with little germination above 27 degrees C; Lucid/Weeds of Australia notes it 'is a common weed of wetlands in the southern parts of Western Australia' [Moisture]. On soil type, it indicates HerbiGuide: 'Found on most soil types, but prefers the heavy grey clays and in particular the self mulching soils.' The GRDC integrated weed management manual states that 'soil type doesn't greatly influence the weed's distribution although wild oats can emerge from a greater depth in lighter textured soils' - i.e; heavy clays are preferred but lighter textured soils allow deeper emergence [Soil type]. For disturbance: Indicates cultivation and disturbed ground; HerbiGuide lists its habitat as 'Roadsides, cultivated crops and disturbed areas' and notes seed is returned to the surface by tillage; Lucid/Weeds of Australia describes it as 'a common weed of roadsides, railway lines, disturbed sites, waste areas, parks, gardens and disturbed and undisturbed natural habitats (e.g; grasslands, shrublands, open woodlands and along waterways)' [Disturbance]. General indicators reads Very widely naturalised in southern and eastern Australia (throughout NSW, Victoria, Tasmania, the ACT, southern South Australia and south-western/western WA, plus semi-arid and sub-tropical regions); a major weed of cereal crops and a common weed of roadsides, railway lines, disturbed sites, waste areas, parks, gardens, grasslands, shrublands, open woodlands and waterways, and an environmental weed in NSW, Victoria, South Australia and Western Australia [General indicators]."
+  },
+  {
+   "species": "Avena fatua",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Soil type"
+   ],
+   "recalled": {
+    "Soil type": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Wild oat (Avena fatua). On soil type, it indicates HerbiGuide: 'Found on most soil types, but prefers the heavy grey clays and in particular the self mulching soils.' The GRDC integrated weed management manual states that 'soil type doesn't greatly influence the weed's distribution although wild oats can emerge from a greater depth in lighter textured soils' - i.e; heavy clays are preferred but lighter textured soils allow deeper emergence [Soil type]."
+  },
+  {
+   "species": "Avena tenuis",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Ventenata dubia (Avena tenuis). For moisture: dry soils; More often found on dry ground than moist [Moisture]. On soil pH, it indicates calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. Fertility reads low fertility; Infertile soils, low nitrogen availability [Fertility]."
+  },
+  {
+   "species": "Avena tenuis",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Ventenata dubia (Avena tenuis). Fertility reads low fertility; Infertile soils, low nitrogen availability [Fertility]."
+  },
+  {
+   "species": "Ballota nigra",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Fertility": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "ballota nigra (Ballota nigra). For moisture: fresh, moist soils of average dampness; Neither dry nor wet [Moisture]. Fertility reads very fertile; Nitrogen-rich; Improved pasture or manured ground [Fertility]."
+  },
+  {
+   "species": "Ballota nigra",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "ballota nigra (Ballota nigra). On moisture, it indicates fresh, moist soils of average dampness; Neither dry nor wet [Moisture]."
+  },
+  {
+   "species": "Berteroa incana",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "berteroa incana (Berteroa incana). For moisture: dry soils; More often found on dry ground than moist [Moisture]. On soil pH, it indicates neutral to slightly acidic; pH 5.5\u20137.0; Common on loams [Soil pH]. For fertility: moderately infertile; Below-average nutrient levels [Fertility]."
+  },
+  {
+   "species": "Berteroa incana",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "berteroa incana (Berteroa incana). On fertility, it indicates moderately infertile; Below-average nutrient levels [Fertility]."
+  },
+  {
+   "species": "Berula erecta",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility",
+    "Salinity"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true,
+    "Salinity": true
+   },
+   "keys_recalled": 4,
+   "keys_expected": 4,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "berula erecta (Berula erecta). Moisture reads shallow standing water; Emergent aquatic, often in ponds or ditches [Moisture]. For soil pH: calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. Fertility reads moderately fertile; Above-average nutrient availability [Fertility]. Salinity reads slightly salt-tolerant; Mostly on non-saline soils, occasional brackish margins [Salinity]."
+  },
+  {
+   "species": "Berula erecta",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "berula erecta (Berula erecta). For moisture: shallow standing water; Emergent aquatic, often in ponds or ditches [Moisture]."
+  },
+  {
+   "species": "Brassica nigra",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "brassica nigra (Brassica nigra). For moisture: strictly wet soils; Reliable indicator of waterlogging [Moisture]. For soil pH: calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. Fertility reads fertile, nutrient-rich; High nitrogen; Productive pasture [Fertility]."
+  },
+  {
+   "species": "Brassica nigra",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "brassica nigra (Brassica nigra). Soil pH reads calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]."
+  },
+  {
+   "species": "Bromus sterilis",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Fertility": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "bromus sterilis (Bromus sterilis). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. Fertility reads moderate fertility; Average nutrient levels; Typical pasture [Fertility]."
+  },
+  {
+   "species": "Bromus sterilis",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "bromus sterilis (Bromus sterilis). For fertility: moderate fertility; Average nutrient levels; Typical pasture [Fertility]."
+  },
+  {
+   "species": "Calepina irregularis",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility",
+    "Salinity"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true,
+    "Salinity": true
+   },
+   "keys_recalled": 4,
+   "keys_expected": 4,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "calepina irregularis (Calepina irregularis). On moisture, it indicates dry soils; More often found on dry ground than moist [Moisture]. On soil pH, it indicates calcareous, alkaline; pH 6.5\u20138.0; Chalk and limestone soils [Soil pH]. Fertility reads moderately infertile; Below-average nutrient levels [Fertility]. On salinity, it indicates slightly salt-tolerant; Mostly on non-saline soils, occasional brackish margins [Salinity]."
+  },
+  {
+   "species": "Calepina irregularis",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "calepina irregularis (Calepina irregularis). On fertility, it indicates moderately infertile; Below-average nutrient levels [Fertility]."
+  },
+  {
+   "species": "Carex caryophyllea",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Fertility": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex caryophyllea (Carex caryophyllea). Moisture reads moderately dry; Avoids waterlogged areas [Moisture]. For fertility: very low fertility; Nutrient-poor ground; Low-input pasture [Fertility]."
+  },
+  {
+   "species": "Carex caryophyllea",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex caryophyllea (Carex caryophyllea). Moisture reads moderately dry; Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Carex firma",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex firma (Carex firma). Moisture reads moderately dry; Avoids waterlogged areas [Moisture]. For soil pH: strongly alkaline; pH 7.0\u20138.5+; Chalk downland and limestone [Soil pH]. Fertility reads very low fertility; Nutrient-poor ground; Low-input pasture [Fertility]."
+  },
+  {
+   "species": "Carex firma",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex firma (Carex firma). On fertility, it indicates very low fertility; Nutrient-poor ground; Low-input pasture [Fertility]."
+  },
+  {
+   "species": "Carex montana",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Soil pH",
+    "Moisture",
+    "Fertility"
+   ],
+   "recalled": {
+    "Soil pH": true,
+    "Moisture": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex montana (Carex montana). For soil pH: neutral to slightly acidic; pH 5.5\u20137.0; Common on loams [Soil pH]. On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. On fertility, it indicates low fertility; Infertile soils, low nitrogen availability [Fertility]."
+  },
+  {
+   "species": "Carex montana",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex montana (Carex montana). Moisture reads moderately dry; Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Carex umbrosa",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Soil pH",
+    "Moisture",
+    "Fertility"
+   ],
+   "recalled": {
+    "Soil pH": true,
+    "Moisture": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex umbrosa (Carex umbrosa). Soil pH reads neutral to slightly acidic; pH 5.5\u20137.0; Common on loams [Soil pH]. On moisture, it indicates fresh, moist soils of average dampness; Neither dry nor wet [Moisture]. Fertility reads moderately infertile; Below-average nutrient levels [Fertility]."
+  },
+  {
+   "species": "Carex umbrosa",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Fertility"
+   ],
+   "recalled": {
+    "Fertility": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "carex umbrosa (Carex umbrosa). On fertility, it indicates moderately infertile; Below-average nutrient levels [Fertility]."
+  },
+  {
+   "species": "Chenopodium urbicum",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "chenopodium urbicum (Chenopodium urbicum). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. For soil pH: neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. For fertility: fertile, nutrient-rich; High nitrogen; Productive pasture [Fertility]."
+  },
+  {
+   "species": "Chenopodium urbicum",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "chenopodium urbicum (Chenopodium urbicum). For moisture: moderately dry; Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Conium maculatum",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Fertility": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "conium maculatum (Conium maculatum). For moisture: moderately moist, damp ground; Prefers some soil moisture [Moisture]. For fertility: very fertile; Nitrogen-rich; Improved pasture or manured ground [Fertility]."
+  },
+  {
+   "species": "Conium maculatum",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "conium maculatum (Conium maculatum). On moisture, it indicates moderately moist, damp ground; Prefers some soil moisture [Moisture]."
+  },
+  {
+   "species": "Crepis foetida",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH",
+    "Fertility"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true,
+    "Fertility": true
+   },
+   "keys_recalled": 3,
+   "keys_expected": 3,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "crepis foetida (Crepis foetida). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. Soil pH reads neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. Fertility reads low fertility; Infertile soils, low nitrogen availability [Fertility]."
+  },
+  {
+   "species": "Crepis foetida",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Moisture"
+   ],
+   "recalled": {
+    "Moisture": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "crepis foetida (Crepis foetida). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]."
+  },
+  {
+   "species": "Crocus albiflorus",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Moisture",
+    "Soil pH"
+   ],
+   "recalled": {
+    "Moisture": true,
+    "Soil pH": true
+   },
+   "keys_recalled": 2,
+   "keys_expected": 2,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "crocus albiflorus (Crocus albiflorus). Moisture reads fresh, moist soils of average dampness; Neither dry nor wet [Moisture]. For soil pH: weakly acidic; pH 5.0\u20136.5; Most pasture and woodland soils [Soil pH]."
+  },
+  {
+   "species": "Crocus albiflorus",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "crocus albiflorus (Crocus albiflorus). For soil pH: weakly acidic; pH 5.0\u20136.5; Most pasture and woodland soils [Soil pH]."
+  },
+  {
+   "species": "Curled dock",
+   "lane": "HOLDOUT_recall",
+   "expected": [
+    "Ph",
+    "Salinity",
+    "Moisture",
+    "Structure",
+    "Fertility",
+    "Soil pH"
+   ],
+   "recalled": {
+    "Ph": true,
+    "Salinity": true,
+    "Moisture": true,
+    "Structure": true,
+    "Fertility": true,
+    "Soil pH": true
+   },
+   "keys_recalled": 6,
+   "keys_expected": 6,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Curled dock (Rumex crispus) (Curled dock). For soil pH: neutral to weakly alkaline [Ph]. Salinity reads moderate salinity tolerance; has salt glands on leaves that release salt [Salinity]. Moisture reads high moisture preference; tolerates waterlogged soils; indicates poorly drained conditions [Moisture]. On structure, it indicates strong indicator of soil compaction; tolerates waterlogged and poorly drained soils [Structure]. On fertility, it indicates low to moderate nutrient requirement; responds to N and P [Fertility]. For soil pH: pH 5.2-7.0; less frequently on peat soils or very acidic conditions <5.2 [Soil pH]."
+  },
+  {
+   "species": "Curled dock",
+   "lane": "HOLDOUT_single",
+   "expected": [
+    "Soil pH"
+   ],
+   "recalled": {
+    "Soil pH": true
+   },
+   "keys_recalled": 1,
+   "keys_expected": 1,
+   "all_keys": true,
+   "verified": true,
+   "violations": [],
+   "hallucinated_numbers": [],
+   "answer": "Curled dock (Rumex crispus) (Curled dock). On soil pH, it indicates pH 5.2-7.0; less frequently on peat soils or very acidic conditions <5.2 [Soil pH]."
+  }
+ ]
+}
