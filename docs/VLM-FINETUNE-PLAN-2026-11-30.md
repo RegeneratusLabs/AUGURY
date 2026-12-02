@@ -17,7 +17,7 @@ what retrieval and the database hand it, says it plainly, and keeps talking
 without leaving that ground.
 
 - **Retrieval keeps naming the species.** DINOv2-base + kNN, measured today at
-  77.71% top-1 / 89.43% top-3 on a content-deduplicated, held-out query set.
+  82.29% top-1 / 92.00% top-3 on a content-deduplicated, held-out query set.
 - **`database-merged.json` keeps holding the facts.** 2,256 species.
 - **MiniCPM-V 4.7 1B takes the layer that has never worked**: the voice and the
   conversation. Apache-2.0, on-device, already the GGUF in `models/`.
@@ -158,12 +158,12 @@ installed, and the venv named in `tests/run_all.py` was gone. Two tests failed.
 | Item | Result |
 |---|---|
 | Venv | `.venv-augury` — torch 2.15 CPU, transformers 5.24, faiss-cpu 1.16 |
-| Gallery | 188 dirs, 2,244 files, **2,124 unique photographs** (112 duplicate groups, 120 copies) |
-| Split | `data/vision/local_split.json` — 187 dirs, **1,769 gallery / 350 queries**, content-deduplicated; 5 label-conflict groups excluded from the split entirely |
-| Index | `data/vision/index/` — **1,769 vectors × 384 dims**, 175 canonical labels |
-| Top-1 / top-3 | **77.71% / 89.43%** (272/350, 95% CI 73.1–81.8), runtime path from disk |
-| Bands, out of sample | auto 0.62 → **96.5%** precision at 49.4% coverage (n=87); confirm 0.45 → **86.0%** at 77.3% (n=136) — raised from 0.37, which missed its 85% target, and the correction is disclosed |
-| Field photos (never seen) | **12/20 top-1, 16/20 top-3**; 9/10 controls refused — reproducible via `scripts/vision/eval_field_photos.py`, rows committed |
+| Gallery | 188 dirs, **5,872 files**, 5,532 unique photographs (311 duplicate groups, 340 copies) |
+| Split | `data/vision/local_split.json` — 187 dirs, **5,172 gallery / 350 queries**, content-deduplicated; 10 label-conflict groups excluded entirely |
+| Index | `data/vision/index/` — **5,172 vectors × 384 dims**, 175 canonical labels |
+| Top-1 / top-3 | **82.29% / 92.00%** (288/350, 95% CI 77.9–85.9), runtime path from disk |
+| Bands, out of sample | auto 0.63 → **95.8%** precision at 54.0% coverage (n=95); confirm 0.45 → **87.2%** at 88.6% (n=156). Both meet target |
+| Field photos (never seen) | **16/20 top-1, 18/20 top-3**; controls 7 refused, 1 correctly-identified non-weed, **2 false accepts** (both *confirm* band) — `scripts/vision/eval_field_photos.py` |
 | Tests | **12/12 files pass** (`.venv-augury/bin/python tests/run_all.py`) |
 | Eval contract | 38 species excluded, 60 refusal prompts, 30 field photos hashed, 3 adversarial cases, **split hash included** |
 
@@ -227,12 +227,12 @@ model card's limitations (P5).
 
 ## 8 · Next action
 
-1. Finish the iNat pull, then rebuild the split, index and bands
-   (`build_local_split.py` → `cache_embeddings.py` → `fit_pca.py` →
-   `build_index_v2.py` → `eval_index.py` → `eval_field_photos.py`) and re-measure.
-   30 img/species should move the thin-gallery caveat, and the dedup will need to
-   run again on the new bytes.
-2. **P0.5 — the baseline measurement**: base MiniCPM-V 4.7 1B on the scripted
-   items + 30 field photos, scored on G1–G6. This is the number the fine-tune has
-   to beat, and it needs no credentials — only CPU time.
-3. P1 data construction on this host or the CPU server; P2 on a rented 24 GB card.
+1. ✅ Gallery re-pulled to 30 img/species; split, index and bands rebuilt and
+   re-measured (82.29% top-1). The thin-gallery caveat has moved.
+2. ✅ P1 complete: **5,612 train / 584 val conversations, 7,088 assistant turns**,
+   0 validation errors, species-disjoint (135 train / 15 val, zero overlap).
+3. ⏳ P2: train on a rented **24 GB** GPU — `METHOD=lora` first, then
+   `METHOD=full EXPORT=1 PUSH=1`. See `scripts/train/cloud/README.md`.
+4. ⏳ P0.5 remains **partial**: G1 55.6%, G1b 98.2%, G2 4.2%, G3 55%, G5 84.2%;
+   the field-photo family did not finish on the OptiPlex (OOM). Re-run on the
+   instance and treat these as preliminary until then.

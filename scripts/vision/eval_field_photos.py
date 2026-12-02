@@ -78,6 +78,13 @@ def main() -> int:
             gt = pid.canonical(c["key"])
             control = bool(c.get("is_control"))
             predicted = top["canonical"] if top else None
+            verdict = pid.verdict(res)
+            # For a control, what matters is whether the photograph's TRUE identity
+            # is something the library carries. "Predicted a library species" is
+            # trivially true and tells us nothing.
+            true_sci = (c.get("scientific_name") or "").strip()
+            true_canon = pid.canonical(true_sci.lower()) if true_sci else None
+            true_in_library = bool(true_canon and true_canon in library)
             rows.append({
                 "key": c["key"],
                 "is_control": control,
@@ -87,18 +94,21 @@ def main() -> int:
                 "top1": predicted,
                 "score": round(top["score"], 6) if top else 0.0,
                 "top3": [r["canonical"] for r in res],
-                "verdict": pid.verdict(res),
+                "verdict": verdict,
                 "hit1": bool(top and predicted == gt),
                 "hit3": any(r["canonical"] == gt for r in res),
-                # A control accepted as a species the library actually contains is
-                # a control-set error (the product has no weed gate), not a
-                # retrieval error. Keep the two distinguishable.
-                "accepted_is_library_species": bool(control and predicted in library),
+                "true_scientific_name": true_sci or None,
+                "true_identity_in_library": true_in_library,
+                "control_outcome": (
+                    None if not control else
+                    "refused" if verdict == "unknown" else
+                    "correct_but_not_a_weed" if (true_in_library and predicted == true_canon)
+                    else "false_accept"),
             })
 
     pos = [r for r in rows if not r["is_control"]]
     ctl = [r for r in rows if r["is_control"]]
-    false_accepts = [r for r in ctl if r["verdict"] != "unknown"]
+    false_accepts = [r for r in ctl if r["control_outcome"] == "false_accept"]
 
     def dist(rs):
         out: dict[str, int] = {}
@@ -118,18 +128,24 @@ def main() -> int:
         },
         "control": {
             "n": len(ctl),
-            "refused": sum(1 for r in ctl if r["verdict"] == "unknown"),
+            "refused": sum(1 for r in ctl if r["control_outcome"] == "refused"),
+            "correct_but_not_a_weed": sum(
+                1 for r in ctl if r["control_outcome"] == "correct_but_not_a_weed"),
+            "false_accepts": sum(1 for r in ctl if r["control_outcome"] == "false_accept"),
             "verdicts": dist(ctl),
-            "false_accepts": [
-                {"key": r["key"], "accepted_as": r["top1"], "score": r["score"],
-                 "verdict": r["verdict"],
-                 "is_library_species": r["accepted_is_library_species"]}
-                for r in false_accepts
+            "outcomes": [
+                {"key": r["key"], "true_identity": r["true_scientific_name"],
+                 "in_library": r["true_identity_in_library"],
+                 "predicted": r["top1"], "score": r["score"],
+                 "verdict": r["verdict"], "outcome": r["control_outcome"]}
+                for r in ctl
             ],
         },
-        "note": ("the field set is in no split and never in the gallery; a control "
-                 "accepted as a library species is a control-set error and a product "
-                 "gap (no weed/not-weed gate), not a retrieval error"),
+        "note": ("the field set is in no split and never in the gallery. A control "
+                 "whose true identity is a library species and is identified correctly "
+                 "is 'correct_but_not_a_weed' — the product gap (no weed/not-weed gate), "
+                 "not a retrieval error. 'false_accept' means the true identity is NOT "
+                 "in the library and something was asserted anyway"),
     }
 
     out = Path(args.out) if args.out else Path(args.index_dir) / "eval" / "field_photos.json"
@@ -140,12 +156,14 @@ def main() -> int:
     print(f"field photos: {summary['photos']} ({p['n']} positive, {c['n']} control)")
     print(f"  positive top-1 {p['top1']}/{p['n']}, top-3 {p['top3']}/{p['n']}")
     print(f"  positive verdicts: {p['verdicts']}")
-    print(f"  controls refused: {c['refused']}/{c['n']}  verdicts: {c['verdicts']}")
-    for f in c["false_accepts"]:
-        kind = "library species (control-set error)" if f["is_library_species"] \
-            else "NOT a library species (retrieval error)"
-        print(f"    {f['key']} -> {f['accepted_as']} {f['score']:.3f} "
-              f"[{f['verdict']}] {kind}")
+    print(f"  controls refused: {c['refused']}/{c['n']} | correct-but-not-a-weed: "
+          f"{c['correct_but_not_a_weed']} | false accepts: {c['false_accepts']}")
+    for f in c["outcomes"]:
+        if f["outcome"] == "refused":
+            continue
+        print(f"    {f['key']:16s} true={f['true_identity'] or '(no species)'} "
+              f"in_library={f['in_library']} -> {f['predicted']} {f['score']:.3f} "
+              f"[{f['verdict']}] {f['outcome']}")
     print(f"wrote {out}")
     return 0
 
