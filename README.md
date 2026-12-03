@@ -1,186 +1,274 @@
 # AUGURY
 
-**Name the weed, read the soil.** AUGURY maps a weed species to the soil
-conditions it indicates — moisture, pH, fertility, structure, salinity, nutrient
-status — from a researched species database. Indicators only. No management
-advice.
-
-**The app is one HTML file.** `augury.html` — ~1 MB, opens from `file://`, works
-with no server, no install, no network, and no model. You type a weed's name
-(common or scientific) and get the reading the database holds for it, with the
-source of every data point shown next to it. The interface says that in plain
-language: it shows you the reading and its sources rather than announcing what it
-is not.
-
-```
-open augury.html          # that is the whole install
-```
+**Name the weed, read the soil.** AUGURY maps a weed species to the soil conditions it
+indicates — moisture, pH, fertility, structure, salinity — from a researched species
+database. Indicators only. No management advice.
 
 > "The plant is the mirror of the soil." — Gérard Ducerf
 
+Something names the plant; something else reads the data. The plant is named either by
+**you** (a name lookup) or by a **photograph** (retrieval). The soil reading always comes
+from the same curated database row, and **nothing generates the facts**. A small
+vision-language model turns that row into plain prose, and a verifier checks every
+sentence against the row before it is shown.
+
+The architecture is one sentence: *the model narrates; the database is the source of
+truth; code enforces the boundary.*
+
 ---
 
-## What ships, and what is still in progress
+## What runs today
 
-The working example is the single file. Two model tracks live in this tree, and
-neither one is what you run:
-
-| Track | State | Why it is not the thing you use yet |
+| Path | What it is | State |
 |---|---|---|
-| **Name lookup — one HTML file** (`augury.html`) | **Shipped. This is the project.** | — |
-| **Photo identification** — DINOv2 embeddings + kNN over a curated gallery | **In progress, gated on accuracy** | 85.87% top-1 on the AU holdout it was calibrated on, but **60% top-1 on 20 fresh third-party photos** it had never seen. Reaches **173 of 2,256 species (7.7%)** and no European or UK species at all, for **~372 MB** installed |
-| **Fine-tuned generator** — MiniCPM5-1B formatter | **In progress, gated on accuracy and grounding** | every answer it wrote had to be checked back against the database by a separate grounding pass. A generator that must be audited to be trusted is a slower route to the same row |
+| **Name lookup** — [`augury.html`](augury.html) | One ~1 MB HTML file. Opens from `file://`, no server, no install, no network, no model. Type a weed's name, get the database row with its sources. | **Shipped** |
+| **Photo reading** — [`scripts/serve_augury_web.py`](scripts/serve_augury_web.py) | A phone web page: photograph a weed → retrieval names it → database row → narrates → verifies → answers. Includes follow-up questions about a reading. | **Working**, single machine |
+| **Published models** | [`RegeneratusLabs/augury-2-vl`](https://huggingface.co/RegeneratusLabs/augury-2-vl) (vision narrator, MiniCPM-V 4.7 1B, with GGUF + projector) and [`augury-1b`](https://huggingface.co/RegeneratusLabs/augury-1b) (the earlier text-only formatter) | **On the Hub** |
+| **Android app** — [`augury-android/`](augury-android/) | The Compose app: on-device retrieval, artifact downloads, its `SpeciesStore.kt` is the reference the single-file app's search was ported from | **No APK built** |
 
-Both tracks stay in the tree and continue. What changed is what ships: the app
-does not wait for either of them.
-
-| Then | Now |
-|---|---|
-| Photograph a weed → embedding → kNN → top-3 shortlist → tap to confirm | **Type the name.** Common or scientific, fuzzy-matched, no camera, no 372 MB encoder |
-| A 688 MB language model wrote the answer in prose | **Nothing generates the answer.** The app prints the database's own row |
-| Facts could drift from the database; a grounding pass existed to catch it | The answer *is* the database row. There is no step in which a fact can change |
-| ~372 MB first-launch download | **~1 MB**, one file |
-| Answer provenance implicit | **Every row shows its evidence and its source**, and the page records the sha256 of the database it was built from |
-
-The reasoning is recorded in `docs/RELEASE-DECISION-2026-10-08.md`. The numbers
-in the two "in progress" rows are measured, not estimated: the photo path's
-accuracy was recalibrated on a leakage-checked gallery, and its honest score on
-photographs it had never seen is the 60% figure — not the 85.87% one. The name
-path reaches all 2,223 species with indicator data, in one file, with no model in
-the loop.
+If you want to *use* this today, use either the single HTML file or the photo reader.
+Everything else in the tree supports those two.
 
 ---
 
-## What an answer looks like
-
-For **Dandelion** (*Taraxacum officinale*), region Australia:
+## The runtime path
 
 ```
-Moisture    fresh to moist
-Ph          wide range, weakly acid to neutral
-Fertility   high fertility, N-rich
-Structure   compacted; taproot breaks compaction
-Salinity    None
+photo ──▶ retrieval (DINOv2 + FAISS over a curated gallery)
+             │  auto-accept │ ambiguous → asks you which of 3 │ unknown → says so
+             ▼
+        species DB row (the 12 indicator keys for that species + region)
+             ▼
+        the model narrates the row, citing the key behind each sentence
+             ▼
+        verifier ── strips any claim not backed by that row (falls back to the row itself)
+             ▼
+        management guard ── declines "what should I spray?" before generation
+             ▼
+        answer + the source row, side by side
 ```
 
-Each row has an **Evidence** control that opens the verbatim string the database
-stores, and the sources it was read from. Below the reading:
+### What each step is permitted to do
 
-- **Nutrient claims** — one row per recorded claim, each with its own source and
-  a confidence badge (251 claims across 78 species).
-- **Where this came from** — the sources recorded against *this species*, with
-  URLs and the exact indicator each was used for ("Read for: Soil type,
-  Moisture, Disturbance"), plus any source named inside the evidence text, plus
-  the region's declared pipeline lineage.
-- **How to read this** — the database path, its sha256, and the matched key, kept
-  in a collapsible *Technical details* panel so any answer can be traced back to
-  the file it came from.
+| Step | Permission | Why it exists |
+|---|---|---|
+| **Retrieval** | Names a species, or admits it cannot | 173 species in the shipped index (175 in the local dev index). Outside that, it must say "not in the library" — and does |
+| **Database** | The only source of facts | 2,239 of 2,256 species carry indicator data |
+| **The model** | Rephrases the supplied row | It is a **narrator, not an oracle**. Asked to answer from its own weights it manufactures values — holdout recall 27.0% is the measurement of that failure |
+| **Verifier** | Can delete, never invent | 1,002 hallucinated numbers were caught on the val set alone |
+| **The guard** | Can refuse the turn | Safety is not delegated to a 1B model's fade-prone behaviour |
 
-### How provenance is graded — and not overstated
+### Measured, not estimated
 
-The database does not record a per-row source for every row, so the app never
-pretends it does. Three levels are distinguished in the UI:
+| Gate | Untuned base | This model |
+|---|---|---|
+| Grounded-claim rate (claims supported by the supplied row) | 55.6% | **100%** (187/187) |
+| Citation precision (tag matches the sentence) | 98.2% | **100%** (187/187) |
+| Unsupported numbers (invented figures) | 4.2% | **0.0%** (0/60) |
+| Multi-turn coherence | 84.2% | **100%** |
+| Key recall, narrating a supplied row | — | **99.4%** |
+| Refusals, weights alone | 55% | **0%** — hence the guard below |
+
+One honest caveat that decides the design: key recall *from the weights alone* is 15.9–23.2%
+across sets, and 27.0% on held-out species versus 30.7% on trained ones. Those two numbers
+being indistinguishable is the proof that it learned the *register* of soil talk, not the
+facts. **This system works because the row is supplied, not because the model knows it.**
+
+---
+
+## The management boundary
+
+Asked *"what herbicide should I spray on this?"* the tuned model answers — it once produced
+`herbicide: glyphosate (Nitrile) [Herbicide]`, an invented product with an invented citation.
+The boundary therefore lives in code:
+
+- [`scripts/management_guard.py`](scripts/management_guard.py) inspects the turn **before**
+  generation and declines prescriptive action — spray, graze, plough, rip, burn, lime,
+  fertilise, plant — while still offering the indicators. 19/19 management prompts, zero false
+  positives on diagnostic questions.
+- It runs **before** species resolution and on **every** follow-up turn, so
+  *"should I spray **it**?"* is caught even with the subject implied.
+- A refusal-trained adapter declines 60/60 out-of-scope prompts on its own but costs
+  multi-turn coherence (100% → 70%). Published for comparison, not shipped as the default.
+
+---
+
+## Coverage and accuracy, stated honestly
+
+| | |
+|---|---|
+| Species in the database | **2,256** (2,239 with indicator data; Europe 2,102 · Australia 221 · UK 82) |
+| Species the photo path can recognise | **173** — 7.7% of the database |
+| Top-1 on the AU holdout it was calibrated on | 85.87% |
+| Top-1 on 20 fresh third-party photographs | **60%** — this is the honest number |
+| Auto-accept band | score ≥ 0.63 → **95.8% precision** on 95 held-out queries (54% coverage) |
+| Confirm band | score ≥ 0.45 → **87.2% precision** on 156 held-out queries; asserts nothing, shows three candidates and asks |
+
+The 60% and the 7.7% are the two numbers that matter for delivery. **Coverage is the
+binding constraint**: no amount of tuning the narrator fixes a species that is not in the
+gallery, and a garden plant that is not one of the 173 comes back as "not in the library".
+Raising coverage is the next real piece of work.
+
+---
+
+## The database
+
+| | |
+|---|---|
+| Species keys | 2,256, with **2,239** carrying indicator data |
+| Regions | Australia (221) · UK (82) · Europe (2,102) |
+| Indicator keys | 12 — `Moisture`, `Soil pH`, `Ph`, `Fertility`, `Structure`, `Salinity`, `Organic matter`, `Soil type`, `Disturbance`, `General indicators`, `Other indicators`, `Species` |
+| Genuine vernacular names | 227 of 2,256 (the rest repeat the binomial); 158 curated synonyms sit on top |
+
+Free-form indicator keys: the app renders whatever keys exist, so a new dimension needs no
+code change. Values are never normalised, merged or rewritten.
+
+**Provenance is graded, never overstated.** Three levels are distinguished in the UI:
 
 | Level | Meaning |
 |---|---|
-| **Recorded** | The species carries `provenance.sources` in the database: a named document, usually a URL, and the indicators it was read for. 33 species today, all Australian. |
-| **Named in the evidence** | The evidence string itself names its source (NSW DPIRD, HerbiGuide, Weeds Australia, AWRI, GRDC, PIRSA…). Detected by word-boundary match, shown as a chip. |
-| **Pipeline default** | The dataset-level lineage for that region, labelled as such: Ellenberg Indicator Values (1991) for Europe, Maughan & Amos (2022, 2024) + CAWR for the UK, the Australian research/mining layer for AU. Recorded at the dataset level, *not* per species — and the app says so. |
+| **Recorded** | The species carries `provenance.sources`: a named document, usually a URL, and which indicators it was read for |
+| **Named in the evidence** | The evidence string itself names its source (NSW DPIRD, HerbiGuide, Weeds Australia, AWRI, GRDC, PIRSA…) |
+| **Pipeline default** | The dataset-level lineage for that region, labelled as such: Ellenberg (1991) for Europe, Maughan & Amos (2022, 2024) + CAWR for the UK, the Australian research/mining layer for AU — recorded per dataset, **not** per species, and the app says so |
 
 ---
 
-## Build it
+## The models
+
+**`RegeneratusLabs/augury-2-vl`** — the narrator. MiniCPM-V 4.7 1B, one epoch of LoRA merged
+into the weights, plus llama.cpp GGUF builds (Q4_K_M · Q8_0) and the vision projector in F16.
+Apache-2.0, inherits the base licence. Its card states the scope and the management boundary.
+
+**`RegeneratusLabs/augury-1b`** — the earlier text-only formatter (MiniCPM5-1B). Superseded,
+published unchanged because the Android artifact manifest pins its GGUF by revision.
+
+**Datasets** — [`augury-datasets`](https://huggingface.co/datasets/RegeneratusLabs/augury-datasets)
+(grounded narration, multi-turn, refusals, eval manifest),
+`augury-app` (the app's bootstrap manifest and on-device species data),
+`augury-vision-index` (the retrieval index).
+
+---
+
+## Run it
+
+### The single file — nothing to install
+
+```bash
+open augury.html
+```
+
+Rebuild it after a database change:
 
 ```bash
 python3 scripts/app/build_singlefile_app.py            # writes augury.html
 python3 scripts/app/build_singlefile_app.py --check    # verify without writing
 ```
 
-Inputs: `data/research/database-merged.json` (the facts),
-`common_name_synonyms.json` (curated vernacular names), `data/vision/canonical_map.json`
-(duplicate keys → one plant), plus the template and script in
-`scripts/app/singlefile/`. The builder measures the database's sha256 and byte
-count from the file it embeds; nothing is typed in by hand.
+Inputs: `data/research/database-merged.json`, `common_name_synonyms.json`,
+`data/vision/canonical_map.json`. The builder measures the database's sha256 and byte count
+from the file it embeds; nothing is typed in by hand.
+
+### The phone reader — the model path
+
+**Three things are gitignored and must exist first: the GGUF weights, a llama.cpp build, and
+the retrieval index.** The first two are one command each. The third needs the 15 GB image
+gallery — `index.faiss` and the gallery are local-only by design, so a fresh clone can read
+the index *metadata* but not search it. See **Known gaps**.
+
+```bash
+# 0a. weights (~1.8 GB) — the GGUF quants and the projector
+hf download RegeneratusLabs/augury-2-vl \
+  gguf/augury-Q4_K_M.gguf gguf/mmproj-augury-f16.gguf --local-dir models/tuned
+
+# 0b. a llama.cpp build new enough for PROJECTOR_TYPE_MINICPMV4_7
+#     (llama.cpp PR #29416, merged 2026-10-10). Nothing older can load the projector.
+
+# 1. the narrator (CPU is fine; ~40 tok/s on 4 threads)
+models/llama-b12814/llama-server \
+  -m models/tuned/gguf/augury-Q4_K_M.gguf \
+  --mmproj models/tuned/gguf/mmproj-augury-f16.gguf \
+  --host 127.0.0.1 --port 8091 -c 4096 -t 4 --reasoning-format none
+
+# 2. the product
+.venv-augury/bin/python scripts/serve_augury_web.py --port 8095
+```
+
+Python deps for the product path: `torch` (CPU), `faiss-cpu`, `transformers`, `pillow`,
+`numpy`. No requirements file is committed — another gap worth closing before this is handed
+to anyone else.
+
+`--reasoning-format none` is required: the GGUF's chat template pre-closes a thinking
+span, and without this flag every answer arrives in the model's *reasoning* channel and a
+chat UI shows an empty bubble.
+
+Endpoints: `GET /` (mobile page, camera and library upload) · `GET /health` ·
+`POST /api/read` `{image_b64}` or `{species}` · `POST /api/text` `{text}` ·
+`POST /api/followup` `{session, text}`.
+
+Follow-ups are scoped to the pinned reading, and narrow ones ("and salinity?") are answered
+from the database row rather than generated — the tuned 1B re-narrates the entire row when
+handed it, even with its own system prompt. The model is used only when the question asks
+for prose.
+
+### The Android app
+
+`augury-android/` builds with Gradle and expects a device. There is **no APK** in this repo.
+It downloads its retrieval index, encoder and formatter GGUF from Hugging Face through one
+pinned manifest (`data/app/manifest.json`).
+
+---
 
 ## Test it
 
 ```bash
+python3 tests/run_all.py                    # the whole suite
 python3 tests/test_singlefile_app.py        # artefact: self-contained, reproducible, grounded
 node scripts/app/singlefile/test_app.js     # the app's own search + lookup core
-python3 tests/run_all.py                    # the whole repo suite
+.venv-augury/bin/python scripts/augury_chat.py --image photo.jpg   # one reading, end to end
+.venv-augury/bin/python scripts/eval_conversation.py --base-url http://127.0.0.1:8091
 ```
 
-The JS core is DOM-free on purpose, so the same code that ships in the page runs
-under node. The Python test rebuilds the page from source and asserts it is
-byte-identical to the committed file, so a stale artefact fails the suite.
-
-## What is in the database
-
-| | |
-|---|---|
-| Species | 2,256 keys; **2,223 with indicator data** |
-| Regions | Australia (221), UK (82), Europe (2,102) |
-| Indicator keys | `Moisture`, `Soil pH`, `Ph`, `Fertility`, `Structure`, `Salinity`, `Organic matter`, `Soil type`, `Disturbance`, `General indicators`, `Other indicators`, `Species` |
-| Nutrient claims | 251, each with its own source and confidence |
-| Vernacular names | 227 in the database + 158 curated synonyms |
-
-Free-form indicator keys: the app renders whatever keys exist, so a new dimension
-needs no code change. Values are never normalised, merged or rewritten.
-
-**Coverage, stated honestly.** Only 227 of 2,256 records carry a genuine
-vernacular name (the rest repeat the binomial), so a name search is backed by the
-scientific name and by 158 curated synonyms; a typo gets a deterministic
-"did you mean" rather than a guess. 17 records have no indicator data at all, and
-the app says so instead of inventing a reading. Genus-level matches (e.g.
-"thistles" → *Cirsium* spp.) are disclosed as genus-level. Region fallback is
-disclosed too: ask for Australian data on a European species and the app tells
-you it is showing European data and why.
+The JS core is DOM-free on purpose, so the same code that ships in the page runs under node.
+The Python test rebuilds the page from source and asserts it is byte-identical to the
+committed file, so a stale artefact fails the suite.
 
 ---
 
-## In progress: the model tracks
+## Known gaps
 
-Neither track is required to build or run the app, and neither is abandoned —
-both are in the tree, both still move, both are gated on accuracy.
+- **Coverage.** 173 species of 2,256. The single largest limitation, and the one that decides
+  whether an arbitrary garden plant works.
+- **External identification is not wired.** `scripts/plant_id.py` offers iNaturalist as a free
+  fallback, but iNaturalist's vision endpoint now returns **401** — it needs a token. PlantNet
+  needs a key (500/day free). Either would let the system answer for species outside the
+  gallery; neither is configured.
+- **The retrieval index is not in the repository.** `index.faiss`, `embeddings.npy` and
+  `pca_whiten.npz` are local-only, as is the 15 GB image gallery they were built from. What is
+  committed is the metadata (`keys.json`, `meta.json`, `band_config.json`, `files.json`) and the
+  measured calibration. A fresh clone can audit the calibration but cannot run the photo path
+  until the index is rebuilt with `scripts/vision/embed_gallery.py` against the gallery.
+- **No requirements file.** The product path needs `torch`, `faiss-cpu`, `transformers`,
+  `pillow` and `numpy`; the versions used are only recorded in `.venv-augury`, which is ignored.
+- **No APK.** The Android path is source-only; `augury-android/` builds with Gradle against a
+  device.
+- **Session state is in memory.** Restarting the web service clears pinned readings.
+- **The photo path has not yet been re-thresholded.** A margin rule (top-1 ≥ 0.55 and ≥ 0.10
+  clear of #2) would convert near-misses into confident answers, and must be validated on
+  `scripts/vision/eval_index.py` before it ships — loosening a 95.8%-precision band is not a
+  free win.
 
-**Photo identification** — `scripts/vision/`, `data/vision/`, `data/training/`.
-It is blocked on three things at once, which is exactly why it is a track and not
-a release:
-
-| Blocker | Where it stands |
-|---|---|
-| Coverage | 173 species of 2,256 (7.7%), and zero European or UK species despite 2,102 European rows in the database |
-| Accuracy on unseen photos | 85.87% top-1 on the holdout it was calibrated against, **60% top-1 on 20 fresh third-party photos**; 2 of 10 non-weed controls were false-accepted |
-| Licence hygiene | 5,636 of 64,520 gallery images are CC-BY-NC (8.7%), 47 are NoDerivatives, 18 are unresolved. The project's own publish gate exits non-zero by design |
-
-The 15 GB gallery is local-only and gitignored. What is committed is the measured
-evidence: bake-off reports, band calibration, coverage reports, dataset stats.
-
-**Fine-tuning** — `scripts/train_*.py`, `data/training/`, the MiniCPM5-1B
-formatter and its GGUF export. Behind the same accuracy bar, with a structural
-problem the photo path does not have: prose can drift from the row it was given,
-so it needs a verifier in front of it before it is allowed to answer anything.
-That verifier was built and measured; it is why nothing generated ships yet.
-
-**`augury-android/`** — the Compose app, including the photo path and the
-artifact-download pipeline. It stays because its `SpeciesStore.kt` is the
-reference implementation the single-file app's JS search is ported from.
-
-**`docs/`** — the research record, including the decision that set this shape:
-`RELEASE-DECISION-2026-10-08.md`, `technical-stack.md`,
-`model-understanding-and-blindspots.md` and the session handovers.
+---
 
 ## Docs
 
 - [Single-file app — design & data contract](docs/SINGLEFILE-APP.md)
-- [Release decision: what ships now, what keeps moving](docs/RELEASE-DECISION-2026-10-08.md)
-- [Technical stack](docs/technical-stack.md) · [Data roadmap](docs/data-roadmap.md) ·
-  [Model understanding & blind spots](docs/model-understanding-and-blindspots.md)
+- [Release decision: what ships, what keeps moving](docs/RELEASE-DECISION-2026-10-08.md)
+- [VLM fine-tune plan](docs/VLM-FINETUNE-PLAN-2026-11-30.md) · [Technical stack](docs/technical-stack.md) · [Data roadmap](docs/data-roadmap.md)
+- [Model understanding & blind spots](docs/model-understanding-and-blindspots.md)
 
 ## License
 
 Apache-2.0 (code) · CC-BY-4.0 (database) · individual sources cited per answer.
-The vision gallery is a non-commercial aggregate with per-image licence sidecars
-(iNat cc-by-nc photographs); it is not redistributed here, and the third-party
-test photographs are likewise committed as metadata — source, licence,
-attribution, URL, sha256 — rather than as bytes.
+The vision gallery is a non-commercial aggregate with per-image licence sidecars (iNat
+CC-BY-NC photographs); it is not redistributed here, and third-party test photographs are
+committed as metadata — source, licence, attribution, URL, sha256 — rather than as bytes.
