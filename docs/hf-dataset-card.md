@@ -18,8 +18,9 @@ size_categories:
 # AUGURY — soil-indicator training data
 
 Training and evaluation data for
-[`RegeneratusLabs/augury`](https://huggingface.co/RegeneratusLabs/augury), a MiniCPM-V 4.7 1B
+[`RegeneratusLabs/augury-2-vl`](https://huggingface.co/RegeneratusLabs/augury-2-vl), a MiniCPM-V 4.7 1B
 narrator that turns curated soil-indicator facts into cited, farmer-friendly prose.
+(That model repo was named `RegeneratusLabs/augury` until 2026-12-03; the old id redirects.)
 
 The model is a narrator over retrieved facts, so the data is organised around **grounded
 narration**: each row supplies the species and its indicator facts in the prompt and asks for

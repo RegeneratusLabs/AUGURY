@@ -20,6 +20,12 @@ datasets:
 
 # AUGURY — soil-indicator narrator (MiniCPM-V 4.7 1B)
 
+**Version 2 of the AUGURY narrator line** (formerly `RegeneratusLabs/augury`). It supersedes
+[`RegeneratusLabs/augury-1b`](https://huggingface.co/RegeneratusLabs/augury-1b), the
+text-only MiniCPM5-1B formatter — same job (turn supplied facts into cited prose), now with
+a vision tower, so the photo goes into context alongside the indicator rows. `augury-1b`
+stays published and untouched: the shipped app pins its GGUF by revision.
+
 A small vision-language model tuned to read **what a plant says about the soil** and say it
 in plain, farmer-friendly language — citing the indicator key behind every factual sentence.
 
@@ -72,6 +78,7 @@ prescribe treatments.
 | Path | What |
 |---|---|
 | `model.safetensors`, `config.json`, tokenizer, `chat_template.jinja` | merged model (bf16, ~3.1 GB) |
+| `gguf/augury-Q4_K_M.gguf`, `gguf/augury-Q8_0.gguf`, `gguf/mmproj-augury-f16.gguf` | llama.cpp builds — see GGUF below |
 | `adapters/lora-1ep` | the adapter behind the merged weights (r=16) |
 | `adapters/lora-refuse` | refusal-trained adapter (G3 60/60, G5 70%) |
 | `reports/` | raw eval JSON + the full write-up |
@@ -91,8 +98,8 @@ prescribe treatments.
 
 ```python
 from transformers import AutoModelForImageTextToText, AutoProcessor
-m = AutoModelForImageTextToText.from_pretrained("RegeneratusLabs/augury", trust_remote_code=True)
-p = AutoProcessor.from_pretrained("RegeneratusLabs/augury", trust_remote_code=True)
+m = AutoModelForImageTextToText.from_pretrained("RegeneratusLabs/augury-2-vl", trust_remote_code=True)
+p = AutoProcessor.from_pretrained("RegeneratusLabs/augury-2-vl", trust_remote_code=True)
 ```
 Requires `transformers >= 5.18` (the `minicpmv4_7` architecture is newer than 4.x).
 

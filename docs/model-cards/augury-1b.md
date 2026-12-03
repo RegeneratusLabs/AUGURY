@@ -14,6 +14,15 @@ language:
 pipeline_tag: text-generation
 ---
 
+> **Superseded 2026-12-03 by [`RegeneratusLabs/augury-2-vl`](https://huggingface.co/RegeneratusLabs/augury-2-vl)**
+> — the same narrator job with a vision tower (MiniCPM-V 4.7 1B), so the photo goes into
+> context alongside the indicator rows, plus llama.cpp GGUF quants.
+>
+> **This repo's files are unchanged.** The shipped Android app pins
+> `MiniCPM5-1B-AUGURY-Q4_K_M.gguf` at revision `342d62ab`, so nothing here is renamed or
+> moved — only this banner was added. Use this model for the text-only formatter path; use
+> `augury-2-vl` for the photo path.
+
 # AUGURY 1B — weeds as soil indicators, in the farmer's voice
 
 A LoRA fine-tune of [MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B) that
