@@ -80,11 +80,17 @@ prescribe treatments.
 | `model.safetensors`, `config.json`, tokenizer, `chat_template.jinja` | merged model (bf16, ~3.1 GB) |
 | `gguf/augury-Q4_K_M.gguf`, `gguf/augury-Q8_0.gguf`, `gguf/mmproj-augury-f16.gguf` | llama.cpp builds — see GGUF below |
 | `adapters/lora-1ep` | the adapter behind the merged weights (r=16) |
-| `adapters/lora-refuse` | refusal-trained adapter (G3 60/60, G5 70%) |
+| `adapters/lora-refuse` | refusal-trained adapter (G5 70%; its G3 60/60 is not a generalisation result — see Limitations) |
 | `reports/` | raw eval JSON + the full write-up |
 
 ## Limitations
 
+- **The refusal adapter's G3 60/60 is measured on prompts it trained on.** All 60 frozen
+  out-of-scope eval prompts appear verbatim in `sft/train.jsonl` (the `G_refusal` lane), so
+  that figure is recall of trained items, not refusal generalisation. Caught by the
+  2026-12-04 data gate (`scripts/qa/decontaminate.py`); the rebuilt corpus
+  (`data/training/refusals/refusal_v3.jsonl`, 1,884 prompts, zero manifest collisions)
+  closes it, but no clean run exists yet, so there is no uncontaminated G3 number.
 - **Requires retrieval.** Given only a photo and no database facts, it has no reliable
   species knowledge; holdout recall was 27.0% versus 30.7% on trained species — statistically
   indistinguishable, i.e. it learned the *register* of soil talk, not the facts.
