@@ -139,3 +139,13 @@ data/thirdparty/photos/
 # ---- transient run logs and smoke output (not evidence) ----
 data/reports/*.log
 data/reports/smoke*.json
+.vast_api_key
+.keydrop/
+
+# ---- local credentials and vast.ai runtime state ----
+# .vastai-config/ holds vastai/vast_role (an API credential). None of this is
+# repository content; it was one `git add -A` away from being published.
+.vastai-config/
+.vastai-cache/
+.vastai-state/
+.ssh_known_hosts_instance

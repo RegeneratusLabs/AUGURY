@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """AUGURY — augury_chat.py
 
-The runtime path: photo or text in, a *verified* reading out, with the
-conversation kept across turns.
+The runtime path: photo or text in, a *verified* reading out.
+
+One turn per invocation: this CLI holds no conversation state. Follow-ups are
+served by serve_augury_web.py, which pins a completed reading (species + its DB
+row) to a session so later questions are verified against the same facts.
 
 The rule this file exists to enforce: **no answer reaches the user without
 passing verify_turn against the facts that produced it.** That matters more now
