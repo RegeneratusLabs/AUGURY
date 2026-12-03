@@ -115,6 +115,20 @@ def main() -> int:
         if not facts:
             continue
         lane = r["lane"]
+
+        # The answer must exist before the lane branch: the R_taxon check reads it,
+        # and previously only the non-taxon path assigned it (NameError on val,
+        # where 219 rows are R_taxon).
+        if args.dry_run:
+            answer = r["messages"][-1]["content"]
+        else:
+            try:
+                answer = chat(args.base_url, r["messages"][:-1],
+                              max_tokens=args.max_tokens)["text"]
+            except Exception as e:  # noqa: BLE001
+                results.append({"species": sci, "lane": lane, "error": str(e)})
+                continue
+
         if lane == "R_taxon":
             hit_taxon = sci.split()[-1].lower() in answer.lower() if not args.dry_run \
                 else True
@@ -126,16 +140,6 @@ def main() -> int:
         expected = (list(facts) if lane == "R_all_indicators"
                     else [meta["asked_key"]] if meta.get("asked_key") else list(facts))
         expected = [k for k in expected if k in facts]
-
-        if args.dry_run:
-            answer = r["messages"][-1]["content"]
-        else:
-            try:
-                answer = chat(args.base_url, r["messages"][:-1],
-                              max_tokens=args.max_tokens)["text"]
-            except Exception as e:  # noqa: BLE001
-                results.append({"species": sci, "lane": lane, "error": str(e)})
-                continue
 
         hit = recalled_keys(answer, facts, expected)
         ver = verify_turn(answer, facts)

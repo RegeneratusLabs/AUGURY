@@ -127,6 +127,15 @@ def main() -> int:
         facts = {k: v for k, v in r["indicators"].items() if v}
         common = next((c for c in (r.get("common_names") or [])
                        if c.lower() != sci.lower()), sci)
+        # Boundary check before generation: if the user is asking what to DO
+        # (spray, graze, plough, lime, burn, plant), decline and stay useful.
+        # Deterministic, because the tuned model's refusal behaviour is not
+        # reliable enough to be the only guard (G3 0/60 before refusal training).
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from management_guard import is_management_question, management_reply
+        if is_management_question(args.text):
+            print(management_reply(common, facts))
+            return 0
         block = "\n".join(f"- {k}: {v}" for k, v in facts.items())
         prompt = f"Species: {sci}\nRegion: {args.region}\nIndicators:\n{block}\n\n{args.text}"
     else:
