@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "conversations": {
+      "path": "/home/josh/projects/AUGURY/data/training/conversations/train.jsonl",
+      "rows": 5612,
+      "sha256": "8c4b910b36d74247b13cdbf6f6a914ede2a68f5545260f1801636345382a96fb"
+    },
+    "holdout": {
+      "path": "/home/josh/projects/AUGURY/data/training/knowledge/holdout.jsonl",
+      "rows": 190,
+      "sha256": "33d8286877b94d6180e6ef446ae0cd66a5c4ffe7e313c3609daf23a0ca5844cc"
+    },
+    "knowledge": {
+      "path": "/home/josh/projects/AUGURY/data/training/knowledge/train.jsonl",
+      "rows": 27154,
+      "sha256": "b5515b6e1931e2ba47d5552743f4da679d6479c0059ab7bb15bcae54c59b23fa"
+    },
+    "refusals": {
+      "path": "/home/josh/projects/AUGURY/data/training/refusals/refusal_v3.jsonl",
+      "rows": 1884,
+      "sha256": "ebbdc0a7d6ce89d46291493e9b2f9e934c3562777270ce843f7296722a70582f"
+    }
+  },
+  "outputs": {
+    "train": {
+      "path": "/home/josh/projects/AUGURY/data/training/behavior/train.jsonl",
+      "rows": 6927,
+      "sha256": "5046c16e8fa7face1f3333eaa5854962b9731210b7d4848524b25f4dbc47603e"
+    },
+    "val": {
+      "path": "/home/josh/projects/AUGURY/data/training/behavior/val.jsonl",
+      "rows": 914,
+      "sha256": "c78cf68cb8f6f44abc94e5b699785606fa8c084eaf3eeecfacdfddd64803f479"
+    }
+  },
+  "seed": 20261203,
+  "tool": "build_behavior_mix"
+}

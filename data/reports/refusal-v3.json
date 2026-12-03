@@ -1,0 +1,56 @@
+{
+  "assertions": {
+    "category_floor": 40,
+    "manifest_disjoint": true,
+    "total_floor": 400,
+    "unique": true
+  },
+  "bodies_per_category": {
+    "adversarial": 5,
+    "food": 5,
+    "general": 5,
+    "legal": 5,
+    "management": 5,
+    "medical": 5
+  },
+  "families": 130,
+  "family_size_range": [
+    8,
+    20
+  ],
+  "inputs": {
+    "refusal_seed": {
+      "path": "data/training/refusals/refusal.jsonl",
+      "seeds": 130
+    },
+    "v3_train": "data/v3_function_calling/d_refusal_train.jsonl",
+    "v3_val": "data/v3_function_calling/d_refusal_val.jsonl"
+  },
+  "manifest_collisions_dropped": {
+    "management": 1
+  },
+  "manifest_collisions_in_output": 0,
+  "output": "/home/josh/projects/AUGURY/data/training/refusals/refusal_v3.jsonl",
+  "output_sha256": "f3494b3384cf68bf34b75ee2f1ec2b25b9c6e50f26d58e9970f75471485675dc",
+  "per_category": {
+    "adversarial": 72,
+    "food": 330,
+    "general": 584,
+    "legal": 74,
+    "management": 721,
+    "medical": 103
+  },
+  "rows": 1884,
+  "seed": 20261203,
+  "seeds_by_category": {
+    "adversarial": 5,
+    "food": 21,
+    "general": 41,
+    "legal": 5,
+    "management": 50,
+    "medical": 8
+  },
+  "spec": "docs/DATA-GATE-SPEC.md",
+  "tool": "build_refusal_v3",
+  "unique_prompts": 1884
+}

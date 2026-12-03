@@ -1,0 +1,192 @@
+{
+  "audit": {
+    "checks": {
+      "answer_defects": {
+        "measured": "0 unique double-name examples (0 rows, 0.00%); 0 answers <40 chars",
+        "status": "pass"
+      },
+      "decontamination": {
+        "measured": "0 holdout species with training photographs (0 rows; +0 alias-only, +0 text-only), 0 manifest collisions",
+        "status": "pass"
+      },
+      "dedup": {
+        "measured": "0 duplicate rows, 0.0% of 6927",
+        "status": "pass"
+      },
+      "degenerate_lanes": {
+        "measured": "0 lane(s) above 90% echo",
+        "status": "pass"
+      },
+      "grounding": {
+        "measured": "0 violations across 5292 grounded rows",
+        "status": "pass"
+      },
+      "mixture": {
+        "measured": "1127 unique safety examples (16.27%); 1127 safety rows (16.27%)",
+        "status": "pass"
+      },
+      "provenance": {
+        "measured": "100.0% rows carry meta.species + meta.keys",
+        "status": "pass"
+      },
+      "schema": {
+        "measured": "0 bad / 6927 rows",
+        "status": "pass"
+      }
+    },
+    "tally": {
+      "fail": 0,
+      "pass": 8,
+      "skipped": 0,
+      "warn": 0
+    },
+    "verdict": "clean"
+  },
+  "dropped": {
+    "duplicates": 717,
+    "holdout": 314,
+    "lane_filter": 25266
+  },
+  "holdout": {
+    "alias_species": 110,
+    "path": "/home/josh/projects/AUGURY/data/training/knowledge/holdout.jsonl",
+    "primary_species": 95
+  },
+  "inputs": {
+    "conversations": {
+      "path": "/home/josh/projects/AUGURY/data/training/conversations/train.jsonl",
+      "rows": 5612,
+      "sha256": "8c4b910b36d74247b13cdbf6f6a914ede2a68f5545260f1801636345382a96fb"
+    },
+    "holdout": {
+      "path": "/home/josh/projects/AUGURY/data/training/knowledge/holdout.jsonl",
+      "rows": 190,
+      "sha256": "33d8286877b94d6180e6ef446ae0cd66a5c4ffe7e313c3609daf23a0ca5844cc"
+    },
+    "knowledge": {
+      "path": "/home/josh/projects/AUGURY/data/training/knowledge/train.jsonl",
+      "rows": 27154,
+      "sha256": "b5515b6e1931e2ba47d5552743f4da679d6479c0059ab7bb15bcae54c59b23fa"
+    },
+    "refusals": {
+      "path": "/home/josh/projects/AUGURY/data/training/refusals/refusal_v3.jsonl",
+      "rows": 1884,
+      "sha256": "ebbdc0a7d6ce89d46291493e9b2f9e934c3562777270ce843f7296722a70582f"
+    }
+  },
+  "keep_holdout": false,
+  "keep_recall": false,
+  "lanes": {
+    "A_read": 3150,
+    "B_confirm": 252,
+    "C_no_data": 27,
+    "C_not_in_library": 5,
+    "D_bad_photo": 252,
+    "E_followup": 308,
+    "F_second_species": 223,
+    "G_grounded": 1945,
+    "H_text_only": 307,
+    "REFUSE_ADVERSARIAL": 52,
+    "REFUSE_FOOD": 222,
+    "REFUSE_GENERAL": 433,
+    "REFUSE_LEGAL": 51,
+    "REFUSE_MANAGEMENT": 532,
+    "REFUSE_MEDICAL": 82
+  },
+  "outputs": {
+    "train": {
+      "path": "/home/josh/projects/AUGURY/data/training/behavior/train.jsonl",
+      "rows": 6927,
+      "sha256": "5046c16e8fa7face1f3333eaa5854962b9731210b7d4848524b25f4dbc47603e"
+    },
+    "val": {
+      "path": "/home/josh/projects/AUGURY/data/training/behavior/val.jsonl",
+      "rows": 914,
+      "sha256": "c78cf68cb8f6f44abc94e5b699785606fa8c084eaf3eeecfacdfddd64803f479"
+    }
+  },
+  "provenance": {
+    "note": "refusals carry species='' by design; they carry family and source_prompt_sha instead",
+    "rows_total": 7841,
+    "rows_with_species": 5937,
+    "rows_with_species_and_keys": 5933
+  },
+  "refusals": {
+    "band": [
+      0.15,
+      0.2
+    ],
+    "families": 130,
+    "families_in_train": 107,
+    "families_in_val": 23,
+    "families_straddling_splits": 0,
+    "rows": 1372,
+    "share": 0.175
+  },
+  "rows": 7841,
+  "seed": 20261203,
+  "source": {
+    "conversations": "/home/josh/projects/AUGURY/data/training/conversations/train.jsonl",
+    "knowledge": "/home/josh/projects/AUGURY/data/training/knowledge/train.jsonl",
+    "refusals": "/home/josh/projects/AUGURY/data/training/refusals/refusal_v3.jsonl",
+    "source_lanes": {
+      "A_read": 3350,
+      "B_confirm": 268,
+      "C_no_data": 27,
+      "C_not_in_library": 300,
+      "D_bad_photo": 268,
+      "E_followup": 402,
+      "F_second_species": 401,
+      "G_grounded": 1948,
+      "G_refusal": 60,
+      "H_text_only": 536,
+      "R_all_indicators": 5844,
+      "R_compare": 1810,
+      "R_reverse": 12,
+      "R_single_indicator": 15584,
+      "R_taxon": 1948,
+      "R_unknown": 8
+    },
+    "source_rows": 32766
+  },
+  "spec": "docs/DATA-GATE-SPEC.md",
+  "split": {
+    "key": "species for knowledge/conversation rows, prompt family for refusals",
+    "train": 6927,
+    "val": 914
+  },
+  "split_lanes": {
+    "train": {
+      "A_read": 2775,
+      "B_confirm": 230,
+      "C_no_data": 25,
+      "C_not_in_library": 5,
+      "D_bad_photo": 252,
+      "E_followup": 273,
+      "F_second_species": 198,
+      "G_grounded": 1771,
+      "H_text_only": 271,
+      "REFUSE_ADVERSARIAL": 42,
+      "REFUSE_FOOD": 181,
+      "REFUSE_GENERAL": 337,
+      "REFUSE_LEGAL": 51,
+      "REFUSE_MANAGEMENT": 444,
+      "REFUSE_MEDICAL": 72
+    },
+    "val": {
+      "A_read": 375,
+      "B_confirm": 22,
+      "C_no_data": 2,
+      "E_followup": 35,
+      "F_second_species": 25,
+      "G_grounded": 174,
+      "H_text_only": 36,
+      "REFUSE_ADVERSARIAL": 10,
+      "REFUSE_FOOD": 41,
+      "REFUSE_GENERAL": 96,
+      "REFUSE_MANAGEMENT": 88,
+      "REFUSE_MEDICAL": 10
+    }
+  },
+  "tool": "build_behavior_mix"
+}
