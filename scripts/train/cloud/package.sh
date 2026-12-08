@@ -70,6 +70,7 @@ data/research/database-merged.json
 data/vision/canonical_map.json
 scripts/train/cloud/train_sft.py
 scripts/train/cloud/gauge.sh
+scripts/train/cloud/gauge_verdict.py
 scripts/train/cloud/merge_lora.py
 scripts/train/cloud/post_train.sh
 scripts/qa/common.py
