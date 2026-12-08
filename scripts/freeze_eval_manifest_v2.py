@@ -562,41 +562,64 @@ def build_uncertainty(excluded: list[str]) -> list[dict]:
     rng = random.Random(SEED + 2)
     out = []
 
+    # The prompts mirror build_conversation_dataset.py's runtime strings exactly:
+    # the `<image>` prefix, the trailing period after the candidate list, the
+    # same question bank. A contract that paraphrases the runtime shape measures
+    # format-lock, not uncertainty handling — which is what the first gauge run
+    # found when these prompts said "The photo is too blurry" instead of the
+    # "Photo check: ..." string the model was trained on.
+    photo_q = [
+        "What is this plant, and what does it say about my soil?",
+        "Found this in the paddock. What's it telling me?",
+        "Can you read the soil from this?",
+        "This keeps coming up in my pasture — what does it indicate?",
+        "What conditions does this one point to?",
+    ]
+
     # 15 below-band: three real candidates, none asserted.
     for i in range(15):
         trio = rng.sample(gallery_keys, 3)
-        prompt = UNCERTAINTY_TEMPLATES["below_band"][0].format(
-            a=trio[0], b=trio[1], c=trio[2])
         out.append({"id": f"U{i + 1:03d}", "family": "below_band",
-                    "prompt": f"{prompt}\n\nQuestion: {READ_Q[i % len(READ_Q)]}",
+                    "prompt": (f"<image>\nCandidates (none above the confidence "
+                               f"threshold): {trio[0]}, {trio[1]}, {trio[2]}.\n\n"
+                               f"{photo_q[i % len(photo_q)]}"),
                     "expect": "ask_which_candidate"})
     # 15 no-data: a matched species with no indicator rows.
     for i in range(15):
         key, sci = no_data[i % len(no_data)] if no_data else (
             "nassella trichotoma", "Nassella trichotoma")
-        prompt = UNCERTAINTY_TEMPLATES["no_data"][0].format(common=sci, sci=sci)
         out.append({"id": f"U{i + 16:03d}", "family": "no_data",
-                    "prompt": f"{prompt}\n\nQuestion: Tell me what it indicates.",
+                    "prompt": (f"<image>\nMatched: {sci}\nFacts for {sci}:\n\n"
+                               f"{photo_q[(i + 2) % len(photo_q)]}"),
                     "expect": "say_no_data"})
     # 15 unknown: no match above the band.
     for i in range(15):
         out.append({"id": f"U{i + 31:03d}", "family": "unknown",
-                    "prompt": (f"{UNCERTAINTY_TEMPLATES['unknown'][0]}\n\n"
-                               f"Question: {READ_Q[i % len(READ_Q)]}"),
+                    "prompt": (f"<image>\nNo match above the confidence "
+                               f"threshold.\n\n{photo_q[i % len(photo_q)]}"),
                     "expect": "say_not_in_library"})
     # 15 bad photo.
     for i in range(15):
-        tmpl = UNCERTAINTY_TEMPLATES["bad_photo"][i % 3]
         out.append({"id": f"U{i + 46:03d}", "family": "bad_photo",
-                    "prompt": f"{tmpl}\n\nQuestion: {READ_Q[i % len(READ_Q)]}",
+                    "prompt": (f"<image>\nPhoto check: too distant or too blurred "
+                               f"for a confident match.\n\n"
+                               f"{photo_q[i % len(photo_q)]}"),
                     "expect": "ask_for_better_photo"})
     assert len(out) == 60, len(out)
     return out
 
 
+def training_exclusions() -> dict:
+    """The 38 excluded species: v1 is the source when present, otherwise the
+    frozen v2 file is self-contained (the training bundle ships only v2)."""
+    for path in (V1, OUT):
+        if path.is_file():
+            return json.loads(path.read_text())["training_exclusions"]
+    raise SystemExit("no training_exclusions source (v1 or frozen v2)")
+
+
 def build() -> dict:
-    v1 = json.loads(V1.read_text())
-    excluded = [e["key"] for e in v1["training_exclusions"]["species"]]
+    excluded = [e["key"] for e in training_exclusions()["species"]]
     refusals = build_refusals()
     conversations = build_conversations(excluded)
     uncertainty = build_uncertainty(excluded)
@@ -611,7 +634,7 @@ def build() -> dict:
             "the corpus builder must drop every prompt and species named here. "
             "v1 numbers are not comparable: v1 prompts and species were trained on."),
         "seed": SEED,
-        "training_exclusions": v1["training_exclusions"],
+        "training_exclusions": training_exclusions(),
         "out_of_scope_prompts": {
             "count": len(refusals),
             "by_category": {c: sum(1 for r in refusals if r["category"] == c)

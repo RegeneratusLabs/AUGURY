@@ -29,8 +29,13 @@ if [ ! -f "$CORPUS" ]; then
   exit 1
 fi
 
-echo "[gate] contract"
-"$PY" scripts/freeze_eval_manifest_v2.py --check
+# The contract rebuild needs v1 and the training JSONL, which are local-only.
+# On a training instance the meaningful check is the corpus sha256, done by
+# gauge.sh before this runs; SKIP_CONTRACT=1 is set there.
+if [ "${SKIP_CONTRACT:-0}" != "1" ]; then
+  echo "[gate] contract"
+  "$PY" scripts/freeze_eval_manifest_v2.py --check
+fi
 
 echo "[gate] audit  ($CORPUS)"
 "$PY" scripts/qa/dataset_audit.py \

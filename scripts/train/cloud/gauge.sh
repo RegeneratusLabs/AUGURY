@@ -43,7 +43,7 @@ PY
 
 # ── 2. the gate must pass on this machine too ───────────────────────────────
 log "gate"
-bash scripts/qa/gate.sh data/training/behavior/train.jsonl
+SKIP_CONTRACT=1 bash scripts/qa/gate.sh data/training/behavior/train.jsonl
 
 # ── 2b. python deps the model needs ─────────────────────────────────────────
 if ! python3 -c "import torch, transformers, peft, PIL" >/dev/null 2>&1; then
