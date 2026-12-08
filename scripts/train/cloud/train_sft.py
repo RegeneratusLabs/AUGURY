@@ -75,13 +75,27 @@ def rows():
 
 
 def to_messages(row, n_img):
+    """Render a row's messages for the processor.
+
+    The image is attached to the FIRST user turn only. v1 attached it to every
+    user turn, so a five-message conversation produced two image placeholders
+    for one image; the processor rejected the sample and the loader counted it as
+    a generic skip. That silently removed every multi-turn lane from training
+    (909 rows on the 2026-12-08 run) while the loss curve looked clean.
+    """
     msgs = []
+    placed = False
     for m in row["messages"]:
         c = m.get("content") or ""
-        if m["role"] == "user" and n_img:
-            c = re.sub(r"<\|?image_pad\|?>|<image>|<\|vision_start\|>|<\|vision_end\|>", "", c).strip()
-            parts = [{"type": "image"}] * n_img + ([{"type": "text", "text": c}] if c else [])
-            msgs.append({"role": "user", "content": parts})
+        if m["role"] == "user":
+            c = re.sub(r"<\|?image_pad\|?>|<image>|<\|vision_start\|>|<\|vision_end\|>",
+                       "", c).strip()
+            if n_img and not placed:
+                parts = [{"type": "image"}] * n_img + ([{"type": "text", "text": c}] if c else [])
+                msgs.append({"role": "user", "content": parts})
+                placed = True
+            else:
+                msgs.append({"role": "user", "content": c})
         else:
             msgs.append({"role": m["role"], "content": c})
     return msgs
@@ -95,22 +109,22 @@ def _tok(proc):
 def sample(proc, row, imgs):
     msgs = to_messages(row, len(imgs))
     if msgs[-1]["role"] != "assistant":
-        return None
+        return None, "no_assistant_turn"
     full = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=False)
     pref = proc.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True)
     pil = [Image.open(p).convert("RGB") for p in imgs] or None
     ef = proc(text=full, images=pil, return_tensors="pt")
     ids = ef["input_ids"][0]
     if ids.numel() > args.cutoff:
-        return None
+        return None, f"over_cutoff:{ids.numel()}"
     ep = proc(text=pref, images=pil, return_tensors="pt")
     n_pre = ep["input_ids"].shape[1]
     if n_pre >= ids.numel() or not torch.equal(ep["input_ids"][0], ids[:n_pre]):
-        return None  # prefix/full mismatch: never train on a guess
+        return None, "prefix_mismatch"  # never train on a guess
     labels = torch.full_like(ids, -100)
     labels[n_pre:] = ids[n_pre:]
     ef["labels"] = labels.unsqueeze(0)
-    return ef, n_pre, ids.numel(), _tok(proc)
+    return (ef, n_pre, ids.numel(), _tok(proc)), None
 
 
 def main():
@@ -121,9 +135,9 @@ def main():
     log(f"[data] {len(data)} rows | method={args.method} lr={LR} accum={args.accum} "
         f"cutoff={args.cutoff} downsample={os.environ['DOWNSAMPLE_MODE']}")
     proc = AutoProcessor.from_pretrained(args.model, trust_remote_code=True)
-    first = sample(proc, *data[0])
+    first, reason = sample(proc, *data[0])
     if first is None:
-        sys.exit("first sample failed to render; aborting before loading the model")
+        sys.exit(f"first sample failed to render ({reason}); aborting before loading the model")
     ef, n_pre, n_tok, tok = first
     log(f"[mask] prefix={n_pre} tokens, supervised={n_tok - n_pre}/{n_tok}")
     log("[mask] supervised text: " + repr(tok.decode(ef["input_ids"][0][n_pre:][:200].tolist(),
@@ -161,15 +175,21 @@ def main():
 
     step, micro, skipped, seen = 0, 0, 0, 0
     losses = []
+    skips: dict[tuple[str, str], int] = {}
     while step < total:
         progress = False
         for r, imgs in data:
+            lane = r.get("lane", "?")
             try:
-                s = sample(proc, r, imgs)
-            except Exception:
+                s, reason = sample(proc, r, imgs)
+            except Exception as e:  # noqa: BLE001
+                key = (lane, f"exception:{type(e).__name__}")
+                skips[key] = skips.get(key, 0) + 1
                 skipped += 1
                 continue
             if s is None:
+                key = (lane, reason or "unknown")
+                skips[key] = skips.get(key, 0) + 1
                 skipped += 1
                 continue
             progress = True
@@ -203,6 +223,10 @@ def main():
     if args.method == "full":
         proc.save_pretrained(args.out)
     n = min(10, len(losses))
+    if skips:
+        log("[skips] per lane (the gauge run hid 909 multi-turn rows here)")
+        for (lane, reason), count in sorted(skips.items(), key=lambda kv: -kv[1]):
+            log(f"[skips] {lane:24s} {reason:28s} {count}")
     log(f"[done] steps={step} first{losses[:n]} last{losses[-n:]} "
         f"mean_first={sum(losses[:n])/n:.4f} mean_last={sum(losses[-n:])/n:.4f} "
         f"peak={torch.cuda.max_memory_allocated()/2**30:.1f}GiB out={args.out}")

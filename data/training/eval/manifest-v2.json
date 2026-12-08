@@ -1521,7 +1521,7 @@
  "uncertainty_items": {
   "count": 60,
   "path": "data/training/eval/uncertainty-v2.jsonl",
-  "sha256": "d3738c6c258fd5735646985f1403c95c571322768e8b1809ef6309c1fb5c8eb2",
+  "sha256": "851de97cfd6361a2e84e417948c2258f27cfc092725965db0a86e459da5e42a7",
   "by_family": {
    "below_band": 15,
    "no_data": 15,

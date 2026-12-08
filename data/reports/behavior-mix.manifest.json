@@ -2,8 +2,8 @@
   "inputs": {
     "conversations": {
       "path": "data/training/conversations/train.jsonl",
-      "rows": 6498,
-      "sha256": "ee7bb98b2c1ed75c46ef90477ac6aa5b5b96cc58e5b0d7c8bfb29eebd3a8d5e0"
+      "rows": 7090,
+      "sha256": "4f14baf5f606a97c63d865b73cf350629e732384057c7a609e072331926c528a"
     },
     "holdout": {
       "path": "data/training/knowledge/holdout.jsonl",
@@ -24,13 +24,13 @@
   "outputs": {
     "train": {
       "path": "data/training/behavior/train.jsonl",
-      "rows": 7870,
-      "sha256": "0cd805f0b88d829e59d101cfff490ca2759d37dedae6c11be30bcebd2e76f114"
+      "rows": 8462,
+      "sha256": "21c04a4d8a4230659ff9f5fe6a2289d6e5eaad15ee7f9ffc3af3df4bc0cbcce9"
     },
     "val": {
       "path": "data/training/behavior/val.jsonl",
-      "rows": 1029,
-      "sha256": "4ab5e8b8f5089e1e9551f14bd08cc7ed287b75ec6ff25dc26832a89c817037a0"
+      "rows": 1075,
+      "sha256": "b24278f19a6eb97d658bdcf6f3033f0e9e15ae12f2b1de721403486af9b41a70"
     }
   },
   "seed": 20261203,

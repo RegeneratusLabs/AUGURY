@@ -1,20 +1,20 @@
 {
  "counts": {
   "A_read": 3725,
-  "B_confirm": 298,
-  "D_bad_photo": 298,
+  "B_confirm": 596,
+  "D_bad_photo": 596,
   "E_followup": 745,
   "I_context_refusal": 596,
-  "F_second_species": 446,
+  "F_second_species": 441,
   "H_text_only": 596,
-  "C_no_data": 364,
+  "C_no_data": 424,
   "C_not_in_library": 105
  },
- "train": 6498,
- "val": 675,
+ "train": 7090,
+ "val": 734,
  "train_species": 135,
  "val_species": 15,
- "excluded_species": 38,
- "assistant_turns": 9556,
+ "excluded_species": 53,
+ "assistant_turns": 10202,
  "seed": 20261202
 }

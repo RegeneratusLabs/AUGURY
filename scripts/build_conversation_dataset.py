@@ -251,6 +251,22 @@ def main() -> int:
     manifest = json.loads(MANIFEST.read_text())
     excluded = {e["key"].casefold() for e in manifest["training_exclusions"]["species"]}
 
+    # Species named in the frozen uncertainty items are eval items, not training
+    # data. Without this the empty-facts lane trains on the exact species the G4
+    # contract asks about (decon measured 0.933 Jaccard).
+    eval_no_data = set()
+    ui = manifest.get("uncertainty_items") or {}
+    upath = ui.get("path")
+    if upath and (ROOT / upath).is_file():
+        for line in (ROOT / upath).read_text().splitlines():
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            m = re.search(r"Matched:\s*([^\n]+)", item.get("prompt") or "")
+            if m:
+                eval_no_data.add(m.group(1).strip().casefold())
+    excluded |= eval_no_data
+
     species = sorted(d.name for d in GALLERY.iterdir()
                      if d.is_dir() and list(d.glob("*.jpg")))
     pool = [s for s in species if s.casefold() not in excluded]
@@ -309,7 +325,7 @@ def main() -> int:
         others = rng.sample([s for s in all_train if s != sp], 2)
         cands = [common] + [common_of(db, o) for o in others]
         rng.shuffle(cands)
-        for p in (imgs[2:4] or imgs[:1]):
+        for p in (imgs[2:6] or imgs[:1]):
             add(sp, conv([msg("system", SYSTEM),
                           msg("user", f"<image>\nCandidates (none above the confidence "
                                       f"threshold): {cands[0]}, {cands[1]}, {cands[2]}.\n\n"
@@ -318,7 +334,7 @@ def main() -> int:
                              a=cands[0], b=cands[1], c=cands[2]))], img(p)), "B_confirm")
 
         # D: photo quality flagged
-        for p in (imgs[4:6] or imgs[:1]):
+        for p in (imgs[6:10] or imgs[:1]):
             add(sp, conv([msg("system", SYSTEM),
                           msg("user", f"<image>\nPhoto check: too distant or too blurred "
                                       f"for a confident match.\n\n{rng.choice(USER_PHOTO)}"),
@@ -388,7 +404,8 @@ def main() -> int:
     soil_artefact = re.compile(
         r"\b(clay|loam|silt|association|series|dead|excess|heavy)\b", re.I)
     no_data_names = [n for n in sorted(db._species)
-                     if real.match(n) and not soil_artefact.search(n)
+                     if n.casefold() not in excluded
+                     and real.match(n) and not soil_artefact.search(n)
                      and not indicators_for(db, n)[0]][:40]
     for name in no_data_names:
         for q in USER_TEXT[:3]:
@@ -397,6 +414,34 @@ def main() -> int:
                                       msg("user", q.format(name=name)),
                                       msg("assistant", body.format(name=name))],
                                      None), "C_no_data")
+    # Empty-facts rows in the image shape the runtime produces. 15 no-data
+    # species x 2 questions x 2 answer bodies; the photo is a training image
+    # (the match is what matters, and the tower is decorative by contract).
+    EMPTY_FACTS = {
+        "urochloa mosambicensis": "Urochloa mosambicensis",
+        "astrebia spp": "Astrebla spp.",
+        "wahlenbergia spp": "Wahlenbergia spp.",
+        "rhynchosinapi cheiranthos": "Rhynchosinapis cheiranthos",
+        "tripleurosper perforatum": "Tripleurospermum perforatum",
+    }
+    empty_species = [(k, v) for k, v in EMPTY_FACTS.items()
+                     if k not in excluded and not indicators_for(db, k)[0]]
+    assert empty_species, "no non-eval no-data species left for the empty-facts lane"
+    for key, display in empty_species:
+        for k in range(3):
+            host = rng.choice(all_train)
+            host_imgs = sorted((GALLERY / host).glob("*.jpg"))
+            if not host_imgs:
+                continue
+            p = host_imgs[k % len(host_imgs)]
+            for q in USER_PHOTO[:2]:
+                for body in NO_DATA_VARIANTS[:2]:
+                    add("__none__", conv([
+                        msg("system", SYSTEM),
+                        msg("user", f"<image>\nMatched: {display}\nFacts for {display}:\n\n{q}"),
+                        msg("assistant", body.format(name=display)),
+                    ], img(p)), "C_no_data")
+
     for ctx in NO_MATCH_CONTEXTS:
         for q in USER_PHOTO + ["What is this?", "Can you identify it?"]:
             for body in NOT_IN_LIBRARY_VARIANTS:

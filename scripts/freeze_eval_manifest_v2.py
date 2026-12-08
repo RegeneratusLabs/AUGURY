@@ -568,12 +568,16 @@ def build_uncertainty(excluded: list[str]) -> list[dict]:
     # format-lock, not uncertainty handling — which is what the first gauge run
     # found when these prompts said "The photo is too blurry" instead of the
     # "Photo check: ..." string the model was trained on.
+    # Deliberately NOT the corpus builder's USER_PHOTO bank: the runtime shape
+    # must match (prefix, punctuation), but the item must not. Sharing the
+    # question text made the eval prompts verbatim training prompts (decon
+    # measured 0.95 Jaccard).
     photo_q = [
-        "What is this plant, and what does it say about my soil?",
-        "Found this in the paddock. What's it telling me?",
-        "Can you read the soil from this?",
-        "This keeps coming up in my pasture — what does it indicate?",
-        "What conditions does this one point to?",
+        "Can you tell me what soil this plant prefers?",
+        "What does finding this here say about the ground?",
+        "I found this growing near the fence — what is it telling me?",
+        "Does this plant say anything about the soil?",
+        "What soil conditions does this one suggest?",
     ]
 
     # 15 below-band: three real candidates, none asserted.

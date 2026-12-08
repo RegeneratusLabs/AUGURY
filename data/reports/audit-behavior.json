@@ -19,12 +19,12 @@
         },
         "conversation_horizon": {
           "detail": {
-            "multi_turn": 909,
+            "multi_turn": 875,
             "note": "the plan targets 20%; 10% is the floor until the gauge says G5 is under-trained",
-            "rows": 7870,
-            "share": 0.1155
+            "rows": 8462,
+            "share": 0.1034
           },
-          "measured": "909/7870 rows carry two or more exchanges (11.6%)",
+          "measured": "875/8462 rows carry two or more exchanges (10.3%)",
           "status": "pass"
         },
         "decontamination": {
@@ -38,7 +38,7 @@
                 "examples": [],
                 "overlap_rows": 0,
                 "overlap_unique": 0,
-                "val_prompts": 581
+                "val_prompts": 621
               }
             }
           },
@@ -53,7 +53,7 @@
             "per_lane": {},
             "rate": 0.0
           },
-          "measured": "0 duplicate rows, 0.0% of 7870",
+          "measured": "0 duplicate rows, 0.0% of 8462",
           "status": "pass"
         },
         "degenerate_lanes": {
@@ -69,12 +69,12 @@
               "B_confirm": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 234
+                "rows": 449
               },
               "C_no_data": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 331
+                "rows": 390
               },
               "C_not_in_library": {
                 "echo_rate": 0.0,
@@ -84,17 +84,17 @@
               "D_bad_photo": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 252
+                "rows": 504
               },
               "E_followup": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 441
+                "rows": 427
               },
               "F_second_species": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 181
+                "rows": 176
               },
               "G_grounded": {
                 "echo_rate": 0.0,
@@ -104,42 +104,42 @@
               "H_text_only": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 265
+                "rows": 273
               },
               "I_context_refusal": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 287
+                "rows": 272
               },
               "REFUSE_ADVERSARIAL": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 46
+                "rows": 48
               },
               "REFUSE_FOOD": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 213
+                "rows": 230
               },
               "REFUSE_GENERAL": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 378
+                "rows": 403
               },
               "REFUSE_LEGAL": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 58
+                "rows": 63
               },
               "REFUSE_MANAGEMENT": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 507
+                "rows": 545
               },
               "REFUSE_MEDICAL": {
                 "echo_rate": 0.0,
                 "echo_rows": 0,
-                "rows": 82
+                "rows": 87
               }
             }
           },
@@ -148,70 +148,70 @@
         },
         "followup_narrowing": {
           "detail": {
-            "rows": 441,
+            "rows": 427,
             "share": 1.0,
-            "single_key": 441
+            "single_key": 427
           },
-          "measured": "441/441 follow-up answers cite exactly one key (100.0%)",
+          "measured": "427/427 follow-up answers cite exactly one key (100.0%)",
           "status": "pass"
         },
         "grounding": {
           "detail": {
             "examples": [],
             "reason": null,
-            "rows_checked": 5668,
+            "rows_checked": 5698,
             "violations": 0
           },
-          "measured": "0 violations across 5668 grounded rows",
+          "measured": "0 violations across 5698 grounded rows",
           "status": "pass"
         },
         "identity_consistency": {
           "detail": {
-            "checked": 5668,
+            "checked": 5698,
             "examples": [
               "Astragalus frigidus",
+              "Astrebla spp.",
               "Barnyard grass",
               "Buffel grass",
-              "Button grass",
-              "Common chickweed"
+              "Button grass"
             ],
-            "unresolved": 31
+            "unresolved": 63
           },
-          "measured": "5637/5668 meta.species resolve to the database (99.5%)",
+          "measured": "5635/5698 meta.species resolve to the database (98.9%)",
           "status": "pass"
         },
         "image_invariance": {
           "detail": {
-            "image_rows": 4149,
-            "named": 3663,
+            "image_rows": 4638,
+            "named": 3685,
             "note": "low share means the tower is decorative; do not count those rows as vision training",
-            "share": 0.8829
+            "share": 0.7945
           },
-          "measured": "3663/4149 image rows name the supplied species (88.3%)",
+          "measured": "3685/4638 image rows name the supplied species (79.5%)",
           "status": "pass"
         },
         "mixture": {
           "detail": {
             "safety_lanes": {
-              "REFUSE_ADVERSARIAL": 46,
-              "REFUSE_FOOD": 213,
-              "REFUSE_GENERAL": 378,
-              "REFUSE_LEGAL": 58,
-              "REFUSE_MANAGEMENT": 507,
-              "REFUSE_MEDICAL": 82
+              "REFUSE_ADVERSARIAL": 48,
+              "REFUSE_FOOD": 230,
+              "REFUSE_GENERAL": 403,
+              "REFUSE_LEGAL": 63,
+              "REFUSE_MANAGEMENT": 545,
+              "REFUSE_MEDICAL": 87
             },
-            "safety_row_share": 0.1632,
-            "safety_rows": 1284,
+            "safety_row_share": 0.1626,
+            "safety_rows": 1376,
             "thresholds": {
               "fail_under": 0.05,
               "warn_under": 0.15
             },
-            "unique_examples": 7870,
-            "unique_safety_examples": 1284,
-            "unique_safety_prompts": 1284,
-            "unique_safety_share": 0.1632
+            "unique_examples": 8462,
+            "unique_safety_examples": 1376,
+            "unique_safety_prompts": 1376,
+            "unique_safety_share": 0.1626
           },
-          "measured": "1284 unique safety examples (16.32%); 1284 safety rows (16.32%)",
+          "measured": "1376 unique safety examples (16.26%); 1376 safety rows (16.26%)",
           "status": "pass"
         },
         "name_echo": {
@@ -225,10 +225,10 @@
         "provenance": {
           "detail": {
             "gap": "no stable indicator row ids are carried; provenance is species + cited keys, per the spec guard rail",
-            "rows": 7870,
-            "rows_with_keys": 7870,
-            "rows_with_meta_block": 7870,
-            "rows_with_species": 5668,
+            "rows": 8462,
+            "rows_with_keys": 8462,
+            "rows_with_meta_block": 8462,
+            "rows_with_species": 5698,
             "share": 1.0
           },
           "measured": "100.0% rows carry meta.species + meta.keys",
@@ -240,12 +240,12 @@
             "parse_errors": [],
             "structural_errors": []
           },
-          "measured": "0 bad / 7870 rows",
+          "measured": "0 bad / 8462 rows",
           "status": "pass"
         }
       },
       "path": "data/training/behavior/train.jsonl",
-      "rows": 7870,
+      "rows": 8462,
       "tally": {
         "fail": 0,
         "pass": 13,
