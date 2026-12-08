@@ -66,14 +66,17 @@ def make_row(prompt: str, answer: str, lane: str = "A_read",
 
 
 def grounded_row(i: int) -> dict:
-    species = f"test species {i}"
-    prompt = (f"<image>\nMatched: Test plant {i} ({species}) — high confidence.\n"
-              f"Facts for {species}:\n- General indicators: Low nitrogen, acidic soils.\n"
-              f"\nWhat does this tell me about the soil?")
-    answer = (f"Test plant {i} ({species}). For general indicators: Low nitrogen, "
-              f"acidic soils [General indicators].")
-    return make_row(prompt, answer, lane="A_read",
-                    images=[f"data/vision/images/{species}/photo_{i}.jpg"],
+    # Real database species and no numbers in the answer: identity_consistency
+    # requires meta.species to resolve, and grounding forbids a number the facts
+    # block does not contain. Rows stay unique through the image path.
+    species = ("Acacia nilotica", "Cirsium vulgare", "Rumex crispus")[i % 3]
+    prompt = (f"<image>\nMatched: {species} — high confidence.\n"
+              f"Facts for {species}:\n- General indicators: Low nitrogen, acidic soils.\n\n"
+              f"Read this?")
+    answer = (f"{species}. For general indicators: Low nitrogen, acidic soils "
+              f"[General indicators].")
+    return make_row(prompt, answer,
+                    images=[f"data/vision/images/acacia nilotica/photo_{i}.jpg"],
                     meta={"species": species, "keys": ["General indicators"]})
 
 

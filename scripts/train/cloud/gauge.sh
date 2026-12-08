@@ -45,6 +45,14 @@ PY
 log "gate"
 bash scripts/qa/gate.sh data/training/behavior/train.jsonl
 
+# ── 2b. python deps the model needs ─────────────────────────────────────────
+if ! python3 -c "import torch, transformers, peft, PIL" >/dev/null 2>&1; then
+  log "installing torch/transformers/peft (the image may already have torch)"
+  python3 -m pip install -q "torch" "transformers>=5.18" "peft" "accelerate" "pillow"
+fi
+python3 -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+python3 -c "import transformers; print('transformers', transformers.__version__)"
+
 # ── 3. base model ───────────────────────────────────────────────────────────
 if [[ ! -f models/base/config.json ]]; then
   log "downloading $BASE_MODEL"

@@ -338,6 +338,10 @@ def check_followup_narrowing(rows: list[dict]) -> dict:
 
 def check_conversation_horizon(rows: list[dict]) -> dict:
     """How much of the corpus is genuinely multi-turn (>= 2 exchanges)."""
+    convo_lanes = {"E_followup", "I_context_refusal", "F_second_species"}
+    if not any(lane(r) in convo_lanes for r in rows):
+        return {"status": "skipped",
+                "measured": "no conversation lanes in this corpus", "detail": {}}
     multi = [r for r in rows if len(messages(r)) >= 5]
     share = len(multi) / len(rows) if rows else 0.0
     st = ("pass" if share >= 0.10 else
@@ -379,7 +383,10 @@ def check_identity_consistency(rows: list[dict]) -> dict:
         checked += 1
         if sp.strip().casefold() not in known:
             missing.append(sp.strip())
-    share = (checked - len(missing)) / checked if checked else 1.0
+    if not checked:
+        return {"status": "skipped",
+                "measured": "no row carries meta.species", "detail": {}}
+    share = (checked - len(missing)) / checked
     return {
         "status": "pass" if share >= 0.95 else "fail",
         "measured": (f"{checked - len(missing)}/{checked} meta.species resolve "
