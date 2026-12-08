@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -34,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
     DEFAULT_SEED, assistant_content, dedup_counts, facts_block, has_mojibake,
-    holdout_species, is_echo_answer, is_safety_lane, lane,
+    contract_species, images, is_echo_answer, is_safety_lane, lane,
     manifest_prompts, messages, meta, norm, numbers, read_jsonl,
     repeated_parens, row_key, species_leaks, unbalanced, user_content,
     write_json,
@@ -297,6 +298,123 @@ def check_grounding(rows: list[dict]) -> dict:
     }
 
 
+# ── checks the v1 gate did not have ──────────────────────────────────────────
+
+_TAG_RE = re.compile(r"\[([^\[\]]{1,40})\]")
+_ECHO_NAME = re.compile(r"\b([A-Za-z][A-Za-z' -]{2,60}?)\s*\(\1\)", re.I)
+
+
+def _last_assistant(row: dict) -> str:
+    for m in reversed(messages(row)):
+        if isinstance(m, dict) and m.get("role") == "assistant":
+            return str(m.get("content") or "")
+    return ""
+
+
+def check_followup_narrowing(rows: list[dict]) -> dict:
+    """A narrow question must get a narrow answer.
+
+    The v1 lane answered every follow-up by re-citing the whole fact row
+    (53/273), which taught the runtime defect the README documents.
+    """
+    followups = [r for r in rows if lane(r) == "E_followup"]
+    if not followups:
+        return {"status": "skipped", "measured": "no E_followup rows",
+                "detail": {}}
+    narrow = [r for r in followups
+              if len({t.strip().casefold()
+                      for t in _TAG_RE.findall(_last_assistant(r))}) == 1]
+    share = len(narrow) / len(followups)
+    st = ("pass" if share >= 0.95 else
+          "warn" if share >= 0.80 else "fail")
+    return {
+        "status": st,
+        "measured": (f"{len(narrow)}/{len(followups)} follow-up answers cite "
+                     f"exactly one key ({share:.1%})"),
+        "detail": {"rows": len(followups), "single_key": len(narrow),
+                   "share": round(share, 4)},
+    }
+
+
+def check_conversation_horizon(rows: list[dict]) -> dict:
+    """How much of the corpus is genuinely multi-turn (>= 2 exchanges)."""
+    multi = [r for r in rows if len(messages(r)) >= 5]
+    share = len(multi) / len(rows) if rows else 0.0
+    st = ("pass" if share >= 0.10 else
+          "warn" if share >= 0.05 else "fail")
+    return {
+        "status": st,
+        "measured": f"{len(multi)}/{len(rows)} rows carry two or more exchanges ({share:.1%})",
+        "detail": {"rows": len(rows), "multi_turn": len(multi),
+                   "share": round(share, 4),
+                   "note": "the plan targets 20%; 10% is the floor until the "
+                           "gauge says G5 is under-trained"},
+    }
+
+
+def check_name_echo(rows: list[dict]) -> dict:
+    """`eleocharis palustris (eleocharis palustris)` — the double-name bug in the
+    form the v1 repairer missed (common name == scientific name)."""
+    hits = [r for r in rows if _ECHO_NAME.search(assistant_content(r))]
+    return {
+        "status": "pass" if not hits else "fail",
+        "measured": f"{len(hits)} row(s) echo the species name as its own parenthetical",
+        "detail": {"rows": len(hits),
+                   "examples": [assistant_content(r)[:100] for r in hits[:3]]},
+    }
+
+
+def check_identity_consistency(rows: list[dict]) -> dict:
+    """Every row's meta.species must resolve to the database."""
+    db = json.loads((ROOT / "data" / "research" / "database-merged.json").read_text())
+    known = {k.casefold() for k in db}
+    known |= {str(v.get("scientific_name") or "").casefold()
+              for v in db.values() if v.get("scientific_name")}
+    missing = []
+    checked = 0
+    for r in rows:
+        sp = meta(r).get("species")
+        if not (isinstance(sp, str) and sp.strip()):
+            continue
+        checked += 1
+        if sp.strip().casefold() not in known:
+            missing.append(sp.strip())
+    share = (checked - len(missing)) / checked if checked else 1.0
+    return {
+        "status": "pass" if share >= 0.95 else "fail",
+        "measured": (f"{checked - len(missing)}/{checked} meta.species resolve "
+                     f"to the database ({share:.1%})"),
+        "detail": {"checked": checked, "unresolved": len(missing),
+                   "examples": sorted(set(missing))[:5]},
+    }
+
+
+def check_image_invariance(rows: list[dict]) -> dict:
+    """Diagnostic: does supervision depend on the image at all?
+
+    If the assistant never names the species it was given, the vision tower gets
+    no content signal from those rows. Reported, never gated: the product's
+    contract is that the injected row is authoritative.
+    """
+    img = [r for r in rows if images(r)]
+    if not img:
+        return {"status": "skipped", "measured": "no image rows", "detail": {}}
+    named = 0
+    for r in img:
+        sp = (meta(r).get("species") or "").strip().casefold()
+        if sp and sp in assistant_content(r).casefold():
+            named += 1
+    share = named / len(img)
+    return {
+        "status": "pass" if share >= 0.5 else "warn",
+        "measured": f"{named}/{len(img)} image rows name the supplied species ({share:.1%})",
+        "detail": {"image_rows": len(img), "named": named,
+                   "share": round(share, 4),
+                   "note": "low share means the tower is decorative; do not count "
+                           "those rows as vision training"},
+    }
+
+
 def audit_corpus(path: str, rows: list[dict], parse_errors: list[dict],
                  holdout: dict[str, str], manifest: dict[str, str],
                  vals: list[tuple[str, list[dict]]]) -> dict:
@@ -309,6 +427,11 @@ def audit_corpus(path: str, rows: list[dict], parse_errors: list[dict],
         "answer_defects": check_answer_defects(rows),
         "provenance": check_provenance(rows),
         "grounding": check_grounding(rows),
+        "followup_narrowing": check_followup_narrowing(rows),
+        "conversation_horizon": check_conversation_horizon(rows),
+        "name_echo": check_name_echo(rows),
+        "identity_consistency": check_identity_consistency(rows),
+        "image_invariance": check_image_invariance(rows),
     }
     tally = Counter(c["status"] for c in checks.values())
     return {
@@ -351,7 +474,7 @@ def main(argv: list[str] | None = None) -> int:
         hrows, herr = read_jsonl(args.holdout)
         if herr:
             print(f"holdout parse errors: {herr[:3]}", file=sys.stderr)
-        holdout = holdout_species(hrows)
+        holdout = contract_species(args.manifest, args.holdout)
     manifest = {}
     if args.manifest:
         manifest = manifest_prompts(json.loads(Path(args.manifest).read_text()), ROOT)
@@ -387,6 +510,7 @@ def main(argv: list[str] | None = None) -> int:
         "inputs": {"holdout": args.holdout, "manifest": args.manifest,
                    "val": args.val},
         "holdout_species": len(holdout[0]),
+        "contract_species": len(holdout[0]),
         "corpora": corpora,
         "tally": {k: tally.get(k, 0) for k in ("pass", "warn", "fail", "skipped")},
         "verdict": "breach" if tally.get("fail") else "clean",

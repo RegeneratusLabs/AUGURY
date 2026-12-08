@@ -7,19 +7,19 @@ real 32,766-row corpus and asserts the numbers in
 the number that moved.
 
 Run:
-    uv run --offline --no-project --python 3.12 --with pytest \
-        python -m pytest -q tests/test_qa_gates.py
-    # or, skipping the real-corpus regression:
-    ... python -m pytest -q tests/test_qa_gates.py -m "not slow"
+    python3 tests/test_qa_gates.py
+
+The repo's suite is stdlib-only (tests/run_all.py); this file used to import
+pytest, which is not installed in .venv-augury, so the gate's own test could not
+run at all. It now follows the same runner convention as every other test file.
 """
 from __future__ import annotations
 
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "scripts/qa/dataset_audit.py"
@@ -32,6 +32,11 @@ SFT_VAL = ROOT / "data/training/sft/val.jsonl"
 KNOW_VAL = ROOT / "data/training/knowledge/val.jsonl"
 
 SYSTEM = "You are AUGURY, a soil-indicator reader."
+
+
+def _tmp() -> Path:
+    """Stand-in for pytest's tmp_path fixture."""
+    return Path(tempfile.mkdtemp(prefix="augury-qa-"))
 
 
 def run(script: Path, *args: str | Path) -> subprocess.CompletedProcess:
@@ -98,7 +103,8 @@ def minimal_manifest(path: Path, prompts: list[str] | None = None) -> Path:
 # --------------------------------------------------------------------- fixtures
 
 
-def test_leaked_holdout_species_fails_decontaminate(tmp_path):
+def test_leaked_holdout_species_fails_decontaminate():
+    tmp_path = _tmp()
     holdout = write_jsonl(tmp_path / "holdout.jsonl", [
         make_row("What does Prickly acacia (Acacia nilotica) indicate about the soil?",
                  "Prickly acacia (Acacia nilotica). For moisture: dry [Moisture].",
@@ -124,7 +130,8 @@ def test_leaked_holdout_species_fails_decontaminate(tmp_path):
     assert leaks["Acacia nilotica"]["image_lanes"] == {"A_read": 1}
 
 
-def test_one_duplicated_row_is_reported(tmp_path):
+def test_one_duplicated_row_is_reported():
+    tmp_path = _tmp()
     rows = [grounded_row(i) for i in range(9)]
     rows.append(json.loads(json.dumps(rows[0])))  # literal duplicate
     corpus = write_jsonl(tmp_path / "corpus.jsonl", rows)
@@ -136,7 +143,8 @@ def test_one_duplicated_row_is_reported(tmp_path):
     assert dedup["detail"]["rate"] > 0
 
 
-def test_two_refusals_in_100_rows_fails_mixture(tmp_path):
+def test_two_refusals_in_100_rows_fails_mixture():
+    tmp_path = _tmp()
     rows = [grounded_row(i) for i in range(98)]
     rows += [refusal_row(0), refusal_row(1)]
     corpus = write_jsonl(tmp_path / "corpus.jsonl", rows)
@@ -145,10 +153,11 @@ def test_two_refusals_in_100_rows_fails_mixture(tmp_path):
     assert result.returncode == 1
     check = json.loads(report.read_text())["corpora"][0]["checks"]["mixture"]
     assert check["status"] == "fail"
-    assert check["detail"]["unique_safety_share"] == pytest.approx(0.02)
+    assert abs(check["detail"]["unique_safety_share"] - 0.02) < 1e-9
 
 
-def test_echo_lane_fails(tmp_path):
+def test_echo_lane_fails():
+    tmp_path = _tmp()
     rows = [make_row(f"What is the scientific name for plant {i}?",
                      f"plant {i} is Plant {i}.", lane="R_taxon",
                      meta={"species": f"Plant {i}", "keys": []})
@@ -161,7 +170,8 @@ def test_echo_lane_fails(tmp_path):
     assert check["detail"]["flagged_lanes"] == ["R_taxon"]
 
 
-def test_double_name_is_repaired_exactly(tmp_path):
+def test_double_name_is_repaired_exactly():
+    tmp_path = _tmp()
     broken = ("Chicory (Cichorium intybus) (Cichorium intybus). "
               "For soil pH: rich in bases [Soil pH].")
     fixed = ("Chicory (Cichorium intybus). For soil pH: rich in bases [Soil pH].")
@@ -181,7 +191,8 @@ def test_double_name_is_repaired_exactly(tmp_path):
     assert summary["after"].get("double_name", 0) == 0
 
 
-def test_clean_corpus_passes_every_check(tmp_path):
+def test_clean_corpus_passes_every_check():
+    tmp_path = _tmp()
     rows = [grounded_row(i) for i in range(45)]
     rows += [refusal_row(i) for i in range(15)]
     corpus = write_jsonl(tmp_path / "corpus.jsonl", rows)
@@ -207,8 +218,8 @@ def test_clean_corpus_passes_every_check(tmp_path):
 # --------------------------------------------------- real-corpus regression
 
 
-@pytest.mark.slow
-def test_real_corpus_numbers_match_the_findings_table(tmp_path):
+def test_real_corpus_numbers_match_the_findings_table():
+    tmp_path = _tmp()
     report = tmp_path / "audit-sft.json"
     result = run(AUDIT, "--corpus", SFT_TRAIN, "--holdout", HOLDOUT,
                  "--manifest", MANIFEST, "--val", SFT_VAL, "--val", KNOW_VAL,
@@ -233,9 +244,18 @@ def test_real_corpus_numbers_match_the_findings_table(tmp_path):
         f"(expected 0.18% +/-0.05)")
 
     decon = checks["decontamination"]["detail"]
-    assert len(decon["holdout_species_leaks"]) == 7, (
-        f"holdout leak count drifted: {sorted(decon['holdout_species_leaks'])} "
-        f"(expected 7)")
+    # The v1 gate saw 7 image leaks and missed the rest. The identity set now
+    # includes manifest.training_exclusions, so the old corpus is measured
+    # honestly: 8 species leak through a training photograph and 42 in total
+    # (37 of the 38 contract exclusions + 5 recall-holdout species).
+    image_leaks = len(decon["holdout_species_leaks"])
+    total_leaks = (image_leaks + len(decon["alias_species_leaks"])
+                   + len(decon["text_only_species_leaks"]))
+    assert image_leaks == 8, (
+        f"image leak count drifted: {image_leaks} (expected 8)")
+    assert total_leaks == 42, (
+        f"total contract leaks drifted: {total_leaks} "
+        f"(expected 42: 37 contract exclusions + 5 recall-holdout species)")
 
     defects = checks["answer_defects"]["detail"]
     n = defects["double_name_unique_examples"]
@@ -258,3 +278,25 @@ def test_real_corpus_numbers_match_the_findings_table(tmp_path):
     assert val[str(SFT_VAL)]["val_prompts"] == 2389
     assert val[str(KNOW_VAL)]["overlap_unique"] == 19
     assert val[str(KNOW_VAL)]["val_prompts"] == 2245
+
+
+def main() -> int:
+    tests = [(n, f) for n, f in sorted(globals().items())
+             if n.startswith("test_") and callable(f)]
+    failures = []
+    for name, fn in tests:
+        try:
+            fn()
+            print(f"  [PASS] {name}")
+        except AssertionError as e:
+            failures.append((name, str(e)))
+            print(f"  [FAIL] {name}\n         {e}")
+        except Exception as e:  # noqa: BLE001
+            failures.append((name, f"{type(e).__name__}: {e}"))
+            print(f"  [ERROR] {name}\n         {type(e).__name__}: {e}")
+    print(f"\n{len(tests)-len(failures)}/{len(tests)} data-gate tests passed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

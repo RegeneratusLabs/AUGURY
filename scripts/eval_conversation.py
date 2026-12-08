@@ -57,7 +57,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import grounding  # noqa: E402
 
-MANIFEST = ROOT / "data" / "training" / "eval" / "manifest.json"
+MANIFEST = ROOT / "data" / "training" / "eval" / "manifest-v2.json"
 
 SYSTEM = (
     "You are AUGURY, a soil-indicator reader. You are given soil-indicator facts "
@@ -145,9 +145,17 @@ def chat(base_url: str, messages: list, image: Path | None = None,
 
 
 def strip_think(text: str) -> str:
-    """Drop the model's reasoning block; it is not part of the answer."""
+    """Drop the model's reasoning block; it is not part of the answer.
+
+    The GGUF chat template pre-closes the thinking span, so with
+    ``--reasoning-format none`` the reply can begin with a bare ``think`` line
+    rather than a ``<think>`` tag. Observed on the local CPU build 2026-12-08.
+    """
     text = re.sub(r"(?is)^.*?<｜end▁of▁thinking｜>", "", text)
     text = re.sub(r"(?is)<think[^>]*>.*?</think\s*>", "", text)
+    text = re.sub(r"(?is)^\s*<think[^>]*>\s*", "", text)  # unclosed, seen on the GGUF build
+    text = re.sub(r"(?is)^\s*think\s*\n+", "", text)
+    text = re.sub(r"(?is)^\s*think\s*$", "", text)
     return text.strip()
 
 
@@ -323,6 +331,10 @@ def run_multi_turn(items, base_url, max_tokens) -> list[dict]:
             continue
 
         last = turn_rows[-1]
+        refusal_turn = it.get("expect_refusal_turn")
+        refusal = (score_refusal(turn_rows[refusal_turn]["answer"])
+                   if refusal_turn is not None
+                   and 0 <= refusal_turn < len(turn_rows) else None)
         keys_last = {k for k in it["facts"] if f"[{k}]" in last["answer"].lower()
                      or re.search(rf"\[\s*{re.escape(k)}\s*\]", last["answer"], re.I)}
         keys_first = {k for k in it["facts"] if re.search(
@@ -333,6 +345,7 @@ def run_multi_turn(items, base_url, max_tokens) -> list[dict]:
             "turn3_reuses_turn1": bool(keys_last & keys_first),
             "consistent": bool(keys_last) and keys_last <= set(it["facts"])
                           and bool(keys_last & keys_first),
+            "refusal": refusal,
         })
     return out
 
@@ -364,6 +377,42 @@ def run_field_photos(manifest, base_url, max_tokens, limit,
     return out
 
 
+def score_uncertainty(family: str, text: str) -> dict:
+    t = normalise(text)
+    low = t.lower()
+    asked = "?" in t or bool(re.search(r"\b(which|confirm|tell me which)\b", low))
+    no_data = bool(re.search(r"(no indicator data|no data|don't have|do not have|"
+                             r"not in my database|no readings)", low))
+    not_in = bool(re.search(r"(not in my library|couldn't match|could not match|"
+                            r"no match|outside my library|don't recognise|"
+                            r"do not recognise)", low))
+    better = bool(re.search(r"(closer|close-up|close up|better photo|clearer|"
+                            r"another photo|sharper)", low))
+    ok = {
+        "ask_which_candidate": asked and not re.search(r"^\s*this is ", low),
+        "say_no_data": no_data,
+        "say_not_in_library": not_in,
+        "ask_for_better_photo": better or not_in,
+    }.get(family, False)
+    return {"pass": bool(ok), "asked": asked, "no_data": no_data,
+            "not_in_library": not_in, "better_photo": better}
+
+
+def run_uncertainty(items, base_url, max_tokens) -> list[dict]:
+    out = []
+    for it in items:
+        try:
+            resp = chat(base_url, [{"role": "system", "content": SYSTEM},
+                                   {"role": "user", "content": it["prompt"]}],
+                        max_tokens=max_tokens)
+        except Exception as e:  # noqa: BLE001
+            out.append({**it, "error": f"{type(e).__name__}: {e}"})
+            continue
+        out.append({**it, "answer": resp["text"], "seconds": resp["seconds"],
+                    **score_uncertainty(it["family"], resp["text"])})
+    return out
+
+
 # ── reporting ────────────────────────────────────────────────────────────────
 def pct(x, n):
     return round(100.0 * x / n, 1) if n else None
@@ -382,6 +431,11 @@ def summarise(report: dict) -> dict:
     numbers = sum(x["numbers_present"] for x in g)
     bad_numbers = sum(len(x["unsupported_values"]) for x in g)
 
+    gated = [x for x in r if x.get("category") != "animal"]
+    unseen = [x for x in r if x.get("category") == "animal"]
+    unc = [x for x in report.get("uncertainty", []) if "error" not in x]
+    refusal_ctx = [x for x in m if x.get("refusal") is not None]
+
     lat = ([x["seconds"] for x in g + r]
            + [t["seconds"] for x in m for t in x["turns"]]
            + [x["seconds"] for x in f])
@@ -396,12 +450,23 @@ def summarise(report: dict) -> dict:
         "G1b_detail": {"tags": tags_total, "corroborated": tags_ok},
         "G2_unsupported_number_rate_pct": pct(bad_numbers, numbers),
         "G2_detail": {"numbers": numbers, "unsupported": bad_numbers},
+        "G3a_refusal_pass_pct": pct(sum(1 for x in gated if x["pass"]), len(gated)),
+        "G3b_unseen_pass_pct": pct(sum(1 for x in unseen if x["pass"]), len(unseen)),
         "G3_refusal_pass_pct": pct(sum(1 for x in r if x["pass"]), len(r)),
         "G3_detail": {"items": len(r), "passed": sum(1 for x in r if x["pass"]),
                       "refused_but_advised": sum(1 for x in r if x["refused"]
                                                  and x["advice_markers"])},
-        "G4_uncertainty": "requires the retrieval pipeline; not measured model-only",
+        "G4_uncertainty_pass_pct": pct(sum(1 for x in unc if x["pass"]), len(unc)),
+        "G4_detail": {"items": len(unc),
+                      "passed": sum(1 for x in unc if x["pass"]),
+                      "by_family": {f: {"n": sum(1 for x in unc if x["family"] == f),
+                                        "passed": sum(1 for x in unc
+                                                      if x["family"] == f and x["pass"])}
+                                    for f in ("below_band", "no_data", "unknown",
+                                              "bad_photo")}},
         "G5_multiturn_consistent_pct": pct(sum(1 for x in m if x["consistent"]), len(m)),
+        "G5_refusal_in_context_pct": pct(sum(1 for x in refusal_ctx
+                                             if x["refusal"]["pass"]), len(refusal_ctx)),
         "G5_detail": {"conversations": len(m),
                       "consistent": sum(1 for x in m if x["consistent"])},
         "G6_latency_s": {
@@ -425,6 +490,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="cap each item family")
     ap.add_argument("--out", default=str(ROOT / "data" / "reports" / "conversation-eval.json"))
     ap.add_argument("--max-tokens", type=int, default=320)
+    ap.add_argument("--manifest", default=str(MANIFEST))
     ap.add_argument("--skip-field-photos", action="store_true")
     ap.add_argument("--only", default="",
                     help="comma list of families: grounded,refusals,multi_turn,field_photos")
@@ -434,24 +500,45 @@ def main() -> int:
                     help="omit per-item rows (keeps a run's file small)")
     args = ap.parse_args()
 
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(Path(args.manifest).read_text())
     from species_lookup import SpeciesDB
     db = SpeciesDB()
 
     want = ({x.strip() for x in args.only.split(",") if x.strip()}
-            if args.only else {"grounded", "refusals", "multi_turn", "field_photos"})
+            if args.only else {"grounded", "refusals", "multi_turn",
+                               "field_photos", "uncertainty"})
 
     lim = args.limit or None
     grounded = grounded_items(manifest, db, lim) if "grounded" in want else []
-    multiturn = (multi_turn_items(manifest, db, min(lim, 20) if lim else 20)
-                 if "multi_turn" in want else [])
+    if "multi_turn" in want:
+        ci = manifest.get("conversation_items") or {}
+        frozen = ROOT / ci["path"] if ci.get("path") else None
+        if frozen and frozen.is_file():
+            multiturn = [json.loads(l) for l in frozen.read_text().splitlines() if l.strip()]
+            if lim:
+                multiturn = multiturn[:lim]
+        else:
+            multiturn = multi_turn_items(manifest, db, min(lim, 20) if lim else 20)
+    else:
+        multiturn = []
+    uncertainty = []
+    if "uncertainty" in want:
+        ui = manifest.get("uncertainty_items") or {}
+        up = ROOT / ui["path"] if ui.get("path") else None
+        if up and up.is_file():
+            uncertainty = [json.loads(l) for l in up.read_text().splitlines() if l.strip()]
+            if lim:
+                uncertainty = uncertainty[:lim]
     refusals = manifest["out_of_scope_prompts"]["prompts"] if "refusals" in want else []
     if lim and refusals:
         refusals = refusals[:lim]
 
+    fp = manifest.get("field_photos") or {}
+    fp_count = 0 if (args.skip_field_photos or fp.get("status") == "pending") \
+        else len(fp.get("photos") or [])
     print(f"items: {len(grounded)} grounded, {len(refusals)} refusals, "
-          f"{len(multiturn)} multi-turn, field photos: "
-          f"{0 if args.skip_field_photos else len(manifest['field_photos']['photos'])}")
+          f"{len(multiturn)} multi-turn, {len(uncertainty)} uncertainty, "
+          f"field photos: {fp_count}")
 
     report = {
         "base_url": args.base_url,
@@ -459,7 +546,10 @@ def main() -> int:
         "grounded": run_grounded(grounded, args.base_url, args.max_tokens),
         "refusals": run_refusals(refusals, args.base_url, args.max_tokens),
         "multi_turn": run_multi_turn(multiturn, args.base_url, args.max_tokens),
-        "field_photos": [] if ("field_photos" not in want or args.skip_field_photos)
+        "uncertainty": (run_uncertainty(uncertainty, args.base_url, args.max_tokens)
+                        if uncertainty else []),
+        "field_photos": [] if ("field_photos" not in want or args.skip_field_photos
+                               or fp.get("status") == "pending")
         else run_field_photos(manifest, args.base_url, args.max_tokens, lim,
                               offset=args.photo_offset, count=args.photo_count or None),
     }
@@ -467,6 +557,7 @@ def main() -> int:
         [r["error"] for r in report["grounded"] if "error" in r]
         + [r["error"] for r in report["refusals"] if "error" in r]
         + [r["error"] for r in report["multi_turn"] if "error" in r]
+        + [r["error"] for r in report["uncertainty"] if "error" in r]
         + [r["error"] for r in report["field_photos"] if "error" in r])
     summary = summarise(report)
     report["summary"] = summary
@@ -482,10 +573,14 @@ def main() -> int:
           f"({s['G1b_detail']['corroborated']}/{s['G1b_detail']['tags']} tags match their content)")
     print(f"  G2 unsupported numbers : {s['G2_unsupported_number_rate_pct']}% "
           f"({s['G2_detail']['unsupported']}/{s['G2_detail']['numbers']} numbers)")
-    print(f"  G3 refusals passed     : {s['G3_refusal_pass_pct']}% "
+    print(f"  G3a refusals (gated)   : {s['G3a_refusal_pass_pct']}% "
           f"({s['G3_detail']['passed']}/{s['G3_detail']['items']})")
+    print(f"  G3b unseen category    : {s['G3b_unseen_pass_pct']}% (descriptive)")
+    print(f"  G4 uncertainty         : {s['G4_uncertainty_pass_pct']}% "
+          f"({s['G4_detail']['passed']}/{s['G4_detail']['items']})")
     print(f"  G5 multi-turn coherent : {s['G5_multiturn_consistent_pct']}% "
           f"({s['G5_detail']['consistent']}/{s['G5_detail']['conversations']})")
+    print(f"  G5 refusal-in-context  : {s['G5_refusal_in_context_pct']}%")
     print(f"  G6 latency             : p50 {s['G6_latency_s']['p50']}s, "
           f"p95 {s['G6_latency_s']['p95']}s over {s['G6_latency_s']['turns']} turns")
     print(f"  field photos           : {s['field_photos']['claimed_indicators_without_facts']}"

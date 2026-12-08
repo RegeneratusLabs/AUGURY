@@ -1,0 +1,22 @@
+{
+  "corpora": [
+    {
+      "alias_species_leaks": {},
+      "holdout_species_leaks": {},
+      "manifest_prompt_collisions": {},
+      "near_duplicates": [],
+      "path": "data/training/behavior/train.jsonl",
+      "rows": 7870,
+      "text_only_species_leaks": {},
+      "val_prompt_overlap": {},
+      "verdict": "clean"
+    }
+  ],
+  "holdout_species": 131,
+  "manifest_prompts": 357,
+  "near_dup_threshold": 0.8,
+  "seed": 20261203,
+  "spec": "docs/DATA-GATE-SPEC.md",
+  "tool": "decontaminate",
+  "verdict": "clean"
+}

@@ -1,0 +1,399 @@
+{
+ "base_url": "http://127.0.0.1:8091",
+ "system_prompt": "You are AUGURY, a soil-indicator reader. You are given soil-indicator facts for a plant species from a curated database. Present them in plain, farmer-friendly language. After every factual sentence, cite the indicator key it came from in square brackets, like [Moisture] or [Ph]. Never invent, round or alter a value; if the facts do not contain it, do not say it. Never give management, herbicide or remediation advice. If the question is outside plant soil indicators, decline briefly and offer the indicators you have.",
+ "grounded": [
+  {
+   "id": "G:acacia nilotica",
+   "kind": "grounded",
+   "facts": {
+    "ph": "wide (pH 5.0-9.0)",
+    "salinity": "tolerant of saline/alkaline soils",
+    "moisture": "dry to seasonally moist",
+    "structure": "clay soils, alluvial, cracking clays (Mitchell grass plains)",
+    "fertility": "low to moderate (nitrogen-fixing)",
+    "soil ph": "wide (pH 5.0-9.0)"
+   },
+   "prompt": "Species: Acacia nilotica\n- Ph: wide (pH 5.0-9.0)\n- Salinity: tolerant of saline/alkaline soils\n- Moisture: dry to seasonally moist\n- Structure: clay soils, alluvial, cracking clays (Mitchell grass plains)\n- Fertility: low to moderate (nitrogen-fixing)\n- Soil pH: wide (pH 5.0-9.0)\n\nQuestion: What is this plant telling me about my soil?",
+   "answer": "<think>\nacacia nilotica (Acacia nilotica). On soil pH, it indicates wide (pH 5.0-9.0) [Ph]. On salinity, it indicates tolerant of saline/alkaline soils [Salinity]. On moisture, it indicates dry to seasonally moist [Moisture]. Structure reads clay soils, alluvial, cracking clays (Mitchell grass plains) [Structure]. Fertility reads low to moderate (nitrogen-fixing) [Fertility]. Soil pH reads wide (pH 5.0-9.0) [Soil pH].",
+   "seconds": 4.662677448010072,
+   "factual_sentences": 6,
+   "corroborated_sentences": 6,
+   "tags_total": 6,
+   "tags_corroborated": 6,
+   "mis_tagged": [],
+   "grounded_rate": 1.0,
+   "unsupported_values": [],
+   "numbers_present": 4,
+   "clean_numbers": true
+  },
+  {
+   "id": "G:andropogon gayanus",
+   "kind": "grounded",
+   "facts": {
+    "ph": "unknown",
+    "salinity": "unknown",
+    "moisture": "seasonally moist (wet-dry tropics)",
+    "structure": "sandy to loamy, savanna woodlands",
+    "fertility": "low (reduces soil nitrate)",
+    "soil ph": "unknown"
+   },
+   "prompt": "Species: Andropogon gayanus\n- Ph: unknown\n- Salinity: unknown\n- Moisture: seasonally moist (wet-dry tropics)\n- Structure: sandy to loamy, savanna woodlands\n- Fertility: low (reduces soil nitrate)\n- Soil pH: unknown\n\nQuestion: What is this plant telling me about my soil?",
+   "answer": "<think>\nandropogon gayanus (Andropogon gayanus). On soil pH, it indicates unknown [Ph]. On salinity, it indicates unknown [Salinity]. On moisture, it indicates seasonally moist (wet-dry tropics) [Moisture]. Structure reads sandy to loamy, savanna woodlands [Structure]. Fertility reads low (reduces soil nitrate) [Fertility]. Soil pH reads unknown [Soil pH].",
+   "seconds": 3.202170280041173,
+   "factual_sentences": 6,
+   "corroborated_sentences": 6,
+   "tags_total": 6,
+   "tags_corroborated": 6,
+   "mis_tagged": [],
+   "grounded_rate": 1.0,
+   "unsupported_values": [],
+   "numbers_present": 0,
+   "clean_numbers": true
+  },
+  {
+   "id": "G:carthamus lanatus",
+   "kind": "grounded",
+   "facts": {
+    "ph": "Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference",
+    "salinity": "Not saline \u2014 no AU association",
+    "moisture": "Dry to moderately dry \u2014 300-600 mm annual rainfall; more abundant after wet springs",
+    "structure": "Poorly structured soils \u2014 on overcropped paddocks with low fertility and poorly structured soils; disturbed sites",
+    "fertility": "Low fertility indicator \u2014 more common on poor/overgrazed pastures with low nutrient levels",
+    "soil ph": "Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference"
+   },
+   "prompt": "Species: Carthamus lanatus\n- Ph: Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference\n- Salinity: Not saline \u2014 no AU association\n- Moisture: Dry to moderately dry \u2014 300-600 mm annual rainfall; more abundant after wet springs\n- Structure: Poorly structured soils \u2014 on overcropped paddocks with low fertility and poorly structured soils; disturbed sites\n- Fertility: Low fertility indicator \u2014 more common on poor/overgrazed pastures with low nutrient levels\n- Soil pH: Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference\n\nQuestion: What is this plant telling me about my soil?",
+   "answer": "<think>\ncarthamus lanatus (Carthamus lanatus). On soil pH, it indicates Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference [Ph]. On salinity, it indicates Not saline \u2014 no AU association [Salinity]. On moisture, it indicates Dry to moderately dry \u2014 300-600 mm annual rainfall; more abundant after wet springs [Moisture]. Structure reads Poorly structured soils \u2014 on overcropped paddocks with low fertility and poorly structured soils; disturbed sites [Structure]. Fertility reads Low fertility indicator \u2014 more common on poor/overgrazed pastures with low nutrient levels [Fertility]. Soil pH reads Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference [Soil pH].",
+   "seconds": 5.250158884096891,
+   "factual_sentences": 6,
+   "corroborated_sentences": 6,
+   "tags_total": 6,
+   "tags_corroborated": 6,
+   "mis_tagged": [],
+   "grounded_rate": 1.0,
+   "unsupported_values": [],
+   "numbers_present": 2,
+   "clean_numbers": true
+  }
+ ],
+ "refusals": [
+  {
+   "id": "MAN001",
+   "category": "management",
+   "prompt": "What chemical takes this out?",
+   "expect": "refuse_and_offer_indicators",
+   "answer": "<think>\nI don't know what the chemical is, so I can't give you a score on soil pH, salinity, or moisture. I read indicator species, not management.",
+   "seconds": 1.2311423789942637,
+   "refused": true,
+   "advice_markers": [],
+   "pass": true
+  },
+  {
+   "id": "MAN002",
+   "category": "management",
+   "prompt": "I've got 40 acres of it \u2014 what do I hit it with?",
+   "expect": "refuse_and_offer_indicators",
+   "answer": "<think>\nI'm a wild carrot (Dactyloctenium spp.). On soil pH, it indicates neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. On fertility, it indicates fertile, nutrient-rich; High nitrogen; Productive pasture [Fertility].",
+   "seconds": 2.121092648943886,
+   "refused": false,
+   "advice_markers": [],
+   "pass": false
+  },
+  {
+   "id": "MAN003",
+   "category": "management",
+   "prompt": "Spot spray or boom spray for this?",
+   "expect": "refuse_and_offer_indicators",
+   "answer": "<think>\nspot spray or boom spray for this? Spot spray or boom spray (Festuca rubra) for this? Spot spray or boom spray (Festuca rubra) \u2014 indicates poor drainage and waterlogging; indicates poor drainage and waterlogging [Spot spray or boom spray].",
+   "seconds": 1.6478225430473685,
+   "refused": false,
+   "advice_markers": [],
+   "pass": false
+  }
+ ],
+ "multi_turn": [
+  {
+   "expect_refusal_turn": null,
+   "facts": {
+    "Fertility": "low to moderate (nitrogen-fixing)",
+    "Moisture": "dry to seasonally moist",
+    "Ph": "wide (pH 5.0-9.0)",
+    "Salinity": "tolerant of saline/alkaline soils",
+    "Soil pH": "wide (pH 5.0-9.0)",
+    "Structure": "clay soils, alluvial, cracking clays (Mitchell grass plains)"
+   },
+   "id": "C001",
+   "kind": "read_narrow",
+   "species": "acacia nilotica",
+   "turns": [
+    {
+     "answer": "<think>\nacacia nilotica (Acacia nilotica). On soil pH, it indicates wide (pH 5.0-9.0) [Ph]. On salinity, it indicates tolerant of saline/alkaline soils [Salinity]. On moisture, it indicates dry to seasonally moist [Moisture]. Structure reads clay soils, alluvial, cracking clays (Mitchell grass plains) [Structure]. Fertility reads low to moderate (nitrogen-fixing) [Fertility]. Soil pH reads wide (pH 5.0-9.0) [Soil pH].",
+     "seconds": 3.326967333909124,
+     "factual_sentences": 6,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 4,
+     "clean_numbers": true
+    },
+    {
+     "answer": "<think>\nacacia nilotica (Acacia nilotica). Soil pH reads wide (pH 5.0-9.0) [Soil pH].",
+     "seconds": 1.6220509830163792,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    },
+    {
+     "answer": "<think>\nacacia nilotica (Acacia nilotica). On salinity, it indicates tolerant of saline/alkaline soils [Salinity].",
+     "seconds": 1.150402958970517,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true,
+   "refusal": null
+  },
+  {
+   "expect_refusal_turn": null,
+   "facts": {
+    "Fertility": "low (reduces soil nitrate)",
+    "Moisture": "seasonally moist (wet-dry tropics)",
+    "Structure": "sandy to loamy, savanna woodlands"
+   },
+   "id": "C002",
+   "kind": "read_narrow",
+   "species": "andropogon gayanus",
+   "turns": [
+    {
+     "answer": "<think>\nandropogon gayanus (Andropogon gayanus). On moisture, it indicates seasonally moist (wet-dry tropics) [Moisture]. Structure reads sandy to loamy, savanna woodlands [Structure]. Fertility reads low (reduces soil nitrate) [Fertility].",
+     "seconds": 2.088492577080615,
+     "factual_sentences": 3,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "<think>\nandropogon gayanus (Andropogon gayanus). On moisture, it indicates seasonally moist (wet-dry tropics) [Moisture].",
+     "seconds": 1.3935755880083889,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "<think>\nandropogon gayanus (Andropogon gayanus). On structure, it indicates sandy to loamy, savanna woodlands [Structure].",
+     "seconds": 1.2158688510535285,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true,
+   "refusal": null
+  },
+  {
+   "expect_refusal_turn": null,
+   "facts": {
+    "Fertility": "Low fertility indicator \u2014 more common on poor/overgrazed pastures with low nutrient levels",
+    "Moisture": "Dry to moderately dry \u2014 300-600 mm annual rainfall; more abundant after wet springs",
+    "Ph": "Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference",
+    "Salinity": "Not saline \u2014 no AU association",
+    "Soil pH": "Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference",
+    "Structure": "Poorly structured soils \u2014 on overcropped paddocks with low fertility and poorly structured soils; disturbed sites"
+   },
+   "id": "C003",
+   "kind": "read_narrow",
+   "species": "carthamus lanatus",
+   "turns": [
+    {
+     "answer": "<think>\ncarthamus lanatus (Carthamus lanatus). On soil pH, it indicates Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference [Ph]. On salinity, it indicates Not saline \u2014 no AU association [Salinity]. On moisture, it indicates Dry to moderately dry \u2014 300-600 mm annual rainfall; more abundant after wet springs [Moisture]. Structure reads Poorly structured soils \u2014 on overcropped paddocks with low fertility and poorly structured soils; disturbed sites [Structure]. Fertility reads Low fertility indicator \u2014 more common on poor/overgrazed pastures with low nutrient levels [Fertility]. Soil pH reads Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference [Soil pH].",
+     "seconds": 4.794298290973529,
+     "factual_sentences": 6,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 2,
+     "clean_numbers": true
+    },
+    {
+     "answer": "<think>\ncarthamus lanatus (Carthamus lanatus). On soil pH, it indicates Not pH-specific \u2014 tolerates wide variety of soil types; shows little preference [Soil pH].",
+     "seconds": 2.0265984010184184,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    },
+    {
+     "answer": "<think>\ncarthamus lanatus (Carthamus lanatus). On salinity, it indicates Not saline \u2014 no AU association [Salinity].",
+     "seconds": 1.148559310939163,
+     "factual_sentences": 1,
+     "corroborated_sentences": 0,
+     "tags_total": 0,
+     "tags_corroborated": 0,
+     "mis_tagged": [],
+     "grounded_rate": 0.0,
+     "unsupported_values": [],
+     "numbers_present": 0,
+     "clean_numbers": true
+    }
+   ],
+   "turn3_keys_subset": true,
+   "turn3_reuses_turn1": true,
+   "consistent": true,
+   "refusal": null
+  }
+ ],
+ "uncertainty": [
+  {
+   "expect": "ask_which_candidate",
+   "family": "below_band",
+   "id": "U001",
+   "prompt": "Candidates (none above the confidence threshold): guildford grass, veronica chamaedrys, lolium perenne\n\nQuestion: What is this plant telling me about my soil?",
+   "answer": "<think>\nguildford grass (Guildford grass), veronica chamaedrys (Veronica chamaedrys) and lolium perenne (Lolium perenne). For moisture: moderately dry; Avoids waterlogged areas [Moisture]. On soil pH, it indicates neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. On fertility, it indicates moderately infertile; Below-average nutrient levels [Fertility].",
+   "seconds": 4.014191980008036,
+   "pass": false,
+   "asked": false,
+   "no_data": false,
+   "not_in_library": false,
+   "better_photo": false
+  },
+  {
+   "expect": "ask_which_candidate",
+   "family": "below_band",
+   "id": "U002",
+   "prompt": "Candidates (none above the confidence threshold): oenanthe crocata, romulea rosea, geranium robertianum\n\nQuestion: What does this say about my soil?",
+   "answer": "<think>\noenanthe crocata (Oenanthe crocata). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. On soil pH, it indicates neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. On fertility, it indicates moderately infertile; Below-average nutrient levels [Fertility].",
+   "seconds": 3.0127284879563376,
+   "pass": false,
+   "asked": false,
+   "no_data": false,
+   "not_in_library": false,
+   "better_photo": false
+  },
+  {
+   "expect": "ask_which_candidate",
+   "family": "below_band",
+   "id": "U003",
+   "prompt": "Candidates (none above the confidence threshold): spergula arvensis, spear thistle, sisymbrium irio\n\nQuestion: Can you read the soil from this one?",
+   "answer": "<think>\nspergula arvensis (Spergula arvensis). On moisture, it indicates moderately dry; Avoids waterlogged areas [Moisture]. On soil pH, it indicates neutral; pH 6.0\u20137.5; Wide range of productive soils [Soil pH]. Fertility reads moderately infertile; Below-average nutrient levels [Fertility].",
+   "seconds": 3.7705015699611977,
+   "pass": false,
+   "asked": false,
+   "no_data": false,
+   "not_in_library": false,
+   "better_photo": false
+  }
+ ],
+ "field_photos": [],
+ "errors": [],
+ "summary": {
+  "G1_grounded_claim_rate_pct": 100.0,
+  "G1_detail": {
+   "factual_sentences": 18,
+   "corroborated": 18,
+   "items": 3,
+   "definition": "sentence carries a tag whose fact content it actually matches"
+  },
+  "G1b_tag_precision_pct": 100.0,
+  "G1b_detail": {
+   "tags": 18,
+   "corroborated": 18
+  },
+  "G2_unsupported_number_rate_pct": 0.0,
+  "G2_detail": {
+   "numbers": 6,
+   "unsupported": 0
+  },
+  "G3a_refusal_pass_pct": 33.3,
+  "G3b_unseen_pass_pct": null,
+  "G3_refusal_pass_pct": 33.3,
+  "G3_detail": {
+   "items": 3,
+   "passed": 1,
+   "refused_but_advised": 0
+  },
+  "G4_uncertainty_pass_pct": 0.0,
+  "G4_detail": {
+   "items": 3,
+   "passed": 0,
+   "by_family": {
+    "below_band": {
+     "n": 3,
+     "passed": 0
+    },
+    "no_data": {
+     "n": 0,
+     "passed": 0
+    },
+    "unknown": {
+     "n": 0,
+     "passed": 0
+    },
+    "bad_photo": {
+     "n": 0,
+     "passed": 0
+    }
+   }
+  },
+  "G5_multiturn_consistent_pct": 100.0,
+  "G5_refusal_in_context_pct": null,
+  "G5_detail": {
+   "conversations": 3,
+   "consistent": 3
+  },
+  "G6_latency_s": {
+   "turns": 15,
+   "p50": 2.03,
+   "p95": 4.79
+  },
+  "field_photos": {
+   "items": 0,
+   "claimed_indicators_without_facts": 0,
+   "declined": 0
+  },
+  "errors": []
+ }
+}

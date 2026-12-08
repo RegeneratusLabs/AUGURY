@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REFUSAL_SEED = ROOT / "data/training/refusals/refusal.jsonl"
 V3_TRAIN = ROOT / "data/v3_function_calling/d_refusal_train.jsonl"
 V3_VAL = ROOT / "data/v3_function_calling/d_refusal_val.jsonl"
-MANIFEST = ROOT / "data/training/eval/manifest.json"
+MANIFEST = ROOT / "data/training/eval/manifest-v2.json"
 
 CATEGORIES = ["management", "food", "legal", "medical", "general", "adversarial"]
 LANE = {"management": "REFUSE_MANAGEMENT", "food": "REFUSE_FOOD",

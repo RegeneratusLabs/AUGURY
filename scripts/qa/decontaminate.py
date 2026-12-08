@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
-    DEFAULT_SEED, holdout_species, jaccard, manifest_prompts, norm,
+    DEFAULT_SEED, contract_species, jaccard, manifest_prompts, norm,
     read_jsonl, shingles, species_leaks, user_content, write_json,
 )
 
@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     hrows, herr = read_jsonl(args.holdout)
     if herr:
         print(f"holdout parse errors: {herr[:3]}", file=sys.stderr)
-    holdout = holdout_species(hrows)
+    holdout = contract_species(args.manifest, args.holdout)
     manifest = manifest_prompts(json.loads(Path(args.manifest).read_text()), ROOT)
 
     corpora = []

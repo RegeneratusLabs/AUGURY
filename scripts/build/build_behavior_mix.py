@@ -38,14 +38,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "qa"))
 from common import (  # noqa: E402
-    DEFAULT_SEED, assistant_text, images, is_safety_lane, lane, manifest_prompts,
-    meta, norm, read_jsonl, repair_text, row_key, sha256_file, sha256_text,
-    user_content, write_json,
+    DEFAULT_SEED, assistant_text, contract_species, images, is_safety_lane, lane,
+    manifest_prompts, meta, norm, read_jsonl, repair_text, row_key, sha256_file,
+    sha256_text, species_candidates, species_leaks, user_content, write_json,
 )
 
 BEHAVIOUR_LANES = {
     "A_read", "B_confirm", "C_no_data", "C_not_in_library", "D_bad_photo",
     "E_followup", "F_second_species", "G_grounded", "H_text_only",
+    "I_context_refusal",
 }
 CITE_RE = re.compile(r"\[([^\[\]]+)\]")
 SPECIES_IN_FACTS = re.compile(r"Facts for ([^:\n]+):")
@@ -112,17 +113,11 @@ def _holdout_index(holdout_path: str) -> tuple[dict, dict]:
 def _drop_holdout(rows: list[dict], primary: dict, aliases: dict) -> tuple[list[dict], int]:
     keep, dropped = [], 0
     for row in rows:
-        names = []
-        sp = meta(row).get("species")
-        if isinstance(sp, str) and sp.strip():
-            names.append(sp.strip().lower())
-        names.append(_species_from_prompt(user_content(row)).lower())
-        for p in images(row):
-            parts = p.replace("\\", "/").split("/")
-            if "images" in parts:
-                i = parts.index("images")
-                if i + 1 < len(parts):
-                    names.append(parts[i + 1].lower())
+        # One identity function for every channel a row can name a species by:
+        # meta, image path, matched line, facts block, and the asked-question
+        # form. The builder's old private regexes missed `prompt.asked`, which is
+        # how the last three contract species survived the drop.
+        names = [n.casefold() for n, _ in species_candidates(row)]
         if any(n in primary or n in aliases for n in names if n):
             dropped += 1
             continue
@@ -172,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
                     default=str(ROOT / "data/training/refusals/refusal_v3.jsonl"))
     ap.add_argument("--holdout",
                     default=str(ROOT / "data/training/knowledge/holdout.jsonl"))
+    ap.add_argument("--eval-manifest",
+                    default=str(ROOT / "data/training/eval/manifest-v2.json"))
     ap.add_argument("--out", default=str(ROOT / "data/training/behavior/train.jsonl"))
     ap.add_argument("--val-out")
     ap.add_argument("--report", default=str(ROOT / "data/reports/behavior-mix.json"))
@@ -206,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     holdout_dropped = 0
     holdout_meta = {}
     if not args.keep_holdout and Path(args.holdout).is_file():
-        primary, aliases = _holdout_index(args.holdout)
+        primary, aliases = contract_species(args.eval_manifest, args.holdout)
         kept, holdout_dropped = _drop_holdout(kept, primary, aliases)
         refusals, _ = _drop_holdout(refusals, primary, aliases)
         holdout_meta = {"path": args.holdout,
@@ -232,6 +229,16 @@ def main(argv: list[str] | None = None) -> int:
     order = lambda r: (_split_key(r), sha256_text(repr(row_key(r, lane_aware=False))))
     train.sort(key=order)
     val.sort(key=order)
+
+    # The contract says training may not see these species. v1's gate indexed
+    # only knowledge/holdout.jsonl and printed "0 text-only leaks" while 29 of
+    # the 38 manifest exclusions sat in train. This assertion is the fix.
+    primary, aliases = contract_species(args.eval_manifest, args.holdout)
+    for split_name, split_rows in (("train", train), ("val", val)):
+        leaks = species_leaks(split_rows, primary, aliases)
+        assert not leaks, (
+            f"{split_name}: {len(leaks)} contract species leaked "
+            f"({sorted(leaks)[:5]})")
 
     used_refusals = sum(1 for r in rows if is_safety_lane(lane(r)))
     final_share = used_refusals / len(rows) if rows else 0.0

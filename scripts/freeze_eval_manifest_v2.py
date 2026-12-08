@@ -529,7 +529,7 @@ def build_conversations(excluded: list[str]) -> list[dict]:
         if len(labels) < 2:
             labels = list(facts)[:2]
         block = render_facts(name, facts)
-        read = f"{block}\n\nQuestion: {READ_Q[i % len(READ_Q)]}"
+        read = f"{block}\n\nQuestion: {READ_Q[(i // max(1, len(usable))) % len(READ_Q)]}"
         if i < NARROW_RATIO:
             k1 = labels[0]
             k2 = labels[1] if len(labels) > 1 else labels[0]
@@ -668,10 +668,10 @@ def build() -> dict:
             if (ROOT / "data/vision/canonical_map.json").is_file() else None,
             "local_split.json": sha256_file(ROOT / "data/vision/local_split.json")
             if (ROOT / "data/vision/local_split.json").is_file() else None,
-            "refusal_seeds": sha256_file(TRAIN_REFUSALS[0])
-            if TRAIN_REFUSALS[0].is_file() else None,
-            "refusal_v3": sha256_file(TRAIN_REFUSALS[1])
-            if TRAIN_REFUSALS[1].is_file() else None,
+            # Training refusal files are deliberately NOT hashed here: they are
+            # rebuilt legitimately (collisions dropped), and the contract's
+            # disjointness is asserted by tests/test_eval_manifest_v2.py against
+            # the current files instead of freezing a training input.
         },
     }
 

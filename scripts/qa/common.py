@@ -214,7 +214,15 @@ def repair_text(text: str) -> tuple[str, list[str]]:
             if a.strip().lower() == b.strip().lower() and a.strip():
                 out = out[:s1] + out[e1:s2] + out[e2:]
                 break
-    if out != text:
+    # A name that echoes itself as its own parenthetical: the common name is the
+    # scientific name, so "acer monspessulanum (Acer monspessulanum)" is the same
+    # defect as "(A) (A)" one step further out.
+    echoed = re.sub(r"\b([A-Za-z][A-Za-z' -]{2,60}?)\s*\((\1)\)", r"\1", out,
+                    flags=re.IGNORECASE)
+    if echoed != out:
+        applied.append("name_echo")
+        out = echoed
+    if out != text and "double_name" not in applied:
         applied.append("double_name")
     stripped = _IMAGE_MARKER_RE.sub("", out)
     if stripped != out:
@@ -291,14 +299,43 @@ def holdout_species(holdout_rows: list[dict]) -> tuple[dict[str, str], dict[str,
         if not (isinstance(sp, str) and sp.strip()):
             continue
         canon = sp.strip()
-        primary.setdefault(canon.lower(), canon)
+        primary.setdefault(canon.casefold(), canon)
         text = assistant_content(r)
         m = re.search(r"\(([^()]+)\)", text)
         if m:
-            aliases.setdefault(m.group(1).strip().lower(), canon)
+            aliases.setdefault(m.group(1).strip().casefold(), canon)
         m = re.match(r"^\s*(.+?)\s*\(", text)
         if m:
-            aliases.setdefault(m.group(1).strip().lower(), canon)
+            aliases.setdefault(m.group(1).strip().casefold(), canon)
+    return primary, aliases
+
+
+def contract_species(manifest_path=None, holdout_path=None
+                     ) -> tuple[dict[str, str], dict[str, str]]:
+    """The species the frozen contract forbids in training, as (primary, aliases).
+
+    v1 indexed only ``knowledge/holdout.jsonl`` (95 recall species) and missed
+    ``manifest.training_exclusions`` (38 species). The result was a gate that
+    printed "0 text-only leaks" while 29 of the 38 exclusions sat in train.
+    This function is the single identity set both the builder and the auditor
+    must use, so the two can never disagree again.
+
+    Identity is casefolded and taken from the database key, the holdout's own
+    ``meta.species``, and the display-name aliases its answers reveal.
+    """
+    primary: dict[str, str] = {}
+    aliases: dict[str, str] = {}
+    if holdout_path and Path(holdout_path).is_file():
+        rows, _ = read_jsonl(holdout_path)
+        p, a = holdout_species(rows)
+        primary.update(p)
+        aliases.update(a)
+    if manifest_path and Path(manifest_path).is_file():
+        m = json.loads(Path(manifest_path).read_text())
+        for e in (m.get("training_exclusions") or {}).get("species", []):
+            key = str(e.get("key") or "").strip()
+            if key:
+                primary.setdefault(key.casefold(), key)
     return primary, aliases
 
 
@@ -316,7 +353,7 @@ def species_leaks(rows: list[dict], primary: dict[str, str],
         has_image = bool(images(row))
         found: dict[str, dict] = {}
         for name, channel in species_candidates(row):
-            low = name.strip().lower()
+            low = name.strip().casefold()
             canon = primary.get(low)
             matched_by = "primary"
             if canon is None:
@@ -362,15 +399,19 @@ def manifest_prompts(manifest: dict, root: Path | None = None) -> dict[str, str]
     for c in manifest.get("adversarial_cases", []):
         if isinstance(c, dict) and c.get("prompt"):
             out.setdefault(norm(c["prompt"]), str(c.get("id") or "adversarial"))
-    ci = manifest.get("conversation_items") or {}
-    path = ci.get("path")
-    if path and root is not None:
-        fp = (root / path)
-        if fp.is_file():
-            for row in iter_rows(fp):
-                pr = norm(user_content(row))
-                if pr:
-                    out.setdefault(pr, "conversation")
+    for key, label in (("conversation_items", "conversation"),
+                       ("uncertainty_items", "uncertainty")):
+        ci = manifest.get(key) or {}
+        path = ci.get("path")
+        if path and root is not None:
+            fp = (root / path)
+            if fp.is_file():
+                for row in iter_rows(fp):
+                    prompts = (row.get("turns") or [] if label == "conversation"
+                               else [row.get("prompt")])
+                    for pr in prompts:
+                        if isinstance(pr, str) and pr.strip():
+                            out.setdefault(norm(pr), label)
     return out
 
 

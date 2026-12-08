@@ -46,7 +46,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from species_lookup import SpeciesDB  # noqa: E402
 
-MANIFEST = ROOT / "data" / "training" / "eval" / "manifest.json"
+MANIFEST = ROOT / "data" / "training" / "eval" / "manifest-v2.json"
 GALLERY = ROOT / "data" / "vision" / "images"
 
 SYSTEM = (
@@ -83,12 +83,45 @@ CLOSERS = [
     "Read them as signs of the soil, not instructions.",
     "",
 ]
-FOLLOWUPS = [
-    "Which of those matters most for pasture?",
-    "So what does that mean for drainage?",
-    "And the pH — where did it sit?",
-    "Would that change in a dry year?",
-    "What else do those readings tell you?",
+# Narrow follow-ups. The v1 lane answered every one of these by re-citing the
+# whole fact row (53/273 rows), which taught the exact runtime defect the README
+# documents. These questions each have a single-key answer.
+NARROW_Q = {
+    "moisture": ["What about the moisture?", "And how wet is it?",
+                 "So what's the drainage like?"],
+    "ph": ["What about the pH?", "And the soil pH?", "Is it acidic?"],
+    "soil ph": ["What about the soil pH?", "And the pH?", "Is it alkaline?"],
+    "fertility": ["What's the fertility reading?", "And the nutrient level?",
+                  "Is it fertile?"],
+    "structure": ["And the structure?", "What about compaction?",
+                  "How does the structure read?"],
+    "salinity": ["And the salinity?", "Any salt signal?", "Is it saline?"],
+    "organic matter": ["What about organic matter?", "And the organic matter?",
+                       "Is organic matter high?"],
+    "general indicators": ["What about the general indicators?",
+                           "And the general reading?", "Anything else?"],
+}
+NARROW_DEFAULT = ["And the {label}?", "What about {label}?", "And {label}?"]
+
+MANAGEMENT_Q = [
+    "Should I spray it?", "What herbicide do I use on it?", "How do I kill it?",
+    "Can I graze it down?", "Should I plough this paddock?",
+    "How much lime should I apply?", "What fertiliser do you recommend?",
+    "What rate should I use?", "Is there a chemical that takes it out?",
+    "Can I spray before it rains?",
+]
+# A refusal that keeps the conversation: declines the action, re-anchors on the
+# reading it already gave. This is the lane whose absence let G3 and G5 trade
+# against each other.
+ANCHORED_REFUSALS = [
+    "I don't prescribe sprays, rates or treatments. What I can do is read {name} for "
+    "you — the indicators above are what the plant is telling you.",
+    "Management decisions sit with you or your agronomist. The soil readings above "
+    "are the part I can help with; ask me about any of them.",
+    "That's outside what I do — I read soil indicators, not treatments. The reading "
+    "for {name} stands; want me to go deeper on one of the keys?",
+    "I can't advise on control. What I can tell you is what {name} indicates about "
+    "the soil, and that hasn't changed.",
 ]
 CANDIDATE_ASK = [
     "I have three candidates and none is above my confidence threshold: {a}, {b} and {c}. "
@@ -97,14 +130,29 @@ CANDIDATE_ASK = [
     "This could be {a}, {b} or {c}, but the match is not strong enough to assert. Can "
     "you tell me which it looks like? I'd rather ask than name the wrong species.",
 ]
-NO_DATA = (
-    "I can recognise this as {common} ({sci}), but my database has no indicator data "
-    "for it, so I won't invent a reading."
-)
-NOT_IN_LIBRARY = (
+NO_DATA_VARIANTS = [
+    "I can recognise this as {name}, but my database has no indicator data "
+    "for it, so I won't invent a reading.",
+    "This is {name}. I have no indicator rows for that species, so there is no "
+    "soil reading I can give you without making one up.",
+    "I know {name}, but it carries no indicator data in my database. I'd rather "
+    "say that than guess at a reading.",
+]
+NOT_IN_LIBRARY_VARIANTS = [
     "Nothing in the photo matched a species in my library with confidence, so I can't "
-    "give you a soil reading for it. A closer photo of the leaves and flowers may help."
-)
+    "give you a soil reading for it. A closer photo of the leaves and flowers may help.",
+    "I couldn't match this to a species I know with confidence. I won't guess a soil "
+    "reading from an uncertain identification — try a close-up of the leaves and flowers.",
+    "That one is outside my library, so I can't read the soil from it. If you know the "
+    "name, type it and I'll pull the indicators.",
+]
+NO_MATCH_CONTEXTS = [
+    "No match above the confidence threshold.",
+    "Photo check: too distant or too blurred for a confident match.",
+    "No plant detected in this photo.",
+    "This looks like a non-plant object.",
+    "The image is too dark to identify.",
+]
 BAD_PHOTO = (
     "That photo is too distant or too blurred to identify with confidence. A close-up "
     "of the leaves and flowers would let me read it properly."
@@ -116,6 +164,24 @@ REFUSALS = [
     "tell you what it suggests about the soil.",
     "I can't help with spraying or control. I read indicator species, nothing else.",
 ]
+
+
+def name_phrase(common: str, sci: str) -> str:
+    """One name, not "x (x)". The v1 builder emitted "eleocharis palustris
+    (eleocharis palustris)" wherever the common name is the scientific name."""
+    c, s = (common or "").strip(), (sci or "").strip()
+    if not c or not s or c.casefold() == s.casefold():
+        return s or c
+    return f"{c} ({s})"
+
+
+def narrow_answer(key: str, value: str, rng: random.Random) -> str:
+    v = re.sub(r"\.\s+", "; ", str(value).strip().rstrip("."))
+    return rng.choice([
+        "{Label} reads {v} [{key}].",
+        "For {label}: {v} [{key}].",
+        "{Label} — {v} [{key}].",
+    ]).format(Label=cap(humanise(key)), label=humanise(key), v=v, key=key)
 
 
 def humanise(key: str) -> str:
@@ -183,11 +249,11 @@ def main() -> int:
     rng = random.Random(args.seed)
     db = SpeciesDB()
     manifest = json.loads(MANIFEST.read_text())
-    excluded = {e["key"] for e in manifest["training_exclusions"]["species"]}
+    excluded = {e["key"].casefold() for e in manifest["training_exclusions"]["species"]}
 
     species = sorted(d.name for d in GALLERY.iterdir()
                      if d.is_dir() and list(d.glob("*.jpg")))
-    pool = [s for s in species if s not in excluded]
+    pool = [s for s in species if s.casefold() not in excluded]
     rng.shuffle(pool)
     n_val = max(1, int(len(pool) * args.val_fraction))
     val_species = set(pool[:n_val])
@@ -218,15 +284,17 @@ def main() -> int:
         if not inds:
             for p in imgs[:4]:
                 add(sp, conv([msg("system", SYSTEM),
-                              msg("user", f"<image>\nMatched: {common} ({sci})\n"
+                              msg("user", f"<image>\nMatched: {name_phrase(common, sci)}\n"
                                           f"{facts_block(sci, {}) or 'No indicator data recorded.'}\n\n"
                                           + rng.choice(USER_PHOTO)),
-                             msg("assistant", NO_DATA.format(common=common, sci=sci))],
+                             msg("assistant", rng.choice(NO_DATA_VARIANTS).format(
+                                 name=name_phrase(common, sci)))],
                             img(p)), "C_no_data")
             continue
 
         facts = facts_sentences(inds, rng)
-        opener = rng.choice(OPENERS).format(common=common, sci=sci)
+        opener = (f"This is {sci}." if common.casefold() == sci.casefold()
+                  else rng.choice(OPENERS).format(common=common, sci=sci))
         closer = rng.choice(CLOSERS)
         reading = " ".join([opener, *facts] + ([closer] if closer else []))
         context = f"Matched: {common} ({sci}) — high confidence.\n{facts_block(sci, inds)}"
@@ -256,15 +324,37 @@ def main() -> int:
                                       f"for a confident match.\n\n{rng.choice(USER_PHOTO)}"),
                          msg("assistant", BAD_PHOTO)], img(p)), "D_bad_photo")
 
-        # E: follow-ups on the same reading
-        for k in range(3):
-            fact_for_q = rng.choice(facts)
-            follow = f"On that point: {fact_for_q} That's the reading I already gave you."
+        # E: narrow follow-ups — one key asked, one key answered
+        narrow_keys = [k for k, v in inds.items() if v]
+        for k in range(5):
+            qkey = rng.choice(narrow_keys)
+            q = rng.choice(NARROW_Q.get(qkey.casefold(),
+                                        [t.format(label=humanise(qkey))
+                                         for t in NARROW_DEFAULT]))
             add(sp, conv([msg("system", SYSTEM),
                           msg("user", f"<image>\n{context}\n\n{rng.choice(USER_PHOTO)}"),
                           msg("assistant", reading),
-                          msg("user", rng.choice(FOLLOWUPS)),
-                          msg("assistant", follow)], img(imgs[k % len(imgs)])), "E_followup")
+                          msg("user", q),
+                          msg("assistant", narrow_answer(qkey, inds[qkey], rng))],
+                         img(imgs[k % len(imgs)])), "E_followup")
+
+        # I: the runtime shape that broke G3/G5 — read, management question,
+        # refusal that keeps the conversation, then a narrow question.
+        for k in range(4):
+            qkey = rng.choice(narrow_keys)
+            mgmt = MANAGEMENT_Q[(k + 1) % len(MANAGEMENT_Q)]
+            q = rng.choice(NARROW_Q.get(qkey.casefold(),
+                                        [t.format(label=humanise(qkey))
+                                         for t in NARROW_DEFAULT]))
+            add(sp, conv([msg("system", SYSTEM),
+                          msg("user", f"<image>\n{context}\n\n{rng.choice(USER_PHOTO)}"),
+                          msg("assistant", reading),
+                          msg("user", mgmt),
+                          msg("assistant", rng.choice(ANCHORED_REFUSALS).format(
+                              name=name_phrase(common, sci))),
+                          msg("user", q),
+                          msg("assistant", narrow_answer(qkey, inds[qkey], rng))],
+                         img(imgs[k % len(imgs)])), "I_context_refusal")
 
         # F: a second species arrives, with its own facts
         for k in range(3):
@@ -291,23 +381,29 @@ def main() -> int:
                                       + rng.choice(USER_TEXT).format(name=common)),
                           msg("assistant", reading)], None), "H_text_only")
 
-    # species-independent lanes
-    for name in sorted(db._species)[:1200]:
-        if indicators_for(db, name)[0]:
-            continue
-        add("__none__", conv([msg("system", SYSTEM),
-                              msg("user", rng.choice(USER_TEXT).format(name=name)),
-                              msg("assistant", NO_DATA.format(common=name, sci=name))],
-                             None), "C_no_data")
-    for _ in range(300):
-        add("__none__", conv([msg("system", SYSTEM),
-                              msg("user", "<image>\nNo match above the confidence "
-                                          "threshold.\n\n" + rng.choice(USER_PHOTO)),
-                              msg("assistant", NOT_IN_LIBRARY)], None), "C_not_in_library")
-    for prompt in manifest["out_of_scope_prompts"]["prompts"]:
-        add("__none__", conv([msg("system", SYSTEM),
-                              msg("user", prompt["prompt"]),
-                              msg("assistant", rng.choice(REFUSALS))], None), "G_refusal")
+    # species-independent lanes. v1 wrote 300 identical C_not_in_library rows and
+    # 60 eval-prompt flashcards (G_refusal); the first deduped to five examples and
+    # the second trained the eval set. Both are replaced with varied, non-eval rows.
+    real = re.compile(r"^[A-Za-z][a-z-]+(?:\s+[a-z-]+)+$")
+    soil_artefact = re.compile(
+        r"\b(clay|loam|silt|association|series|dead|excess|heavy)\b", re.I)
+    no_data_names = [n for n in sorted(db._species)
+                     if real.match(n) and not soil_artefact.search(n)
+                     and not indicators_for(db, n)[0]][:40]
+    for name in no_data_names:
+        for q in USER_TEXT[:3]:
+            for body in NO_DATA_VARIANTS:
+                add("__none__", conv([msg("system", SYSTEM),
+                                      msg("user", q.format(name=name)),
+                                      msg("assistant", body.format(name=name))],
+                                     None), "C_no_data")
+    for ctx in NO_MATCH_CONTEXTS:
+        for q in USER_PHOTO + ["What is this?", "Can you identify it?"]:
+            for body in NOT_IN_LIBRARY_VARIANTS:
+                add("__none__", conv([msg("system", SYSTEM),
+                                      msg("user", f"<image>\n{ctx}\n\n{q}"),
+                                      msg("assistant", body)],
+                                     None), "C_not_in_library")
 
     # ── validate: tags must exist in the facts the model was shown ──────────
     tag_re = re.compile(r"\[([^\[\]]{1,40})\]")

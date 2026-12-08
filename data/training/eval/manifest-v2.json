@@ -1511,7 +1511,7 @@
  "conversation_items": {
   "count": 100,
   "path": "data/training/eval/conversations-v2.jsonl",
-  "sha256": "f7cbb862bf96c588b24aec84d223667516bded093389b23ab4918acefce61f0c",
+  "sha256": "2e57445d03d13147f186f1e554fb8713137982245bc3e78e240aafa9f4581bae",
   "split": {
    "read_narrow": 70,
    "read_refuse": 30
@@ -1556,8 +1556,6 @@
  "inputs": {
   "database-merged.json": "4b3301c218e81a7b9b4e171b14651587fb1c634ee53925543e841b02950b67d9",
   "canonical_map.json": "12bc878bacba3ee0d0406db76a8fa00d76de29c866a96b0d37a21506a414c61c",
-  "local_split.json": "b625a834dc5105bda258f0ea10bbb44a9c858a800e5ef2ce4983ccf1c11791ad",
-  "refusal_seeds": "af27e4ba1404685a46d9f9cc7183f8899457e9d9d910659f4ad5b74a8f59729b",
-  "refusal_v3": "ebbdc0a7d6ce89d46291493e9b2f9e934c3562777270ce843f7296722a70582f"
+  "local_split.json": "b625a834dc5105bda258f0ea10bbb44a9c858a800e5ef2ce4983ccf1c11791ad"
  }
 }

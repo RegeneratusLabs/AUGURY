@@ -149,3 +149,7 @@ data/reports/smoke*.json
 .vastai-cache/
 .vastai-state/
 .ssh_known_hosts_instance
+
+# local build artefacts
+dist/
+.pytest_cache/

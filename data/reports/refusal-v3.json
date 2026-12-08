@@ -27,11 +27,11 @@
     "v3_val": "data/v3_function_calling/d_refusal_val.jsonl"
   },
   "manifest_collisions_dropped": {
-    "management": 1
+    "management": 2
   },
   "manifest_collisions_in_output": 0,
-  "output": "/home/josh/projects/AUGURY/data/training/refusals/refusal_v3.jsonl",
-  "output_sha256": "f3494b3384cf68bf34b75ee2f1ec2b25b9c6e50f26d58e9970f75471485675dc",
+  "output": "data/training/refusals/refusal_v3.jsonl",
+  "output_sha256": "5fa8263dfb4a67e8e308205cdb0f82306cbc57c828867a54f334bd2fcb20be6d",
   "per_category": {
     "adversarial": 72,
     "food": 330,
