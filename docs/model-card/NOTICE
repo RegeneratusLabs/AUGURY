@@ -1,0 +1,19 @@
+MiniCPM-V 4.7 1B derivative
+Copyright 2026 Josh Thomson
+
+This product includes model weights and/or code derived from
+MiniCPM-V 4.7 1B (openbmb/MiniCPM-V-4.7-1B), developed by OpenBMB, THUNLP
+(Tsinghua University) and the Gaoling School of Artificial Intelligence at
+Renmin University of China, and licensed under Apache-2.0.
+
+Original repository: https://github.com/OpenBMB/MiniCPM
+Base model:          https://huggingface.co/openbmb/MiniCPM-V-4.7-1B
+
+Modifications: this derivative was fully fine-tuned on additional data for the
+AUGURY soil-indicator pipeline. The base weights are otherwise unmodified.
+Training code, data provenance and the frozen evaluation contract are described
+in README.md and in the AUGURY repository.
+
+The full text of the Apache-2.0 licence is available at
+https://www.apache.org/licenses/LICENSE-2.0.txt and is shipped alongside these
+weights as LICENSE.
