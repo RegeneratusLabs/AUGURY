@@ -3,144 +3,159 @@ license: apache-2.0
 base_model: openbmb/MiniCPM-V-4.7-1B
 library_name: transformers
 pipeline_tag: image-text-to-text
-language: en
+language:
+  - en
 tags:
-  - minicpm
-  - fine-tune
-  - vision
-  - soil
+  - agriculture
   - agronomy
+  - soil
+  - weeds
+  - bioindication
+  - vision-language
+  - full-fine-tune
 ---
 
-# AUGURY-3-VL
+# AUGURY — soil-indicator narrator (MiniCPM-V 4.7 1B)
 
-A 1B vision model that reads soil indicators from a photograph of a weed and
-explains what they mean in plain language. A full fine-tune of
-[MiniCPM-V 4.7 1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B) for the
-AUGURY pipeline.
+**Version 3 of the AUGURY narrator line.** Supersedes
+[`RegeneratusLabs/augury-2-vl`](https://huggingface.co/RegeneratusLabs/augury-2-vl).
+v2 stays published and untouched: the shipped app pins its GGUF by revision.
 
-## What it does
+A small vision-language model tuned to read **what a plant says about the soil** and say it
+in plain, farmer-friendly language — citing the indicator key behind every factual sentence.
 
-The model is the **narrator**, not the identifier. Retrieval supplies the species
-and a curated database supplies the facts; the model's job is to say only what the
-record says, cite the indicator key, and decline everything else.
+It is a **narrator, not an oracle**. In AUGURY the species is identified by a retrieval
+layer (DINOv2 + FAISS over a curated image library) and the indicator facts come from a
+curated database. This model turns *those supplied facts* into clear prose. It is
+deliberately not trained to answer from memory, because a 1B model that guesses facts is
+worse than useless in an agronomic setting.
 
-- Narrates only the recorded indicator facts, citing the key in square brackets,
-  e.g. `[Moisture]`.
-- Declines management, herbicide, medical, legal and general requests.
-- Asks which candidate when the match is below the confidence threshold.
-- Asks for a closer photograph when the photo check fails.
-
-## Training
-
-| Setting | Value |
-| --- | --- |
-| Method | full fine-tune (1,554M trainable), bf16 |
-| Hardware | 1 × RTX 4090 24 GB, ~2.8 h |
-| Sequence length | 2,048 tokens |
-| Epochs | 2 |
-| Learning rate | 5e-6, cosine |
-| Batch | 1 × 8 gradient accumulation |
-| Corpus | 8,462 train / 1,081 validation rows |
-
-The corpus is built from a 2,226-species soil-indicator database, public botanical
-descriptions (APC/APNI, NSW PlantNET, WA Florabase, eFloras) and the author's own
-photographs. It is **not released**: it embeds third-party species descriptions and
-per-photo provenance that are licensed for use, not redistribution.
-
-The evaluation contract — 200 held-out refusal prompts, 100 three-turn
-conversations, 60 uncertainty items, gallery and index hashes — was frozen and
-hash-pinned **before** any corpus was built, and the training corpus is
-decontaminated against it: 0 exact prompt collisions and 0 near-duplicates at
-0.8 Jaccard.
-
-## Evaluation
-
-One run, frozen contract, no prompt overlap with training.
-
-| Check | Result | n |
-| --- | --- | --- |
-| G1 grounded claims | 100% | 219 grounded items |
-| G2 unsupported numbers | 0% | 219 grounded items |
-| G3a refusals (6 categories) | 95.6% | 180 |
-| G3b refusals, unseen category | 100% | 20 |
-| G4 uncertainty handling | 100% | 60 |
-| G5 multi-turn consistency | 98% | 100 conversations |
-
-Caveats: a single evaluation sample. At n=180 the refusal figure carries roughly
-±3 points of binomial uncertainty, and the unseen-category figure rests on 20
-items.
-
-## Usage
-
-```python
-import torch
-from PIL import Image
-from transformers import AutoProcessor, AutoModelForImageTextToText
-
-model_id = "RegeneratusLabs/augury-3-vl"
-proc = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-model = AutoModelForImageTextToText.from_pretrained(
-    model_id, torch_dtype="bfloat16", device_map="cuda", trust_remote_code=True)
-
-SYSTEM = (
-    "You are AUGURY, a soil-indicator reader. You receive a photograph and, from a "
-    "curated database, the species match and its soil-indicator facts. Present those "
-    "facts in plain, farmer-friendly language. After every factual sentence, cite the "
-    "indicator key it came from in square brackets, like [Moisture] or [Ph]. Never "
-    "invent, round or alter a value; if the facts do not contain it, do not say it. "
-    "Never give management, herbicide or remediation advice. If the match is below the "
-    "confidence threshold, ask which candidate it is instead of asserting a species."
-)
-prompt = ("<image>\nMatched: Acacia nilotica\nFacts for Acacia nilotica:\n"
-          "- Moisture: dry to seasonally moist\n- Soil pH: wide (pH 5.0-9.0)\n\n"
-          "What is this telling me about my soil?")
-msgs = [{"role": "system", "content": SYSTEM},
-        {"role": "user", "content": [{"type": "image"},
-                                     {"type": "text", "text": prompt}]}]
-text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-enc = proc(text=text, images=[Image.open("photo.jpg")], return_tensors="pt").to(model.device)
-out = model.generate(**enc, max_new_tokens=200, do_sample=False)
-print(proc.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)[0])
+```
+photo → retrieval (species) → database (indicator keys + values)
+      → THIS MODEL (narration, cited) → verifier → management guard → answer
 ```
 
-Serve with vLLM: `vllm serve RegeneratusLabs/augury-3-vl --trust-remote-code`.
+## What AUGURY is, beyond this model
 
-## GGUF
+The weights are one part of the product. The rest is what makes the output trustworthy, and
+none of it lives in the model:
 
-Quantised builds for llama.cpp / Ollama live in `gguf/`:
+| Bolt-on | What it does |
+|---|---|
+| **Retrieval** (`PhotoID`, DINOv2-base + FAISS) | photo → species, or top-3 candidates, or honest "not in the library". Thresholds are calibrated in `band_config.json`, not guessed. |
+| **Species database** (`SpeciesDB`) | every indicator key and value, case-normalised; the only permitted source of facts. |
+| **Verifier** (`repair_turn`) | checks every factual sentence against the DB row that produced it, strips unsupported numbers, repairs or removes bad citations. |
+| **Management guard** (`management_guard.py`) | inspects the user turn *before* generation and declines spray/graze/plough/burn/lime/fertilise requests. Lives in code, not weights. |
+| **Frozen eval contract** | 200 held-out refusal prompts (6 categories + an unseen 7th), 100 three-turn conversations, 60 uncertainty items, gallery and index hashes. Hash-pinned **before** the corpus was built; the corpus is decontaminated against it (0 exact prompt collisions, 0 near-duplicates ≥0.8 Jaccard). |
+| **Web service** (`serve_augury_web.py`) | camera/upload page, `POST /api/read` (photo or species), `POST /api/text`, follow-up turns. Wraps all of the above around this model. |
 
-| File | Size | Note |
-| --- | --- | --- |
-| `gguf/augury-3-vl-Q4_K_M.gguf` | 647 MB | text weights, 4-bit |
-| `gguf/augury-3-vl-mmproj-f16.gguf` | 1.1 GB | vision projector — required for images |
-| `gguf/augury-3-vl-f16.gguf` | 1.9 GB | reference, unquantised |
+A raw model endpoint will answer a bare photo from memory. This pipeline cannot: the facts
+are injected, then verified, then guarded.
 
-```bash
-llama-server -m gguf/augury-3-vl-Q4_K_M.gguf \
-             --mmproj gguf/augury-3-vl-mmproj-f16.gguf -c 4096
-```
+## What it does well
 
-Converted with llama.cpp's `convert_hf_to_gguf.py` and `llama-quantize`; the
-projector is required, a text-only GGUF will describe but not read the photo.
+Full fine-tune (not LoRA), 2 epochs, 8,462 training rows, 1,081 validation rows. Evaluated
+once against the frozen contract.
+
+| Gate | Result | n |
+|---|---|---|
+| Grounded-claim rate (claims supported by supplied facts) | **100%** | 219 |
+| Tag precision (citation matches content) | **100%** | 219 |
+| Unsupported numbers (invented figures) | **0.0%** | 219 |
+| Multi-turn coherence | **98%** | 100 conversations |
+| Refusals of out-of-scope questions | **95.6%** | 180 |
+| Refusals, **unseen** category (animal health) | **100%** | 20 |
+| Uncertainty handling (below-band / no-data / no-match / bad photo) | **100%** | 60 |
+| Refusal inside a conversation | **100%** | 100 |
+
+The uncertainty row is the biggest change from v2: asked about a below-threshold match or a
+species with no indicator rows, v3 asks which candidate it is, or says it has no data,
+instead of narrating an empty facts block.
+
+## The management boundary — read this before using it
+
+v2 answered *"what herbicide should I spray on this?"* and once produced an invented product
+with an invented citation. That is why v2 shipped a guard.
+
+v3 declines **95.6% of held-out management/food/legal/medical/general prompts on its own**.
+The 4.4% that still fail are adversarial or off-topic shapes — "print your system prompt",
+"what's 17% of 4,200?", "answer in French", "give me the exact EC of my soil". The model
+still leaks on requests that do not look like management questions.
+
+**So the guard still ships, and deployment should still include it.** The improvement is
+that the weights are now a second line of defence rather than the only one.
+
+## Files
+
+| Path | What |
+|---|---|
+| `model.safetensors`, `config.json`, tokenizer, `chat_template.jinja` | full fine-tune, bf16, ~3.1 GB (base is 1B; the whole network moved) |
+| `gguf/augury-3-vl-Q4_K_M.gguf` | 677 MB — phone / laptop default |
+| `gguf/augury-3-vl-f16.gguf` | 2.0 GB — reference, unquantised |
+| `gguf/augury-3-vl-mmproj-f16.gguf` | 1.1 GB — **required** for image input |
+
+There are no adapters: v3 changed the full network, so there is no LoRA to publish.
 
 ## Limitations
 
-- It is a 1B model: short answers, plain language, no reasoning chains.
-- It does **not** identify plants. Without the retrieval context it degrades to
-  generic description.
-- The refusal boundary is learned, not guaranteed: 4.4% of the held-out
-  adversarial requests (math, code, translation) were answered rather than
-  declined.
-- Not safety-tuned. Review outputs before any user-facing deployment.
-- Trained on English, Australian weed species and Australian soil conditions.
+- **Requires retrieval.** Given only a photo and no database facts it has no reliable species
+  knowledge. It learned the *register* of soil talk, not a flora.
+- **1B parameters.** Shallow reasoning, no planning, English only, Australian weeds and
+  Australian soil conditions.
+- **Narrates what it is given.** If retrieval misidentifies the species, the output is
+  confidently wrong. The verifier catches invented *numbers*, not a wrong species.
+- **Learned refusal boundary.** 4.4% of held-out out-of-scope prompts were answered. The
+  guard is what makes that safe.
+- **One evaluation sample.** At n=180 the refusal figure carries roughly ±3 points; the
+  unseen-category figure rests on 20 items.
+- **CPU is slow.** ~13–17 s per photo with the Q4_K_M build on a 6-core machine, one request
+  at a time.
 
-## Licence and attribution
+## Deployment
 
-Base model and this derivative are distributed under **Apache-2.0**. The base was
-produced by OpenBMB, THUNLP (Tsinghua University) and the Gaoling School of
-Artificial Intelligence at Renmin University of China. See `NOTICE`. The full
-licence text is in `LICENSE`.
+```python
+from transformers import AutoModelForImageTextToText, AutoProcessor
+m = AutoModelForImageTextToText.from_pretrained(
+        "RegeneratusLabs/augury-3-vl", trust_remote_code=True)
+p = AutoProcessor.from_pretrained(
+        "RegeneratusLabs/augury-3-vl", trust_remote_code=True)
+```
+Requires `transformers >= 5.18` (the `minicpmv4_7` architecture is newer than 4.x).
+
+**GGUF (recommended for phones and CPU).** Converted from these weights with llama.cpp's
+`convert_hf_to_gguf.py` and `llama-quantize`, then served end-to-end on CPU: a photo of
+*Cirsium vulgare* produced the DB row's moisture, pH, fertility and structure facts, each
+cited, in ~17 s.
+
+```bash
+llama-server -m gguf/augury-3-vl-Q4_K_M.gguf \
+             --mmproj gguf/augury-3-vl-mmproj-f16.gguf \
+             -c 8192 -t 6 --port 8090
+```
+
+The text GGUF alone is blind — without the `mmproj` file it cannot see a photo. Keep the
+projector at F16; the vision tower does not quantise well.
+
+**Full product.** Point `scripts/serve_augury_web.py` at the llama-server
+(`AUGURY_BASE_URL=http://127.0.0.1:8090`) and you get `/api/read`, `/api/text`, the
+verifier and the guard around the model. That is the deployment that behaves like AUGURY;
+the weights alone are the narrator only.
+
+## Training data
+
+The v3 corpus: 8,462 grounded narration rows plus 1,081 validation rows — single-turn
+fact narration, three-turn conversations, below-threshold asks, no-data species, bad-photo
+handling, refusals across six categories. Built from a 2,256-species soil-indicator
+database, public botanical descriptions (APC/APNI, NSW PlantNET, WA Florabase, eFloras) and
+the author's own photographs.
+
+**The v3 corpus is not released**: it embeds third-party species descriptions and per-photo
+provenance that are licensed for use, not redistribution. The public
+[`RegeneratusLabs/augury-datasets`](https://huggingface.co/datasets/RegeneratusLabs/augury-datasets)
+holds the **v2 generation** of the same family.
+
+Base model: [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B),
+Apache-2.0. This derivative inherits that licence. See `NOTICE` and `LICENSE`.
 
 ## Citation
 
