@@ -53,6 +53,16 @@ BAND_HINT = {
     "unknown": "Not in the library",
 }
 
+def _headline(common: str, sci: str) -> str:
+    """`common` usually already carries the scientific name; never double it."""
+    c = (common or "").strip()
+    if not sci:
+        return c or "Recognised"
+    if sci.casefold() in c.casefold():
+        return c
+    return f"{c} ({sci})" if c else sci
+
+
 SYSTEM = (
     "You are AUGURY, a soil-indicator reader. You receive a photograph and, from a "
     "curated database, the species match and its soil-indicator facts. Present those "
@@ -201,7 +211,7 @@ def handle_image(b64: str, region: str, base_url: str) -> dict:
               + "\n\nWhat is this telling me about my soil?")
     out = narrate(prompt, facts, base_url)
     return {"kind": "identified", "species": sci, "common": common, "score": score,
-            "headline": f"{common} ({sci})", "facts": facts, "_prompt": prompt, **out}
+            "headline": _headline(common, sci), "facts": facts, "_prompt": prompt, **out}
 
 
 def handle_species(sci: str, region: str, base_url: str) -> dict:
@@ -215,7 +225,7 @@ def handle_species(sci: str, region: str, base_url: str) -> dict:
               + "\n\nWhat is this telling me about my soil?")
     out = narrate(prompt, facts, base_url)
     return {"kind": "identified", "species": sci, "common": common,
-            "headline": f"{common} ({sci})", "facts": facts, "_prompt": prompt, **out}
+            "headline": _headline(common, sci), "facts": facts, "_prompt": prompt, **out}
 
 
 SUMMARY_RE = re.compile(
@@ -337,7 +347,7 @@ def handle_text(text: str, region: str, base_url: str) -> dict:
     if is_management_question(text):
         return {"kind": "declined",
                 "species": sci,
-                "headline": (f"{common} ({sci})" if sci else "Management question"),
+                "headline": (_headline(common, sci) if sci else "Management question"),
                 "answer": management_reply(common or sci, facts),
                 "facts": facts or {}}
 
@@ -352,7 +362,7 @@ def handle_text(text: str, region: str, base_url: str) -> dict:
     prompt = f"Species: {sci}\nRegion: {region}\nIndicators:\n{block}\n\n{text}"
     out = narrate(prompt, facts, base_url)
     return {"kind": "identified", "species": sci, "common": common,
-            "headline": f"{common} ({sci})", "facts": facts, "_prompt": prompt, **out}
+            "headline": _headline(common, sci), "facts": facts, "_prompt": prompt, **out}
 
 
 PAGE = """<!doctype html>
