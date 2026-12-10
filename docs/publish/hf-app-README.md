@@ -27,7 +27,7 @@ narrator:
 
 | File | Bytes | What it is |
 |---|---|---|
-| `manifest.json` | 1,942 | The single pinned manifest the app fetches: every artifact below, with repo, revision, byte count and SHA-256. |
+| `manifest.json` | 2,323 | The published pinned manifest the app fetches: every artifact below, with repo, revision, byte count and SHA-256. (The repo copy at `data/app/manifest.json` is the build input and is not byte-identical to this one.) |
 | `augury-ondevice.json` | 990,143 | The species → soil-indicator database bundled for the phone (2,256 species). SHA-256 `b44c1f96c565…` as pinned. |
 | `dinov2-base-fp32.onnx` | 346,524,147 | The `facebook/dinov2-base` CLS encoder as ONNX fp32, for on-device photo retrieval. |
 | `vision-index-v3.tar.gz` | 24,718,110 | The retrieval index: 16,580 embeddings over 173 species, PCA whitening, calibrated bands `auto_conf` 0.64 / `confirm_conf` 0.30. Same bytes as [`augury-vision-index`](https://huggingface.co/datasets/RegeneratusLabs/augury-vision-index); SHA-256 `6e82348f5edd…`. |
