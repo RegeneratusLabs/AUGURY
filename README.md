@@ -23,11 +23,12 @@ truth; code enforces the boundary.*
 |---|---|---|
 | **Name lookup** — [`augury.html`](augury.html) | One ~1 MB HTML file. Opens from `file://`, no server, no install, no network, no model. Type a weed's name, get the database row with its sources. | **Shipped** |
 | **Chat reader** — [`scripts/serve_augury_web.py`](scripts/serve_augury_web.py) | A phone chat page: send a photo and a question in the same turn (*"I have this growing in my paddock, what is it?"*) → retrieval names it → database row → narrates → verifies → answers, then keeps the thread. Follow-ups, species switches, candidate confirmation and an honest handoff for questions the row cannot answer. | **Working**, single machine |
-| **Published models** | [`RegeneratusLabs/augury-2-vl`](https://huggingface.co/RegeneratusLabs/augury-2-vl) (vision narrator, MiniCPM-V 4.7 1B, with GGUF + projector) and [`augury-1b`](https://huggingface.co/RegeneratusLabs/augury-1b) (the earlier text-only formatter) | **On the Hub** |
+| **Published models** | [`RegeneratusLabs/augury-3-vl`](https://huggingface.co/RegeneratusLabs/augury-3-vl) (the current narrator — MiniCPM-V 4.7 1B, full fine-tune, GGUF + projector), [`augury-2-vl`](https://huggingface.co/RegeneratusLabs/augury-2-vl) (previous version, kept so existing pins resolve) and [`augury-1b`](https://huggingface.co/RegeneratusLabs/augury-1b) (the earlier text-only formatter) | **On the Hub** |
 | **Android app** — [`augury-android/`](augury-android/) | The Compose app: on-device retrieval, artifact downloads, its `SpeciesStore.kt` is the reference the single-file app's search was ported from | **No APK built** |
 
-If you want to *use* this today, use either the single HTML file or the photo reader.
-Everything else in the tree supports those two.
+A public clone can run the whole photo pipeline — retrieval, database, v3 narrator, verifier
+and guard. [`RUN.md`](RUN.md) is the walkthrough; `scripts/setup_augury.py` fetches and
+hash-checks the two published downloads, and `scripts/selfcheck.py` proves the install.
 
 ---
 
@@ -141,17 +142,23 @@ code change. Values are never normalised, merged or rewritten.
 
 ## The models
 
-**`RegeneratusLabs/augury-2-vl`** — the narrator. MiniCPM-V 4.7 1B, one epoch of LoRA merged
-into the weights, plus llama.cpp GGUF builds (Q4_K_M · Q8_0) and the vision projector in F16.
-Apache-2.0, inherits the base licence. Its card states the scope and the management boundary.
+**`RegeneratusLabs/augury-3-vl`** — the current narrator. MiniCPM-V 4.7 1B, a full fine-tune
+(not LoRA: every weight moved), with llama.cpp GGUF builds (Q4_K_M · f16) and the vision
+projector in f16. Apache-2.0, inherits the base licence. Its card states the scope, the
+measured gates and the management boundary.
 
-**`RegeneratusLabs/augury-1b`** — the earlier text-only formatter (MiniCPM5-1B). Superseded,
-published unchanged because the Android artifact manifest pins its GGUF by revision.
+**`RegeneratusLabs/augury-2-vl`** — the previous narrator (LoRA merged, one epoch). Stays
+published at its existing revision so pinned installs keep resolving; v3 is better on every
+gate, especially uncertainty handling.
 
-**Datasets** — [`augury-datasets`](https://huggingface.co/datasets/RegeneratusLabs/augury-datasets)
-(grounded narration, multi-turn, refusals, eval manifest),
-`augury-app` (the app's bootstrap manifest and on-device species data),
-`augury-vision-index` (the retrieval index).
+**`RegeneratusLabs/augury-1b`** — the earlier text-only formatter (MiniCPM5-1B). Superseded
+by both vision models; still pinned by the Android artifact manifest.
+
+**Datasets** — [`augury-vision-index`](https://huggingface.co/datasets/RegeneratusLabs/augury-vision-index)
+(the retrieval index: 16,580 embeddings over 173 species, with calibrated bands),
+[`augury-species-db`](https://huggingface.co/datasets/RegeneratusLabs/augury-species-db)
+(the indicator database as a dated snapshot), `augury-datasets` (the v2 narration corpus and
+eval manifest) and `augury-app` (the Android bootstrap manifest and on-device data).
 
 ---
 
@@ -174,34 +181,30 @@ Inputs: `data/research/database-merged.json`, `common_name_synonyms.json`,
 `data/vision/canonical_map.json`. The builder measures the database's sha256 and byte count
 from the file it embeds; nothing is typed in by hand.
 
-### The phone reader — the model path
+### The photo reader — the model path
 
-**Three things are gitignored and must exist first: the GGUF weights, a llama.cpp build, and
-the retrieval index.** The first two are one command each. The third needs the 15 GB image
-gallery — `index.faiss` and the gallery are local-only by design, so a fresh clone can read
-the index *metadata* but not search it. See **Known gaps**.
+[`RUN.md`](RUN.md) is the full walkthrough, including the llama.cpp build, the API and a
+troubleshooting table. The short version, on a machine with Python 3.10+ and a llama.cpp
+release b12814 or newer (`PROJECTOR_TYPE_MINICPMV4_7` landed in llama.cpp PR #29416, merged
+2026-10-10; older builds cannot load the projector):
 
 ```bash
-# 0a. weights (~1.8 GB) — the GGUF quants and the projector
-hf download RegeneratusLabs/augury-2-vl \
-  gguf/augury-Q4_K_M.gguf gguf/mmproj-augury-f16.gguf --local-dir models/tuned
+python3 -m venv .venv-augury && . .venv-augury/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+python3 scripts/setup_augury.py           # weights + retrieval index, sha256-checked
 
-# 0b. a llama.cpp build new enough for PROJECTOR_TYPE_MINICPMV4_7
-#     (llama.cpp PR #29416, merged 2026-10-10). Nothing older can load the projector.
-
-# 1. the narrator (CPU is fine; ~40 tok/s on 4 threads)
-models/llama-b12814/llama-server \
-  -m models/tuned/gguf/augury-Q4_K_M.gguf \
-  --mmproj models/tuned/gguf/mmproj-augury-f16.gguf \
-  --host 127.0.0.1 --port 8091 -c 4096 -t 4 --reasoning-format none
-
-# 2. the product
-.venv-augury/bin/python scripts/serve_augury_web.py --port 8095
+sh scripts/run_narrator.sh                # terminal 1: llama-server on :8091
+.venv-augury/bin/python scripts/serve_augury_web.py   # terminal 2: chat UI on :8095
 ```
 
-Python deps for the product path: `torch` (CPU), `faiss-cpu`, `transformers`, `pillow`,
-`numpy`. No requirements file is committed — another gap worth closing before this is handed
-to anyone else.
+`setup_augury.py` fetches the 1.8 GB of weights and the 24.7 MB index bundle, extracts it to
+`data/vision/index-v3/`, builds the FAISS index from the published embeddings and checks every
+SHA-256. `--check` reports what is missing without downloading. The vision encoder
+(`facebook/dinov2-base`, ~350 MB) is fetched by `transformers` on the first photo unless setup
+prefetched it. The index bundle ships no `index.faiss`; `PhotoID` builds the exact
+inner-product index from the published vectors, which is the search the bands were calibrated
+on.
 
 `--reasoning-format none` is required: the GGUF's chat template pre-closes a thinking
 span, and without this flag every answer arrives in the model's *reasoning* channel and a
@@ -222,18 +225,32 @@ for prose.
 ### The Android app
 
 `augury-android/` builds with Gradle and expects a device. There is **no APK** in this repo.
-It downloads its retrieval index, encoder and formatter GGUF from Hugging Face through one
-pinned manifest (`data/app/manifest.json`).
+It downloads its retrieval index, encoder and text formatter from Hugging Face through one
+pinned manifest (`data/app/manifest.json`) — and that formatter is `augury-1b`, not the v3
+vision narrator this README documents.
 
 ---
 
 ## Test it
 
 ```bash
-python3 tests/run_all.py                    # the whole suite
-python3 tests/test_singlefile_app.py        # artefact: self-contained, reproducible, grounded
-node scripts/app/singlefile/test_app.js     # the app's own search + lookup core
-.venv-augury/bin/python scripts/augury_chat.py --image photo.jpg   # one reading, end to end
+.venv-augury/bin/python tests/run_all.py               # the whole suite (offline)
+.venv-augury/bin/python tests/test_singlefile_app.py   # artefact: self-contained, reproducible, grounded
+node scripts/app/singlefile/test_app.js                # the app's own search + lookup core
+```
+
+`tests/run_all.py` is stdlib-only, so `python3 tests/run_all.py` works without the venv and
+skips the checks that need numpy/torch; the venv run exercises everything.
+
+Then prove the running pipeline, in the order it can fail:
+
+```bash
+.venv-augury/bin/python scripts/setup_augury.py --check    # assets, hashes, llama-server
+.venv-augury/bin/python scripts/selfcheck.py --offline     # index, database, registries
+.venv-augury/bin/python scripts/selfcheck.py --web-url http://127.0.0.1:8095 \
+    --base-url http://127.0.0.1:8091 --photo photo.jpg     # the whole path, one photo
+.venv-augury/bin/python scripts/augury_chat.py --image photo.jpg \
+    --base-url http://127.0.0.1:8091                       # one reading, from the CLI
 .venv-augury/bin/python scripts/eval_conversation.py --base-url http://127.0.0.1:8091
 ```
 
@@ -251,20 +268,24 @@ committed file, so a stale artefact fails the suite.
   fallback, but iNaturalist's vision endpoint now returns **401** — it needs a token. PlantNet
   needs a key (500/day free). Either would let the system answer for species outside the
   gallery; neither is configured.
-- **The retrieval index is not in the repository.** `index.faiss`, `embeddings.npy` and
-  `pca_whiten.npz` are local-only, as is the 15 GB image gallery they were built from. What is
-  committed is the metadata (`keys.json`, `meta.json`, `band_config.json`, `files.json`) and the
-  measured calibration. A fresh clone can audit the calibration but cannot run the photo path
-  until the index is rebuilt with `scripts/vision/embed_gallery.py` against the gallery.
-- **No requirements file.** The product path needs `torch`, `faiss-cpu`, `transformers`,
-  `pillow` and `numpy`; the versions used are only recorded in `.venv-augury`, which is ignored.
+- **The gallery itself is not redistributable.** The 15 GB image library behind the index is a
+  non-commercial aggregate of iNaturalist photographs with per-image licence sidecars. The
+  *index* (vectors, labels, calibration) is published in
+  [`augury-vision-index`](https://huggingface.co/datasets/RegeneratusLabs/augury-vision-index),
+  which is all the runtime needs; rebuilding it from scratch needs the gallery, which is not
+  here.
+- **The v3 training corpus is not public.** It embeds third-party species descriptions and
+  per-photo provenance licensed for use, not redistribution. The weights are the runnable
+  artifact; the corpus is not.
 - **No APK.** The Android path is source-only; `augury-android/` builds with Gradle against a
-  device.
+  device, and pins the older `augury-1b` formatter.
 - **Web sessions survive a restart** (transcripts and photos under `data/web-sessions/`, an in-memory cache in front, 14-day TTL); pinned readings used to be memory-only. The Android app's state is still on-device.
 - **The photo path has not yet been re-thresholded.** A margin rule (top-1 ≥ 0.55 and ≥ 0.10
   clear of #2) would convert near-misses into confident answers, and must be validated on
   `scripts/vision/eval_index.py` before it ships — loosening a 95.8%-precision band is not a
   free win.
+- **CPU only, and slow.** About 13–17 s per photo on an idle 6-core machine, one request at a
+  time; a busy machine is much slower.
 
 ---
 
