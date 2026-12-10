@@ -239,8 +239,9 @@ vision narrator this README documents.
 node scripts/app/singlefile/test_app.js                # the app's own search + lookup core
 ```
 
-`tests/run_all.py` is stdlib-only, so `python3 tests/run_all.py` works without the venv and
-skips the checks that need numpy/torch; the venv run exercises everything.
+`tests/run_all.py` drives every test file with the interpreter that runs it, and several of
+those files import the retrieval and training modules, so run the suite with the runtime
+environment (`.venv-augury/bin/python`). No pytest is involved.
 
 Then prove the running pipeline, in the order it can fail:
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """AUGURY — run the whole test suite.
 
-Every test file here is stdlib-only, offline, and deterministic: this venv has no
-pytest and no pip, matching the repo's existing script-based convention. Model- and
+Every test file here is offline and deterministic: this venv has no pytest, matching
+the repo's existing script-based convention. Several files import the retrieval or
+training modules, so run the suite with the runtime environment, not the system
+interpreter. Model- and
 GPU-dependent checks (the GGUF formatter, encoder embedding) are deliberately NOT
 part of this suite — see data/thirdparty/RUNBOOK.md for those gates, which must run
 as separate processes because this host cannot hold the encoder and the GGUF
