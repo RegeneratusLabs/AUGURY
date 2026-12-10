@@ -33,3 +33,6 @@ pillow>=10
 huggingface_hub>=0.30
 safetensors>=0.4
 tokenizers>=0.20
+
+# Not the runtime pipeline: for the gallery/iNaturalist scripts and the test suite.
+requests>=2.31
