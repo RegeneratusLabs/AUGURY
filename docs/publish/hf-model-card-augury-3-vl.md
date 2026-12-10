@@ -112,8 +112,12 @@ The runbook with every flag and endpoint is
 Run the selfcheck against the running service, with a photo of your own:
 
 ```bash
-.venv-augury/bin/python scripts/selfcheck.py --web-url http://127.0.0.1:8095 --photo field.jpg
+.venv-augury/bin/python scripts/selfcheck.py --web-url http://127.0.0.1:8095 \
+    --base-url http://127.0.0.1:8091 --photo field.jpg
 ```
+
+`--base-url` is what makes the narrator row report; without it the check says
+`[SKIP] narrator /health` even though the photo turn works.
 
 Then ask the running service one question directly, without a photo:
 
