@@ -67,6 +67,11 @@ where each of them lives. The Android path is a separate pipeline: it pins the o
 
 There are no adapters. v3 changed the full network, so there is no LoRA to publish.
 
+The checkpoint also loads through `transformers >= 5.18` (`AutoConfig` reports `minicpmv4_7` /
+`MiniCPMV4_7ForConditionalGeneration`); its processor additionally needs `torchvision` — see the
+comment in the code repo's `requirements.txt`. The documented pipeline runs the GGUF in
+llama.cpp instead, and needs neither.
+
 ## Run the full pipeline
 
 Prerequisites: Python 3.10 or newer, a llama.cpp build at release **b12814 or newer**, about

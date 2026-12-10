@@ -21,6 +21,12 @@ transformers>=5.18
 faiss-cpu>=1.9
 numpy>=1.26
 
+# Optional, for loading the *narrator itself* with transformers rather than
+# llama.cpp: its vision processor imports torchvision (the encoder below does
+# not). The documented pipeline runs the GGUF in llama.cpp and needs none of
+# this, so it is commented out rather than installed by default.
+# torchvision>=0.19
+
 # Images, Hugging Face downloads/cache, and the safetensors/tokenizer stack that
 # transformers uses for the encoder.
 pillow>=10
