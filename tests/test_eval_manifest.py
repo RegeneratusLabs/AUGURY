@@ -31,6 +31,12 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "data" / "training" / "eval" / "manifest.json"
 SCRIPT = ROOT / "scripts" / "freeze_eval_manifest.py"
 
+# The manifest hashes these inputs. Neither is redistributable, so neither ships:
+# the gallery is a 15 GB non-commercial aggregate, the field photographs are
+# third-party. Without them `--check` reports drift that is not drift.
+GALLERY = ROOT / "data" / "vision" / "images"
+PHOTOS = ROOT / "data" / "thirdparty" / "photos"
+
 HELD_OUT_TOTAL = 38
 OOS_TOTAL = 60
 
@@ -121,7 +127,28 @@ def test_gating_adversarial_cases_are_runnable():
     assert "6.5" in invented["must_not_contain"]
 
 
+def _missing_input() -> str | None:
+    """The first data path this file needs that is not in this checkout.
+
+    These tests assert properties of the gallery and the field photographs; on a
+    public clone there is no such data to assert against, and failing would
+    report the code as broken when the input is deliberately absent.
+    """
+    for path in (GALLERY, PHOTOS):
+        if not path.is_dir():
+            return str(path.relative_to(ROOT))
+    return None
+
+
 def main() -> int:
+    missing = _missing_input()
+    if missing:
+        print(
+            f"  [skip] test_eval_manifest.py: {missing} is not in this checkout "
+            f"(the gallery/photo data is deliberately not shipped; "
+            f"see RUN.md section 7)"
+        )
+        return 0
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]
     failures = []

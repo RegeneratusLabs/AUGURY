@@ -34,6 +34,11 @@ SPLIT = ROOT / "data" / "vision" / "local_split.json"
 GENERATOR = ROOT / "scripts" / "build_local_split.py"
 MANIFEST = ROOT / "data" / "training" / "eval" / "manifest.json"
 
+# The split names files inside the gallery, which is a 15 GB non-commercial
+# aggregate and is not shipped. The split itself is committed; the bytes it
+# points at are not.
+IMAGES = ROOT / "data" / "vision" / "images"
+
 
 def _split() -> dict:
     assert SPLIT.is_file(), f"{SPLIT.relative_to(ROOT)} missing — run scripts/build_local_split.py"
@@ -141,7 +146,27 @@ def test_split_is_hashed_into_the_eval_contract():
     )
 
 
+def _missing_input() -> str | None:
+    """Whether the gallery the committed split points at is in this checkout.
+
+    The generator rebuilds from `data/vision/images`, and every split assertion
+    either hashes or stats those files. On a public clone the gallery is absent,
+    so a failure here would report the captured bytes as missing, not the code.
+    """
+    if not IMAGES.is_dir():
+        return str(IMAGES.relative_to(ROOT))
+    return None
+
+
 def main() -> int:
+    missing = _missing_input()
+    if missing:
+        print(
+            f"  [skip] test_local_split.py: {missing} is not in this checkout "
+            f"(the gallery/photo data is deliberately not shipped; "
+            f"see RUN.md section 7)"
+        )
+        return 0
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]
     failures = []

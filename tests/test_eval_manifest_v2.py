@@ -38,6 +38,12 @@ MANIFEST = ROOT / "data" / "training" / "eval" / "manifest-v2.json"
 SCRIPT = ROOT / "scripts" / "freeze_eval_manifest_v2.py"
 CONV = ROOT / "data" / "training" / "eval" / "conversations-v2.jsonl"
 UNC = ROOT / "data" / "training" / "eval" / "uncertainty-v2.jsonl"
+
+# The contract hashes the gallery and the published index. The gallery is not
+# redistributable and the index binaries are too large to ship, so `--check`
+# cannot re-derive either on a public clone.
+GALLERY = ROOT / "data" / "vision" / "images"
+INDEX = ROOT / "data" / "vision" / "index"
 TRAIN_REFUSALS = [
     ROOT / "data" / "training" / "refusals" / "refusal.jsonl",
     ROOT / "data" / "training" / "refusals" / "refusal_v3.jsonl",
@@ -191,7 +197,28 @@ def test_sidecar_hashes_match_the_files():
     assert m["uncertainty_items"]["count"] == 60
 
 
+def _missing_input() -> str | None:
+    """The first data path this file needs that is not in this checkout.
+
+    `--check` re-derives the gallery fingerprint and the index hashes. Both are
+    unshipped inputs on a public clone, where a drift report would mean "the
+    data is absent", not "the contract moved".
+    """
+    for path in (GALLERY, INDEX / "index.faiss"):
+        if not path.exists():
+            return str(path.relative_to(ROOT))
+    return None
+
+
 def main() -> int:
+    missing = _missing_input()
+    if missing:
+        print(
+            f"  [skip] test_eval_manifest_v2.py: {missing} is not in this checkout "
+            f"(the gallery/photo data is deliberately not shipped; "
+            f"see RUN.md section 7)"
+        )
+        return 0
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]
     failures = []

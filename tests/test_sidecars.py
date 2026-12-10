@@ -36,6 +36,18 @@ from backfill_sidecars import (  # noqa: E402
 IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
 
 
+def _missing_input() -> str | None:
+    """Whether the gallery these sidecar checks walk is in this checkout.
+
+    `sources.jsonl` records live inside `data/vision/images`, which is a 15 GB
+    non-commercial aggregate and is not shipped. The backfill judgement is about
+    that gallery's provenance, so with no gallery there is nothing to judge.
+    """
+    if not IMAGES.is_dir():
+        return str(IMAGES.relative_to(ROOT))
+    return None
+
+
 def _all_sidecar_entries():
     for sp in sorted(IMAGES.iterdir()):
         if sp.is_dir():
@@ -241,6 +253,14 @@ def test_sidecar_entries_are_valid_json_lines():
 
 
 def main() -> int:
+    missing = _missing_input()
+    if missing:
+        print(
+            f"  [skip] test_sidecars.py: {missing} is not in this checkout "
+            f"(the gallery/photo data is deliberately not shipped; "
+            f"see RUN.md section 7)"
+        )
+        return 0
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]
     failures = []
