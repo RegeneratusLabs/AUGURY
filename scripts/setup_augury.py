@@ -2,8 +2,9 @@
 """AUGURY — fetch and verify the two public downloads.
 
 The narrator weights, projector and retrieval index live on Hugging Face, not in
-git, so a fresh clone is code without a runnable pipeline. This script is
-stdlib-only on purpose: it can run before the virtualenv exists.
+git, so a fresh clone is code without a runnable pipeline. It is stdlib-only except
+the optional encoder prefetch, which imports huggingface_hub (in requirements.txt);
+everything that touches the network and the disk before that runs on a bare Python.
 
     python3 scripts/setup_augury.py          # fetch + verify + build the search index
     python3 scripts/setup_augury.py --check  # local state only; no network

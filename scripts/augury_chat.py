@@ -20,7 +20,7 @@ Flow
   species -> DB facts -> model -> verify_turn -> repair -> (template fallback)
 
 Usage:
-  .venv-augury/bin/python scripts/augury_chat.py --base-url http://127.0.0.1:8081 \
+  .venv-augury/bin/python scripts/augury_chat.py --base-url http://127.0.0.1:8091 \
       --image photo.jpg --region Australia
   .venv-augury/bin/python scripts/augury_chat.py --text "what does capeweed indicate?"
 """
