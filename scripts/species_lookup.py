@@ -47,6 +47,10 @@ class SpeciesDB:
         # Curated vernacular synonyms load last so they always win.
         self.synonym_count = 0
         self._load_synonyms()
+        # iNaturalist/GBIF names fill species that only had their Latin name.
+        # Loaded after the curated synonyms so those still win.
+        self.backfill_count = 0
+        self._load_backfill_names()
         # Drop artefacts produced by legacy extraction bugs (see _extract_scientific_name)
         self._sanitize()
 
@@ -299,6 +303,40 @@ class SpeciesDB:
                 self._common_names_list.append(common)
                 added += 1
         self.synonym_count = added
+
+    def _load_backfill_names(self):
+        """Common names resolved from iNaturalist/GBIF.
+
+        Shape: {"<species key>": {"sci": ..., "common": ..., "source": ...}, ...}
+        Only fills species that have no name distinct from the scientific name;
+        a species that already carries a real name is never overwritten.
+        """
+        path = self.data_dir.parent / "research" / "common_names_backfill.json"
+        if not path.exists():
+            return
+        try:
+            data = json.loads(path.read_text())
+        except (json.JSONDecodeError, OSError):
+            return
+        added = 0
+        for key, rec in data.items():
+            name = ((rec or {}).get("common") or "").strip()
+            if not name:
+                continue
+            info = self._species.get(key)
+            if not info:
+                continue
+            sci = (info.get("scientific_name") or "").casefold()
+            if name.casefold() == sci:
+                continue
+            if any(c.casefold() != sci for c in info.get("common_names") or []):
+                continue
+            info["common_names"].append(name)
+            if name.casefold() not in self._common_index:
+                self._common_index[name.casefold()] = key
+                self._common_names_list.append(name)
+            added += 1
+        self.backfill_count = added
 
     @staticmethod
     def _extract_scientific_name(text):

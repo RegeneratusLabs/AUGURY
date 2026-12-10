@@ -172,6 +172,8 @@ def name_phrase(common: str, sci: str) -> str:
     c, s = (common or "").strip(), (sci or "").strip()
     if not c or not s or c.casefold() == s.casefold():
         return s or c
+    if s.casefold() in c.casefold():
+        return c          # the DB common already carries the binomial
     return f"{c} ({s})"
 
 
