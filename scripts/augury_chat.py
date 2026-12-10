@@ -74,7 +74,7 @@ def resolve_text(db: SpeciesDB, text: str, region: str):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="http://127.0.0.1:8081")
+    ap.add_argument("--base-url", default="http://127.0.0.1:8091")
     ap.add_argument("--image", default=None)
     ap.add_argument("--text", default=None)
     ap.add_argument("--region", default="Australia")

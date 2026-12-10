@@ -140,7 +140,7 @@ def check_species_db() -> None:
         _fail(f"species DB: {type(exc).__name__}: {exc}")
         return
     if row and indicators:
-        _pass(f"species DB: {count} rows; cirsium vulgare has "
+        _pass(f"species DB: {count} lookup keys; cirsium vulgare has "
               f"{len(indicators)} indicators")
     else:
         _fail("species DB: cirsium vulgare has no indicator row "

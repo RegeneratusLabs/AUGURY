@@ -1768,8 +1768,11 @@ def main() -> int:
         for load in (get_db, get_pid):
             try:
                 load()
-            except Exception:  # noqa: BLE001 - a cold path is slower, not broken
-                pass
+            except Exception as exc:  # noqa: BLE001 - a cold path is slower, not broken
+                # Say it out loud: a silent failure here shows up later as an
+                # empty-looking service with no clue where to look.
+                print(f"[warm] {load.__name__} failed: {type(exc).__name__}: {exc}",
+                      file=sys.stderr, flush=True)
 
     threading.Thread(target=warm, daemon=True).start()
 
