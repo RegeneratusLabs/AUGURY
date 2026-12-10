@@ -336,6 +336,79 @@ def strip_think(text: str) -> str:
     return t.strip()
 
 
+CITE_RE = re.compile(r"\s*\[[^\[\]]{1,40}\]")
+PLAIN_KEYS = {"ph", "moisture", "salinity", "fertility", "structure",
+              "disturbance", "organic matter", "soil type"}
+
+
+def strip_citations(text: str) -> str:
+    """Drop the verifier's `[Key]` citations for display; the row carries them."""
+    t = CITE_RE.sub("", text or "")
+    t = re.sub(r"[ \t]+([.,;:])", r"\1", t)
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+
+KEY_LABEL = {"ph": "pH", "soil ph": "soil pH", "ec": "EC"}
+
+
+def sentence_for(key: str, value: str) -> str:
+    """One indicator as a plain sentence, with the value kept verbatim."""
+    k = (key or "").strip()
+    kl = k.lower()
+    label = KEY_LABEL.get(kl, kl)
+    v = (value or "").strip().rstrip(".")
+    if not v:
+        return ""
+    # Values are database notes; lower-casing the first letter lets them sit in a
+    # sentence without changing a word ("None" -> "none", "High fertility" ...).
+    if v[:1].isupper() and not v[:2].isupper():
+        v = v[:1].lower() + v[1:]
+    if kl in {"general indicators", "other indicators"}:
+        return f"The {label} are {v}."
+    if kl.startswith("soil ") or kl in PLAIN_KEYS:
+        return f"The {label} is {v}."
+    return f"{k}: {v}."
+
+
+def naturalise(text: str) -> str:
+    """Rewrite the model's field-line register as sentences.
+
+    The 1B was trained to emit "For moisture: ... [Moisture]." and will not write
+    flowing prose even when asked; this converts that shape without touching a
+    value, and drops a leading "This is <plant>." that the bubble already says.
+    """
+    out = []
+    for s in re.split(r"(?<=[.!?])\s+", strip_citations(text)):
+        s = s.strip()
+        if not s:
+            continue
+        if re.match(r"(?i)^this is\b", s):
+            continue
+        m = (re.match(r"(?i)^for ([\w /-]{2,40}):\s*(.+)$", s)
+             or re.match(r"(?i)^([\w /-]{2,40}) reads? (.+)$", s)
+             or re.match(r"(?i)^on ([\w /-]{2,40}), it indicates (.+)$", s))
+        if m:
+            out.append(sentence_for(m.group(1), m.group(2)))
+        else:
+            out.append(s)
+    return " ".join(x for x in out if x)
+
+
+def clean_common(names, sci: str) -> str | None:
+    """The first usable vernacular name: no separators, no scientific name."""
+    for name in names or []:
+        c = (name or "").strip()
+        if not c or c.lower() == (sci or "").lower():
+            continue
+        # A name carrying a separator is a truncated source string, not a name.
+        if re.search(r"[/\\?]", c):
+            continue
+        c = c.strip(" -–—,;")
+        if c:
+            return c
+    return None
+
+
 def facts_for(sci: str, region: str):
     """DB row for a species: (facts, common_name) or (None, None)."""
     db = get_db()
@@ -345,8 +418,7 @@ def facts_for(sci: str, region: str):
     facts = {k: v for k, v in (r.get("indicators") or {}).items() if v}
     if not facts:
         return None, None
-    common = next((c for c in (r.get("common_names") or [])
-                   if c.lower() != sci.lower()), sci)
+    common = clean_common(r.get("common_names") or [], sci) or sci
     return facts, common
 
 
@@ -371,6 +443,7 @@ def chat_stream(base_url: str, messages: list, max_tokens: int = 260,
         "temperature": 0.0,
         "max_tokens": max_tokens,
         "stream": True,
+        "chat_template_kwargs": {"enable_thinking": False},
     }).encode()
     req = urllib.request.Request(
         f"{base_url.rstrip('/')}/v1/chat/completions", data=payload,
@@ -407,7 +480,7 @@ def narrate(msgs: list, facts: dict, base_url: str, emit=None,
             for delta in chat_stream(base_url, msgs, max_tokens=max_tokens):
                 parts.append(delta)
                 raw = "".join(parts)
-                emit("draft", {"text": strip_think(raw)})
+                emit("draft", {"text": strip_citations(strip_think(raw))})
         except (BrokenPipeError, ConnectionResetError):
             raise
         except Exception:  # noqa: BLE001 - fall back to the blocking call
@@ -420,10 +493,11 @@ def narrate(msgs: list, facts: dict, base_url: str, emit=None,
     used_template = False
     if not safe.strip():
         used_template = True
-        safe = " ".join([f"{k}: {v} [{k}]." for k, v in facts.items()]
-                        + ["Those are indicators only, not a prescription."])
+        safe = " ".join(
+            [sentence_for(k, v) for k, v in facts.items() if sentence_for(k, v)]
+            + ["Indicators only — not a prescription."])
     return {
-        "answer": _collapse_name_echo(strip_think(safe)),
+        "answer": naturalise(_collapse_name_echo(strip_think(safe))),
         "verification": {"ok": bool(report.get("ok")),
                          "violations": report.get("violations", [])},
         "template_fallback": used_template,
@@ -952,8 +1026,9 @@ def _turn_followup(s: dict, text: str, base_url: str, emit) -> dict:
     key = match_fact_key(text, facts)
     if key:
         return _finish(s, emit, "followup",
-                       f"{key}: {facts[key]} [{key}]. Those are indicators only, not a "
-                       "prescription.", source="database")
+                       sentence_for(key, facts[key])
+                       + " Indicators only — not a prescription.",
+                       source="database", species=sci, facts=facts)
 
     if not SUMMARY_RE.search(text):
         return _finish(s, emit, "handoff", handoff_answer(text, common, sci, facts),

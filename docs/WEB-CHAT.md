@@ -68,6 +68,26 @@ does hold and passes the decision on. When the question names an indicator the r
 lacks ("and salinity?"), it says so directly: *"I don't record salinity for Onion
 weed — the row holds General indicators."*
 
+## Presentation
+
+The bubble is prose, not a record dump. Three things make that true and none of
+them touch a fact:
+
+- the model is called with `enable_thinking: false` — otherwise MiniCPM-V's
+  template puts the whole answer in the reasoning channel and `content` comes
+  back empty, which used to trigger the template fallback (a field list);
+- the verifier's `[Key]` citations are stripped for display (`strip_citations`),
+  because the data row underneath is the citation;
+- the model's field-line register is rewritten into sentences
+  (`naturalise` / `sentence_for`): "For moisture: fresh to dry [Moisture]." →
+  "The moisture is fresh to dry."
+
+The 1B cannot do better than this on its own: asked to "rewrite as two natural
+sentences" it echoes the input, and an example-driven prompt still yields
+"X reads Y". Genuine flowing prose needs a code-side composer that paraphrases
+values (a product decision, because it edits wording) or a stronger narrator
+model. The data row is what makes the terse register acceptable meanwhile.
+
 ## Verification is unchanged
 
 Every model-produced answer still passes `repair_turn` before it is shown. The
@@ -108,7 +128,7 @@ message. Measured against the real 1B on CPU: first draft at 2.4 s, final at
 ## Tests
 
 ```bash
-.venv-augury/bin/python tests/test_web_chat.py    # 46 checks, no model, no network
+.venv-augury/bin/python tests/test_web_chat.py    # 49 checks, no model, no network
 .venv-augury/bin/python tests/run_all.py
 ```
 

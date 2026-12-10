@@ -139,6 +139,10 @@ def chat(base_url: str, messages: list, image: Path | None = None,
         "temperature": 0.0,
         "max_tokens": max_tokens,
         "stream": False,
+        # Without this the MiniCPM-V chat template opens a reasoning span and the
+        # answer lands in `reasoning_content`, leaving `content` empty — the app
+        # then shows its template fallback and the reading reads like a field list.
+        "chat_template_kwargs": {"enable_thinking": False},
     }).encode()
     req = urllib.request.Request(
         f"{base_url.rstrip('/')}/v1/chat/completions", data=payload,

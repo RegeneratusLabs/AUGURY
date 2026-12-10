@@ -242,8 +242,8 @@ def main() -> int:
         # 3 · follow-up naming one indicator answers from the row
         out = post(port, "/api/chat", {"session": sid, "text": "and salinity?"})
         check("narrow follow-up answered from the database",
-              out["message"]["text"].startswith("Salinity: low [Salinity]"),
-              out["message"]["text"][:50])
+              out["message"]["text"].startswith("The salinity is low"),
+              out["message"]["text"][:60])
 
         # 4 · out-of-row question gets the handoff, not the wall
         out = post(port, "/api/chat", {"session": sid, "text": "is it bad for sheep?"})
@@ -345,7 +345,7 @@ def main() -> int:
         out = post(port, "/api/chat", {"session": sid, "text": "what about ph?"})
         check("a row with Ph and Soil pH answers the pH question once",
               out["message"]["kind"] == "followup"
-              and out["message"]["text"].lower().count("ph:") == 1,
+              and out["message"]["text"].lower().count("the soil ph is") == 1,
               out["message"]["kind"] + ": " + out["message"]["text"][:70])
         out = post(port, "/api/chat", {"session": sid, "text": "what about the soil ph?"})
         check("'soil ph' on a two-spelling row still answers", 
@@ -354,10 +354,10 @@ def main() -> int:
         post(port, "/api/chat", {"session": sid, "species": "typha latifolia", "text": ""})
         out = post(port, "/api/chat", {"session": sid, "text": "is it salty soil?"})
         check("'salty' resolves to Salinity", out["message"]["kind"] == "followup"
-              and "Salinity" in out["message"]["text"], out["message"]["kind"])
+              and "salinity" in out["message"]["text"].lower(), out["message"]["kind"])
         out = post(port, "/api/chat", {"session": sid, "text": "it's waterlogged here"})
         check("'waterlogged' resolves to Moisture", out["message"]["kind"] == "followup"
-              and "Moisture" in out["message"]["text"], out["message"]["kind"])
+              and "moisture" in out["message"]["text"].lower(), out["message"]["kind"])
         out = post(port, "/api/chat", {"session": sid, "text": "what about saltbush?"})
         check("'saltbush' does not fire as a salt question",
               out["message"]["kind"] == "handoff", out["message"]["kind"] + ": "
@@ -413,6 +413,18 @@ def main() -> int:
         check("streamed final is verified", (final.get("verification") or {}).get("ok") is True)
         check("streamed final keeps the species lead", "capeweed" in final["text"].lower(),
               final["text"][:60])
+
+        # 9b · presentation: prose without citation brackets, clean common names
+        spoken = serve.naturalise(
+            "This is Sheeps sorrel sand / (Rumex acetosella). For moisture: fresh to dry "
+            "[Moisture]. Structure reads sandy; acid [Structure].")
+        check("citations are stripped from the spoken answer",
+              "[" not in spoken and "The moisture is fresh to dry." in spoken, spoken[:90])
+        check("the plant is named once, not by the model",
+              "This is" not in spoken, spoken[:60])
+        check("a junk common name yields to a clean one",
+              serve.clean_common(["Sheeps sorrel sand /", "Rumex acetosella", "sheep sorrel"],
+                                 "rumex acetosella") == "sheep sorrel")
 
         # 10 · legacy endpoints still answer, old shape intact
         out = post(port, "/api/text", {"text": "what does capeweed indicate?"})
