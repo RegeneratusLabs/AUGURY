@@ -174,10 +174,12 @@ Run the repository test suite (offline, no pytest):
 .venv-augury/bin/python tests/run_all.py
 ```
 
-Expected: `[tests] all 23 test file(s) passed`. Four of the tests read the photo
-gallery or the third-party test photographs, which are deliberately not shipped;
-on a clone without them they print a `[skip]` line naming the missing path and the
-suite still exits 0.
+Expected: `[tests] all 23 test file(s) passed`. Four of the test files contain
+tests that read the photo gallery, the field photographs or a built `index.faiss`,
+which are deliberately not shipped; on a clone without them those 13 individual
+tests each print a `[skip]` line naming the missing path and the suite still exits
+0. Everything that only reads tracked files still runs (for example 7 of the 9
+eval-manifest tests, 8 of 9 contract tests, 4 of 7 split tests).
 
 ## 5. Use it from the API
 

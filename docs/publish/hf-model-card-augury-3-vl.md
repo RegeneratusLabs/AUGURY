@@ -50,7 +50,7 @@ photo → retrieval (species) → database (indicator keys + values)
 | Asset | Size / SHA-256 | Home |
 |---|---|---|
 | `model.safetensors` — bf16 full fine-tune of every weight | 3,109,054,480 B · sha256 `97cb73caebd0f0a4b7010b9198bf5e0ae2a5cafec6e28554263759f7862c66e0` | this repo |
-| `config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`, `processor_config.json`, `preprocessor_config.json`, `chat_template.jinja` | 20,024,361 B total, of which `tokenizer.json` is 19,992,481 B | this repo |
+| `config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`, `processor_config.json`, `preprocessor_config.json`, `chat_template.jinja` | 20,004,361 B total, of which `tokenizer.json` is 19,992,481 B | this repo |
 | `gguf/augury-3-vl-Q4_K_M.gguf` — laptop/phone default | 677,408,960 B · sha256 `c7ec1b7aeb89cd8ee7958729c01130dd4ac07d3601eda96f051d7d2a9f723ff7` | this repo |
 | `gguf/augury-3-vl-f16.gguf` — unquantised reference text model | 2,024,370,880 B · sha256 `b8eb06a7553119e6dbaf17e611dae506b5c014e15f8df3742f24f9eac2478f4e` | this repo |
 | `gguf/augury-3-vl-mmproj-f16.gguf` — vision projector, **required** for image input | 1,108,763,712 B · sha256 `eef31e382ea72fb9974d97eba6e439f9f3b1edbae4dec38499f1ec8c1ed0645d` | this repo |
