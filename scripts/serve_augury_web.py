@@ -292,6 +292,13 @@ def sniff_ext(raw: bytes) -> str:
     return "jpg"
 
 
+def is_supported_image(raw: bytes) -> bool:
+    return (raw.startswith(b"\xff\xd8")          # JPEG
+            or raw.startswith(b"\x89PNG")         # PNG
+            or raw.startswith(b"GIF8")             # GIF
+            or raw[8:12] == b"WEBP")               # WebP
+
+
 def store_image(sid: str, raw: bytes) -> str:
     d = _session_dir(sid)
     d.mkdir(parents=True, exist_ok=True)
@@ -837,7 +844,12 @@ def _finish(s: dict, emit, kind: str, text: str, **extra) -> dict:
     s.setdefault("messages", []).append(msg)
     trim(s)
     save_session(s)
+    user = next((m for m in reversed(s.get("messages") or [])
+                 if m.get("role") == "user"), None)
     payload = {"session": s["id"], "message": msg}
+    if user is not None:
+        # The client swaps its local blob preview for this durable URL.
+        payload["user"] = user
     if emit is not None:
         emit("final", payload)
     return payload
@@ -903,6 +915,10 @@ def _turn_image(s: dict, question: str, b64: str, region: str, base_url: str,
         return _finish(s, emit, "error", "That image came through empty.")
     if len(raw) > MAX_IMAGE_BYTES:
         return _finish(s, emit, "error", "Image too large (12 MB limit).")
+    if not is_supported_image(raw):
+        return _finish(s, emit, "error",
+                       "That photo's format isn't supported here — save it as JPEG or PNG "
+                       "and send it again.")
 
     name = store_image(s["id"], raw)
     s["messages"].append({"role": "user", "text": question or "",
@@ -1349,7 +1365,12 @@ function chips(list, onPick){
 function addMessage(m){
   const wrap = el('div', 'msg ' + (m.role === 'user' ? 'user' : 'assistant'));
   if (m.role !== 'user') wrap.appendChild(el('div', 'who', 'AUGURY'));
-  if (m.image){ const im = el('img', 'thumb'); im.src = m.image; im.alt = 'Photo sent'; wrap.appendChild(im); }
+  if (m.image){
+    const im = el('img', 'thumb'); im.src = m.image; im.alt = 'Photo sent';
+    // A photo can age out of the session store; say so instead of a broken icon.
+    im.onerror = () => im.replaceWith(el('div', 'fine', 'Photo no longer available'));
+    wrap.appendChild(im);
+  }
   if (m.text){ wrap.appendChild(el('div', 'bubble', m.text)); }
   if (m.facts && Object.keys(m.facts).length) wrap.appendChild(factsBlock(m.facts));
   if (m.candidates && m.candidates.length){
@@ -1405,9 +1426,10 @@ async function send(payload){
   const intro = thread.querySelector('.intro');
   if (intro) intro.remove();
   retireChips();
-  clearAttach();
+  clearAttach(false);
   setBusy(true);
-  addMessage({role:'user', text: text, image: image ? image.url : null});
+  const sentBubble = addMessage({role:'user', text: text, image: image ? image.url : null});
+  const sentUrl = image ? image.url : null;
   input.value = ''; resize();
 
   const body = {session: state.sid, text: text, region: state.region};
@@ -1446,6 +1468,12 @@ async function send(payload){
           if (draft){ draft.wrap.remove(); draft = null; }
           state.sid = obj.session || state.sid;
           localStorage.setItem('augury_sid', state.sid);
+          if (sentUrl && obj.user && obj.user.image &&
+              (obj.user.text || '') === text){
+            const im = sentBubble.querySelector('img.thumb');
+            if (im) im.src = obj.user.image;
+            if (sentUrl.startsWith('blob:')) URL.revokeObjectURL(sentUrl);
+          }
           addMessage(obj.message);
         } else if (ev === 'error'){
           if (draft){ draft.wrap.remove(); draft = null; }
@@ -1463,6 +1491,11 @@ async function send(payload){
       const obj = await res.json();
       state.sid = obj.session || state.sid;
       localStorage.setItem('augury_sid', state.sid);
+      if (sentUrl && obj.user && obj.user.image && (obj.user.text || '') === text){
+        const im = sentBubble.querySelector('img.thumb');
+        if (im) im.src = obj.user.image;
+        if (sentUrl.startsWith('blob:')) URL.revokeObjectURL(sentUrl);
+      }
       addMessage(obj.message || {role:'assistant', text:'No answer came back.',
                                  kind:'error'});
     } catch (err2){
@@ -1475,8 +1508,11 @@ async function send(payload){
   }
 }
 
-function clearAttach(){
-  if (state.image && state.image.url.startsWith('blob:')) URL.revokeObjectURL(state.image.url);
+function clearAttach(revoke){
+  // A sent bubble keeps its blob URL until the server's durable one lands; revoking
+  // here made the just-sent photo show as a broken image.
+  if (revoke !== false && state.image && state.image.url.startsWith('blob:'))
+    URL.revokeObjectURL(state.image.url);
   state.image = null;
   $('#attach').innerHTML = '';
 }

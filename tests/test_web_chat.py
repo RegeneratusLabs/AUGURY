@@ -231,6 +231,9 @@ def main() -> int:
         check("transcript has the user turn and the reading", len(state["messages"]) == 2,
               str(len(state["messages"])))
         check("user turn carries the photo", state["messages"][0].get("image", "").startswith("/api/img/"))
+        check("the final turn returns the durable user photo",
+              out.get("user", {}).get("image") == state["messages"][0]["image"],
+              str(out.get("user")))
         img_path = state["messages"][0]["image"]
         _, ict, ibytes = get(port, img_path)
         check("stored photo round-trips byte-identical", ibytes == PNG, ict)
@@ -430,6 +433,13 @@ def main() -> int:
         out = post(port, "/api/text", {"text": "what does capeweed indicate?"})
         check("legacy /api/text still works", out["kind"] == "identified" and out["answer"],
               str(out.get("kind")))
+
+        out = post(port, "/api/chat", {
+            "image_b64": base64.b64encode(b"not an image at all").decode(),
+            "region": "Australia"})
+        check("a non-image payload is rejected, not stored as a broken photo",
+              out["message"]["kind"] == "error" and "format" in out["message"]["text"],
+              out["message"]["text"][:60])
 
         out = post(port, "/api/read", {"image_b64": "a"})
         check("legacy error carries the old `message` field",
