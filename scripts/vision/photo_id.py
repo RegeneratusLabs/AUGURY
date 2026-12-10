@@ -14,7 +14,7 @@ database-merged.json → formatter story. The model never generates facts.
 
 Usage:
     from photo_id import PhotoID
-    pid = PhotoID(index_dir="data/vision/index")
+    pid = PhotoID()                       # data/vision/index-v3 if present, else AUGURY_INDEX_DIR
     results = pid.identify("photo.jpg")   # [{"key","canonical","score"}, ...]
 """
 from __future__ import annotations
@@ -43,6 +43,33 @@ def _encoder_cache_dir() -> str | None:
     if (_REPO_HF_HUB / "models--facebook--dinov2-base").is_dir():
         return str(_REPO_HF_HUB)
     return None
+
+
+DEFAULT_INDEX_DIR = "data/vision/index"
+
+
+def resolve_index_dir(explicit: str | Path | None = None) -> Path:
+    """The retrieval index a fresh clone can actually search.
+
+    Precedence: an explicit argument, then AUGURY_INDEX_DIR, then the published
+    v3 index, then the author's dev index. The bundle in
+    RegeneratusLabs/augury-vision-index extracts to data/vision/index-v3 and is
+    the only index a public clone can obtain; data/vision/index is the local dev
+    build and is not tracked.
+    """
+    if explicit:
+        return Path(explicit)
+    env = os.environ.get("AUGURY_INDEX_DIR")
+    if env:
+        return Path(env)
+    repo = Path(__file__).resolve().parent.parent.parent
+    for rel in ("data/vision/index-v3", "data/vision/index"):
+        candidate = repo / rel
+        searchable = (candidate / "index.faiss").is_file() or (candidate / "embeddings.npy").is_file()
+        if (candidate / "keys.json").is_file() and searchable:
+            return candidate
+    return repo / DEFAULT_INDEX_DIR
+
 
 # Legacy constants, used when no calibration file is present (the v1 index, whose
 # raw-cosine score distribution these were originally picked for).
@@ -99,29 +126,41 @@ def registry_errors(known: set, canon_map: dict, alias_map: dict) -> list:
 
 
 class PhotoID:
-    def __init__(self, index_dir="data/vision/index", alias_map="data/vision/alias_map.json",
-                 canonical_map="data/vision/canonical_map.json", device: str = ""):
+    def __init__(self, index_dir: str | Path | None = None,
+                 alias_map: str | Path | None = None,
+                 canonical_map: str | Path | None = None, device: str = ""):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self.index_dir = Path(index_dir)
-        self.index = faiss.read_index(str(self.index_dir / "index.faiss"))
+        self.index_dir = resolve_index_dir(index_dir)
+        # Registries are repository artifacts, not cwd artifacts: a public clone
+        # may be run from any directory, and silently loading neither map would
+        # disable canonicalisation without failing anything.
+        repo = Path(__file__).resolve().parent.parent.parent
+        alias_map = Path(alias_map) if alias_map else repo / "data" / "vision" / "alias_map.json"
+        canonical_map = (Path(canonical_map) if canonical_map
+                         else repo / "data" / "vision" / "canonical_map.json")
         self.keys = json.loads((self.index_dir / "keys.json").read_text())
+        self.index = self._load_index()
         # every label this index can actually return — the anchor for canonical()
         self.known = set(self.keys)
         cache = _encoder_cache_dir()
         # local_files_only when reading the repo cache: this host is frequently
         # offline, and a cache hit must not turn into a network round-trip.
         encoder_kwargs = {"cache_dir": cache, "local_files_only": True} if cache else {}
+        encoder_id = os.environ.get("AUGURY_DINOV2_REPO", "facebook/dinov2-base")
+        revision = os.environ.get("AUGURY_DINOV2_REVISION") or None
+        if revision:
+            encoder_kwargs["revision"] = revision
         self.encoder = AutoModel.from_pretrained(
-            "facebook/dinov2-base", **encoder_kwargs).to(self.device).eval()
-        self.processor = AutoProcessor.from_pretrained("facebook/dinov2-base", **encoder_kwargs)
+            encoder_id, **encoder_kwargs).to(self.device).eval()
+        self.processor = AutoProcessor.from_pretrained(encoder_id, **encoder_kwargs)
 
         self.alias = {}
-        if Path(alias_map).exists():
-            self.alias = json.loads(Path(alias_map).read_text())
+        if alias_map.exists():
+            self.alias = json.loads(alias_map.read_text())
         # canonical key merge (duplicate gallery keys for the same plant)
         self.canon_map = {}
-        if Path(canonical_map).exists():
-            self.canon_map = json.loads(Path(canonical_map).read_text()).get("canonical", {})
+        if canonical_map.exists():
+            self.canon_map = json.loads(canonical_map.read_text()).get("canonical", {})
 
         # Fail loudly if the registries disagree with the index: a silent
         # mismatch here shows up later as a phantom accuracy gap.
@@ -151,6 +190,40 @@ class PhotoID:
         b = self.index_dir / "band_config.json"
         if b.exists():
             self.band_config.update(json.loads(b.read_text()))
+
+    def _load_index(self):
+        """Read index.faiss, or build it from the published embeddings.
+
+        The Hub bundle ships embeddings.npy — already L2-normalised and
+        PCA-whitened — but no faiss file, because a faiss build is not portable
+        across versions and would be a 25 MB duplicate of data already present.
+        An exact inner-product index over those vectors is the search the bands
+        were calibrated on, so building it here keeps the published asset and the
+        code in agreement without shipping a binary.
+        """
+        faiss_path = self.index_dir / "index.faiss"
+        if faiss_path.is_file():
+            return faiss.read_index(str(faiss_path))
+        emb_path = self.index_dir / "embeddings.npy"
+        if not emb_path.is_file():
+            raise FileNotFoundError(
+                f"no retrieval index in {self.index_dir}: expected index.faiss or "
+                f"embeddings.npy. Run `python scripts/setup_augury.py` to fetch the "
+                f"published index, or point AUGURY_INDEX_DIR at an existing one."
+            )
+        emb = np.load(emb_path).astype(np.float32)
+        if len(emb) != len(self.keys):
+            raise ValueError(
+                f"{emb_path} holds {len(emb)} vectors but keys.json holds "
+                f"{len(self.keys)} labels; the bundle is inconsistent."
+            )
+        index = faiss.IndexFlatIP(emb.shape[1])
+        index.add(emb)
+        try:
+            faiss.write_index(index, str(faiss_path))
+        except Exception:  # noqa: BLE001 - a read-only checkout still searches
+            pass
+        return index
 
     def canonical(self, key: str) -> str:
         """Resolve a raw gallery key to its canonical species key.
@@ -236,7 +309,9 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
-    ap.add_argument("--index-dir", default="data/vision/index")
+    ap.add_argument("--index-dir", default=None,
+                    help="index directory (env AUGURY_INDEX_DIR; default: "
+                         "data/vision/index-v3 when present, else data/vision/index)")
     ap.add_argument("--k", type=int, default=3)
     args = ap.parse_args()
     pid = PhotoID(index_dir=args.index_dir)
