@@ -127,32 +127,42 @@ def test_gating_adversarial_cases_are_runnable():
     assert "6.5" in invented["must_not_contain"]
 
 
-def _missing_input() -> str | None:
-    """The first data path this file needs that is not in this checkout.
+# Tests that read inputs a public clone does not have. Everything else in this
+# file asserts against committed artefacts (manifest.json and the scripts), so it
+# must keep running on a bare checkout.
+REQUIRES = {
+    "test_manifest_still_matches_its_inputs": (GALLERY, PHOTOS),
+    "test_field_photo_hashes_are_present": (PHOTOS,),
+}
 
-    These tests assert properties of the gallery and the field photographs; on a
-    public clone there is no such data to assert against, and failing would
-    report the code as broken when the input is deliberately absent.
+
+def _skip_line(name: str, paths: tuple[Path, ...]) -> str | None:
+    """The skip line for a test whose input is absent, or None if it can run.
+
+    The gallery is a 15 GB non-commercial aggregate and the field photographs are
+    third-party; neither is redistributable, so neither ships (RUN.md section 7).
     """
-    for path in (GALLERY, PHOTOS):
-        if not path.is_dir():
-            return str(path.relative_to(ROOT))
+    for path in paths:
+        if not path.exists():
+            return (
+                f"  [skip] {name}: {path.relative_to(ROOT)} is not in this "
+                f"checkout (the gallery/photo data is deliberately not shipped; "
+                f"see RUN.md section 7)"
+            )
     return None
 
 
 def main() -> int:
-    missing = _missing_input()
-    if missing:
-        print(
-            f"  [skip] test_eval_manifest.py: {missing} is not in this checkout "
-            f"(the gallery/photo data is deliberately not shipped; "
-            f"see RUN.md section 7)"
-        )
-        return 0
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]
     failures = []
+    skipped = 0
     for name, fn in tests:
+        skip = _skip_line(name, REQUIRES.get(name, ()))
+        if skip:
+            print(skip)
+            skipped += 1
+            continue
         try:
             fn()
             print(f"  [PASS] {name}")
@@ -162,7 +172,9 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             failures.append((name, f"{type(e).__name__}: {e}"))
             print(f"  [ERROR] {name}\n         {type(e).__name__}: {e}")
-    print(f"\n{len(tests)-len(failures)}/{len(tests)} eval-manifest tests passed")
+    passed = len(tests) - len(failures) - skipped
+    tail = f", {skipped} skipped (inputs not in this checkout)" if skipped else ""
+    print(f"\n{passed}/{len(tests)} eval-manifest tests passed{tail}")
     return 1 if failures else 0
 
 

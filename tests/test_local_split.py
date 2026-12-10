@@ -146,31 +146,44 @@ def test_split_is_hashed_into_the_eval_contract():
     )
 
 
-def _missing_input() -> str | None:
-    """Whether the gallery the committed split points at is in this checkout.
+# Tests that read files inside the unshipped gallery. Everything else in this
+# file asserts against the committed split and manifest, so it must keep running
+# on a bare checkout.
+REQUIRES = {
+    "test_split_is_regenerable_from_the_tracked_generator": (IMAGES,),
+    "test_no_photograph_is_on_both_sides": (IMAGES,),
+    "test_every_listed_file_exists": (IMAGES,),
+}
 
-    The generator rebuilds from `data/vision/images`, and every split assertion
-    either hashes or stats those files. On a public clone the gallery is absent,
-    so a failure here would report the captured bytes as missing, not the code.
+
+def _skip_line(name: str, paths: tuple[Path, ...]) -> str | None:
+    """The skip line for a test whose input is absent, or None if it can run.
+
+    The generator rebuilds from `data/vision/images`, and these tests hash or stat
+    the files it names. On a public clone the gallery is absent, so a failure
+    would report the captured bytes as missing, not the code.
     """
-    if not IMAGES.is_dir():
-        return str(IMAGES.relative_to(ROOT))
+    for path in paths:
+        if not path.exists():
+            return (
+                f"  [skip] {name}: {path.relative_to(ROOT)} is not in this "
+                f"checkout (the gallery/photo data is deliberately not shipped; "
+                f"see RUN.md section 7)"
+            )
     return None
 
 
 def main() -> int:
-    missing = _missing_input()
-    if missing:
-        print(
-            f"  [skip] test_local_split.py: {missing} is not in this checkout "
-            f"(the gallery/photo data is deliberately not shipped; "
-            f"see RUN.md section 7)"
-        )
-        return 0
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith("test_") and callable(f)]
     failures = []
+    skipped = 0
     for name, fn in tests:
+        skip = _skip_line(name, REQUIRES.get(name, ()))
+        if skip:
+            print(skip)
+            skipped += 1
+            continue
         try:
             fn()
             print(f"  [PASS] {name}")
@@ -180,7 +193,9 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             failures.append((name, f"{type(e).__name__}: {e}"))
             print(f"  [ERROR] {name}\n         {type(e).__name__}: {e}")
-    print(f"\n{len(tests)-len(failures)}/{len(tests)} split tests passed")
+    passed = len(tests) - len(failures) - skipped
+    tail = f", {skipped} skipped (inputs not in this checkout)" if skipped else ""
+    print(f"\n{passed}/{len(tests)} split tests passed{tail}")
     return 1 if failures else 0
 
 
