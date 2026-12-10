@@ -1,0 +1,17 @@
+# AUGURY runtime — reference lock, not a requirement.
+#
+# Resolved on Python 3.12.3, Linux x86_64, CPU only. These are the exact versions
+# the public pipeline was verified against on the author's machine; a GPU host or a
+# different OS will resolve different wheels (especially torch). Use requirements.txt
+# for the supported floor, and this file only when you need to reproduce this host.
+#
+# Install with the PyTorch CPU wheel index available:
+#   pip install -r requirements.lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.24.1
+faiss-cpu==1.16.0
+numpy==2.5.5
+pillow==12.2.0
+huggingface_hub==2.5.0
+safetensors==0.8.0
+tokenizers==0.23.3

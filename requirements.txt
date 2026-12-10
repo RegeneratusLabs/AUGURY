@@ -1,0 +1,29 @@
+# AUGURY runtime — retrieval (DINOv2 + FAISS), the web service, and the
+# llama.cpp client. The narrator itself is a separate binary, not a pip package.
+#
+# CPU-only installs: install torch from the CPU wheel index FIRST, then this file:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+#
+# GPU users: install the CUDA build of torch that matches the driver first
+# (https://pytorch.org/get-started/locally/), then this file. Nothing here pins a
+# CUDA version, because the right wheel depends on the host.
+
+# Encoder: transformers loads facebook/dinov2-base (AutoModel/AutoProcessor).
+# The floor is set by the AUGURY runtime, not by DINOv2: 5.x is what the repo was
+# verified against and what the model loader expects.
+torch>=2.4
+transformers>=5.18
+
+# Retrieval: exact inner-product search over the published embeddings. faiss-cpu
+# is the CPU build; PhotoID also builds index.faiss from embeddings.npy on first
+# load if the published bundle has no faiss file.
+faiss-cpu>=1.9
+numpy>=1.26
+
+# Images, Hugging Face downloads/cache, and the safetensors/tokenizer stack that
+# transformers uses for the encoder.
+pillow>=10
+huggingface_hub>=0.30
+safetensors>=0.4
+tokenizers>=0.20
