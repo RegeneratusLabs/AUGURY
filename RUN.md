@@ -27,8 +27,10 @@ question ───────────────────────�
 
 ## 2. What you need
 
-- **Python 3.10 or newer.** The setup and narrator scripts are stdlib/POSIX; the
-  retrieval, selfcheck, web service and tests run under the virtualenv.
+- **Python 3.10 or newer.** `run_narrator.sh` is POSIX shell; `setup_augury.py` is
+  standard-library only except the optional encoder prefetch, which uses
+  `huggingface_hub` from `requirements.txt`. The retrieval, selfcheck, web service
+  and tests need the virtualenv.
 - **About 6 GB free disk**: 1.8 GB of weights (677 MB Q4 narrator + 1.1 GB
   projector), a 25 MB retrieval index, about 0.35 GB for the DINOv2 encoder, and
   roughly 2 GB for the Python environment.
@@ -106,10 +108,14 @@ Open **http://127.0.0.1:8095**, send a photo, and ask a question in the same tur
 (*"what is this?"*). The default region is Australia; the page has a region
 selector.
 
-`setup_augury.py` and `run_narrator.sh` can be run with plain `python3` and `sh`
-because they have no third-party imports. `selfcheck.py`, the web service,
-`augury_chat.py` and the test suite need the virtualenv Python
-(`.venv-augury/bin/python` or an activated venv).
+The commands below assume the virtualenv is active, so `python3` is the venv
+interpreter. `run_narrator.sh` is plain `sh` and needs no Python. `setup_augury.py`
+is standard-library only apart from the encoder prefetch: run it with the venv
+Python and every step works, run it with a system Python that has none of
+`requirements.txt` and the prefetch is the one step that fails — add
+`--skip-encoder` to finish without it (the first photo then downloads the
+encoder). `selfcheck.py`, the web service, `augury_chat.py` and the test suite
+need the venv Python (`.venv-augury/bin/python` or an activated venv).
 
 To use an index kept somewhere else, pass `--index-dir` to the web service or set
 `AUGURY_INDEX_DIR`. The default resolution is: `--index-dir`, then
@@ -130,8 +136,9 @@ the repository root.
 
 Expected tail: `5 passed, 0 failed`. It reports the index vector count, the
 number of species, the calibrated bands, whether PCA whitening is present, the
-species-DB row count, and whether the canonical/alias registries agree with the
-index.
+species-DB lookup-key count, and whether the canonical/alias registries agree with
+the index. The lookup-key count (2,313) is larger than the species count (2,256)
+because aliases and merged duplicates are keys too.
 
 Check the narrator as well:
 
@@ -145,18 +152,19 @@ Check the web service and one typed turn (start the web service first):
 .venv-augury/bin/python scripts/selfcheck.py --web-url http://127.0.0.1:8095 --base-url http://127.0.0.1:8091
 ```
 
-Check the full photo path with a real image:
+Check the full photo path with a real image. `--base-url` is what makes the
+narrator row report instead of saying `[SKIP] narrator /health`:
 
 ```bash
 .venv-augury/bin/python scripts/selfcheck.py --web-url http://127.0.0.1:8095 \
-    --photo /path/to/photo.jpg
+    --base-url http://127.0.0.1:8091 --photo /path/to/photo.jpg
 ```
 
 The same path by name:
 
 ```bash
 .venv-augury/bin/python scripts/selfcheck.py --web-url http://127.0.0.1:8095 \
-    --species "Cirsium vulgare"
+    --base-url http://127.0.0.1:8091 --species "Cirsium vulgare"
 ```
 
 Run the repository test suite (offline, no pytest):
@@ -164,6 +172,11 @@ Run the repository test suite (offline, no pytest):
 ```bash
 .venv-augury/bin/python tests/run_all.py
 ```
+
+Expected: `[tests] all 23 test file(s) passed`. Four of the tests read the photo
+gallery or the third-party test photographs, which are deliberately not shipped;
+on a clone without them they print a `[skip]` line naming the missing path and the
+suite still exits 0.
 
 ## 5. Use it from the API
 
@@ -186,7 +199,7 @@ A photo turn. The image is raw base64, not a data URL:
 ```bash
 curl -s http://127.0.0.1:8095/api/chat \
   -H 'Content-Type: application/json' \
-  -d "{\"text\": \"what is this?\", \"image_b64\": \"$(base64 -w0 photo.jpg)\"}"
+  -d "{\"text\": \"what is this?\", \"image_b64\": \"$(base64 photo.jpg | tr -d '\n')\"}"
 ```
 
 Both return:
@@ -198,7 +211,7 @@ Both return:
     "role": "assistant",
     "kind": "identified",
     "text": "The soil pH is ...",
-    "species": "cirsium vulgare",
+    "species": "Cirsium vulgare",
     "facts": {"Soil pH": "...", "Moisture": "..."}
   }
 }

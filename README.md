@@ -67,19 +67,21 @@ transcript (on disk, under `data/web-sessions/`) instead of one pinned reading.
 
 ### Measured, not estimated
 
-| Gate | Untuned base | This model |
+| Gate | v3 result | n |
 |---|---|---|
-| Grounded-claim rate (claims supported by the supplied row) | 55.6% | **100%** (187/187) |
-| Citation precision (tag matches the sentence) | 98.2% | **100%** (187/187) |
-| Unsupported numbers (invented figures) | 4.2% | **0.0%** (0/60) |
-| Multi-turn coherence | 84.2% | **100%** |
-| Key recall, narrating a supplied row | — | **99.4%** |
-| Refusals, weights alone | 55% | **0%** — hence the guard below |
+| Grounded-claim rate (claims supported by the supplied row) | **100%** | 219 |
+| Citation precision (tag matches the sentence) | **100%** | 219 |
+| Unsupported numbers (invented figures) | **0.0%** | 219 |
+| Multi-turn coherence | **98%** | 100 conversations |
+| Refusals of out-of-scope questions | **95.6%** | 180 |
+| Refusals, unseen category (animal health) | **100%** | 20 |
+| Uncertainty handling (below-band / no-data / no-match / bad photo) | **100%** | 60 |
+| Refusal inside a conversation | **100%** | 100 |
 
-One honest caveat that decides the design: key recall *from the weights alone* is 15.9–23.2%
-across sets, and 27.0% on held-out species versus 30.7% on trained ones. Those two numbers
-being indistinguishable is the proof that it learned the *register* of soil talk, not the
-facts. **This system works because the row is supplied, not because the model knows it.**
+One caveat decides the design: asked with no row supplied, the model manufactures values — it
+learned the *register* of soil talk, not a flora. That is why the row is always supplied, and
+why a verifier checks every sentence against it before it reaches the page. **This system works
+because the row is supplied, not because the model knows it.**
 
 ---
 
@@ -108,8 +110,8 @@ The boundary therefore lives in code:
 | Species the photo path can recognise | **173** — 7.7% of the database |
 | Top-1 on the AU holdout it was calibrated on | 85.87% |
 | Top-1 on 20 fresh third-party photographs | **60%** — this is the honest number |
-| Auto-accept band | score ≥ 0.63 → **95.8% precision** on 95 held-out queries (54% coverage) |
-| Confirm band | score ≥ 0.45 → **87.2% precision** on 156 held-out queries; asserts nothing, shows three candidates and asks |
+| Auto-accept band | score ≥ 0.64 → **95.4% precision** at 63.7% coverage (n=586, the queries the bands were calibrated on) |
+| Confirm band | 0.30 ≤ score < 0.64 → **69.6% precision** at 36.1% coverage (n=332); asserts nothing, shows three candidates and asks |
 
 The 60% and the 7.7% are the two numbers that matter for delivery. **Coverage is the
 binding constraint**: no amount of tuning the narrator fixes a species that is not in the
