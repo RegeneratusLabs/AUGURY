@@ -1097,14 +1097,14 @@ PAGE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F7F3EA">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>AUGURY — read your soil</title>
 <style>
+  /* One palette, always the warm paper one. The OS dark scheme used to swap in a
+     dark-green page; on a phone in dark mode that is not the reader we designed. */
   :root{--bg:#F7F3EA;--panel:#fffdf7;--fg:#1d2118;--muted:#6b7264;--line:#e2dbcb;
-        --accent:#43603F;--accent-fg:#fff;--user:#4d6b48;--warn:#8a5a1a;--shadow:0 1px 2px rgba(29,33,24,.05)}
-  @media (prefers-color-scheme:dark){:root{--bg:#14170F;--panel:#1c2118;--fg:#eef0e6;
-        --muted:#a3a897;--line:#333a2c;--accent:#9fc48f;--accent-fg:#14170F;--user:#2f3f2a;
-        --warn:#e0a355;--shadow:none}}
+        --accent:#43603F;--accent-fg:#fff;--user:#4d6b48;--warn:#8a5a1a;
+        --shadow:0 1px 2px rgba(29,33,24,.05); color-scheme:light}
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;
@@ -1114,18 +1114,18 @@ PAGE = r"""<!doctype html>
          padding-top:calc(12px + env(safe-area-inset-top));
          border-bottom:1px solid var(--line);background:var(--bg)}
   .brand{font-weight:700;letter-spacing:.02em}
-  .brand span{color:var(--muted);font-weight:400;font-size:.78rem;margin-left:6px}
+  .brand span{color:var(--muted);font-weight:400;font-size:.82rem;margin-left:6px}
   header .sp{flex:1}
-  select{font:inherit;font-size:.8rem;padding:7px 9px;border-radius:9px;border:1px solid var(--line);
+  select{font:inherit;font-size:.9rem;padding:8px 10px;border-radius:9px;border:1px solid var(--line);
          background:var(--panel);color:var(--fg)}
   .new{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:9px;
-       font:inherit;font-size:.8rem;padding:7px 10px;cursor:pointer}
+       font:inherit;font-size:.9rem;padding:8px 12px;cursor:pointer}
   #thread{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;
           padding:16px 14px 8px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
   .msg{max-width:88%;display:flex;flex-direction:column;gap:5px}
   .msg.user{align-self:flex-end;align-items:flex-end}
   .msg.assistant{align-self:flex-start;align-items:flex-start}
-  .who{font-size:.7rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .who{font-size:.76rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
   .bubble{background:var(--panel);border:1px solid var(--line);border-radius:16px;
           padding:11px 14px;white-space:pre-wrap;word-wrap:break-word;box-shadow:var(--shadow)}
   .user .bubble{background:var(--user);border-color:transparent;color:#fff;
@@ -1141,7 +1141,7 @@ PAGE = r"""<!doctype html>
   td.k{color:var(--muted);width:36%;padding-right:10px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .chip{border:1px solid var(--accent);background:transparent;color:var(--accent);
-        border-radius:99px;padding:8px 13px;font:inherit;font-size:.9rem;cursor:pointer}
+        border-radius:99px;padding:9px 15px;font:inherit;font-size:.95rem;cursor:pointer}
   .chip:hover{background:var(--accent);color:var(--accent-fg)}
   footer{flex:0 0 auto;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
          border-top:1px solid var(--line);background:var(--bg)}
@@ -1154,11 +1154,11 @@ PAGE = r"""<!doctype html>
   .composer textarea{flex:1;border:0;background:transparent;color:var(--fg);font:inherit;
                      resize:none;max-height:120px;padding:8px 0;outline:none;line-height:1.4}
   .icon{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
-        background:var(--bg);color:var(--fg);font-size:1.05rem;cursor:pointer;display:grid;
-        place-items:center;padding:0}
+        display:grid;place-items:center;padding:0;
+        background:var(--bg);color:var(--fg);cursor:pointer}
   .icon:disabled{opacity:.4}
   .icon.send{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-  .fine{color:var(--muted);font-size:.72rem;text-align:center;margin-top:7px}
+  .fine{color:var(--muted);font-size:.78rem;text-align:center;margin-top:7px}
   input[type=file]{display:none}
   .intro{max-width:100%}
   .intro .bubble{white-space:normal}
@@ -1183,11 +1183,23 @@ PAGE = r"""<!doctype html>
   <input type="file" id="cam" accept="image/*" capture="environment">
   <input type="file" id="lib" accept="image/*">
   <div class="composer">
-    <button class="icon" id="pickCam" title="Take a photo" aria-label="Take a photo">📷</button>
-    <button class="icon" id="pickLib" title="Upload a photo" aria-label="Upload a photo">🖼</button>
+    <button class="icon" id="pickCam" title="Take a photo" aria-label="Take a photo">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg>
+    </button>
+    <button class="icon" id="pickLib" title="Upload a photo" aria-label="Upload a photo">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>
+    </button>
     <textarea id="in" rows="1" placeholder="What's growing in your paddock?"
               aria-label="Message"></textarea>
-    <button class="icon send" id="send" title="Send" aria-label="Send">↑</button>
+    <button class="icon send" id="send" title="Send" aria-label="Send">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+    </button>
   </div>
   <div class="fine">Facts come from the database, never the model. No photographs leave this machine.</div>
 </div></footer>
