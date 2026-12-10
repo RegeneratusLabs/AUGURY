@@ -78,7 +78,9 @@ def main() -> int:
     ap.add_argument("--image", default=None)
     ap.add_argument("--text", default=None)
     ap.add_argument("--region", default="Australia")
-    ap.add_argument("--index-dir", default="data/vision/index")
+    ap.add_argument("--index-dir", default=None,
+                    help="index directory (env AUGURY_INDEX_DIR; default: "
+                         "data/vision/index-v3 when present, else data/vision/index)")
     ap.add_argument("--max-tokens", type=int, default=260)
     ap.add_argument("--show-report", action="store_true")
     args = ap.parse_args()

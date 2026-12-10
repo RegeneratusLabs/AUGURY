@@ -40,6 +40,8 @@ Turns are routed in this order, and the order is load-bearing:
     6. a typed species lookup
 
 Backend model is llama-server: AUGURY_BASE_URL (default http://127.0.0.1:8091).
+Retrieval index: --index-dir or AUGURY_INDEX_DIR (default data/vision/index-v3 when it
+exists, else data/vision/index). The published bundle extracts to index-v3.
 Usage:
     .venv-augury/bin/python scripts/serve_augury_web.py --port 8095
 """
@@ -1747,9 +1749,19 @@ def main() -> int:
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8095)
     ap.add_argument("--base-url", default="http://127.0.0.1:8091")
+    ap.add_argument("--index-dir", default=None,
+                    help="retrieval index directory (env AUGURY_INDEX_DIR; default: "
+                         "data/vision/index-v3 when present, else data/vision/index)")
     args = ap.parse_args()
 
     Handler.base_url = args.base_url
+
+    # Resolve once, before any request warms the encoder: the module-level
+    # INDEX_DIR is only the last-resort default, and the published bundle lives
+    # in index-v3, not in the untracked dev directory.
+    global INDEX_DIR
+    from photo_id import resolve_index_dir
+    INDEX_DIR = resolve_index_dir(args.index_dir)
 
     def warm():
         """Load the DB and the vision encoder before the first farmer waits on them."""
@@ -1762,7 +1774,8 @@ def main() -> int:
     threading.Thread(target=warm, daemon=True).start()
 
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"AUGURY chat on http://{args.host}:{args.port}  (model: {args.base_url})", flush=True)
+    print(f"AUGURY chat on http://{args.host}:{args.port}  "
+          f"(model: {args.base_url}, index: {INDEX_DIR})", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
