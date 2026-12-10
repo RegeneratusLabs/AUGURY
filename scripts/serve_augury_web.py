@@ -6,10 +6,12 @@ A phone-facing HTTP service over the REAL runtime path, not a raw model:
     photo -> PhotoID (DINOv2 + FAISS) -> species | top-3 confirm | honest unknown
           -> species DB facts -> model narration -> verify/repair -> guard -> answer
 
-The point of this file is that no answer reaches a user without having passed
-`repair_turn` against the facts that produced it, and that a low-confidence match
-asks instead of asserting. A raw model endpoint confabulates on a bare photo;
-this one cannot, because every factual sentence is checked against the DB row.
+The point of this file is that no *final* answer reaches a user without having
+passed `repair_turn` against the facts that produced it, and that a low-confidence
+match asks instead of asserting. A raw model endpoint confabulates on a bare
+photo; this one cannot, because every factual sentence is checked against the DB
+row. (While streaming, the in-progress draft is shown dimmed and labelled; it is
+replaced by the verified text, never presented as the reading.)
 
 The surface is a **chat**: one turn carries an optional photo *and* an optional
 question, the session keeps a transcript, and a farmer can type "I have this
@@ -29,11 +31,12 @@ Endpoints:
 
 Turns are routed in this order, and the order is load-bearing:
 
-    1. an explicit candidate choice (a chip from a confirm turn)
-    2. a typed reply that names one of the pending candidates
+    1. an explicit candidate choice (a chip from a confirm turn), or a turn that
+       is only a candidate's name
+    2. a turn that is only a plant name -> resolve and read/switch that species
     3. the management guard          (before anything can answer a spray question)
     4. smalltalk / help              (so "hi" is not answered "no species matched")
-    5. a follow-up on the pinned reading
+    5. a follow-up on the pinned reading (species switch, then key, then prose)
     6. a typed species lookup
 
 Backend model is llama-server: AUGURY_BASE_URL (default http://127.0.0.1:8091).
@@ -50,6 +53,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import time
 import traceback
 import urllib.request
@@ -185,12 +189,25 @@ def load_session(sid: str | None, region: str = "Australia") -> dict:
         if p.is_file():
             try:
                 s = json.loads(p.read_text())
+                if not isinstance(s, dict):
+                    raise ValueError("session file is not an object")
                 for k, v in blank_session(sid, region).items():
                     s.setdefault(k, v)
-                s["messages"] = s.get("messages") or []
+                # A hand-edited or truncated file must degrade to an empty thread,
+                # not take the whole session down with a 500 on every turn.
+                if not isinstance(s.get("messages"), list):
+                    s["messages"] = []
+                if not isinstance(s.get("facts"), dict):
+                    s["facts"] = {}
+                if not isinstance(s.get("candidates"), list):
+                    s["candidates"] = []
+                s["messages"] = [m for m in s["messages"] if isinstance(m, dict)]
+                for k in ("created", "updated"):
+                    if not isinstance(s.get(k), (int, float)):
+                        s[k] = _now()
                 SESSIONS[sid] = s
                 return s
-            except (OSError, ValueError):
+            except (OSError, ValueError, TypeError, AttributeError):
                 pass
     s = blank_session(sid if sid and SESSION_ID_RE.match(sid) else _new_sid(), region)
     SESSIONS[s["id"]] = s
@@ -198,10 +215,25 @@ def load_session(sid: str | None, region: str = "Australia") -> dict:
     return s
 
 
+def prune_images(s: dict) -> None:
+    """Delete photos no surviving message references (transcript is capped)."""
+    d = _session_dir(s["id"])
+    if not d.is_dir():
+        return
+    keep = {str(m.get("image") or "").rsplit("/", 1)[-1] for m in s.get("messages") or []}
+    try:
+        for f in d.glob("img_*"):
+            if f.name not in keep:
+                f.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
 def save_session(s: dict) -> None:
     s["updated"] = _now()
     if len(s.get("messages") or []) > MAX_MESSAGES:
         del s["messages"][:-MAX_MESSAGES]
+    prune_images(s)
     try:
         d = _session_dir(s["id"])
         d.mkdir(parents=True, exist_ok=True)
@@ -409,8 +441,10 @@ def reading_prompt(common: str, sci: str, facts: dict) -> str:
 
 # ── conversational routing ──────────────────────────────────────────────────
 
+# Deliberately whole-turn: "hi, is it bad for sheep?" is a question, not a greeting.
 GREETING_RE = re.compile(
-    r"^\s*(hi+|hey|hello|g'?day|good (morning|afternoon|evening)|yo|howdy)\b", re.I)
+    r"^\s*(?:hi+|hey|hello|g'?day|good (?:morning|afternoon|evening)|yo|howdy)\b"
+    r"[\s!,.…]*(?:there|folks|mate)?[\s!,.…]*$", re.I)
 THANKS_RE = re.compile(r"\b(thanks|thank you|cheers|ta|appreciated|nice one)\b", re.I)
 HELP_RE = re.compile(
     r"\b(what can you do|how does (this|it) work|how do (you|i) (use|start)|"
@@ -427,13 +461,15 @@ SUMMARY_RE = re.compile(
     r"what does (it|this|that) (all )?mean|put it|indicate|indicates|indicators?)\b",
     re.I)
 
+# Patterns, not bare words: `\bsalt\b` must not fire on "Saltbush", and
+# `\bph\b` must not fire on "Typha". Stems keep their suffix.
 KEY_ALIASES = {
-    "salinity": ["salinity", "salt", "saline", "brackish"],
-    "ph": ["ph", "acid", "alkaline", "acidity", "alkalinity"],
-    "moisture": ["moisture", "water", "drain", "wet", "dry", "damp"],
-    "fertility": ["fertility", "nutrient", "nitrogen", "fertile", "phosph"],
-    "structure": ["structure", "compaction", "compacted", "texture"],
-    "disturbance": ["disturbance", "disturbed", "trampl"],
+    "salinity": [r"salinity", r"salt", r"salt(?:y|ed|ier|iest)", r"salin\w*", r"brackish"],
+    "ph": [r"ph", r"acid\w*", r"alkaline?", r"alkalinity"],
+    "moisture": [r"moisture", r"water", r"waterlogg\w*", r"drain\w*", r"wet", r"dry", r"damp"],
+    "fertility": [r"fertility", r"nutrient\w*", r"nitrogen", r"fertile", r"phosph\w*"],
+    "structure": [r"structure", r"compact\w*", r"texture"],
+    "disturbance": [r"disturb\w*", r"trampl\w*"],
 }
 
 # Topics the row cannot answer. Each gets its own honest sentence instead of the
@@ -470,18 +506,38 @@ def is_identity_question(text: str) -> bool:
 def match_fact_key(text: str, facts: dict) -> str | None:
     """Which indicator is this question *about*, if exactly one?"""
     t = (text or "").lower()
-    hits = set()
+    found: dict[str, str] = {}
     for key in facts:
-        kl = key.lower()
-        base = kl.replace("soil ", "")
-        if kl in t or (base and base in t) or (kl == "soil ph" and re.search(r"\bph\b", t)):
-            hits.add(key)
-    for canon, words in KEY_ALIASES.items():
-        if any(re.search(rf"\b{w}", t) for w in words):
+        kl = key.lower().strip()
+        forms = [kl] + ([kl[5:]] if kl.startswith("soil ") else [])
+        for form in forms:
+            if not form:
+                continue
+            # "Ph" (161 rows) and "pH" are short enough to sit inside ordinary
+            # words ("photosynthesis", "graph"), so they need word boundaries.
+            hit = (re.search(rf"\b{re.escape(form)}\b", t)
+                   if len(form) <= 3 else form in t)
+            if not hit:
+                continue
+            # "Ph" and "Soil pH" in the same row are one indicator, not two.
+            if form not in found or len(key) > len(found[form]):
+                found[form] = key
+            break
+    for canon, patterns in KEY_ALIASES.items():
+        if any(re.search(rf"\b{p}\b", t) for p in patterns):
             for key in facts:
                 if canon in key.lower():
-                    hits.add(key)
-    return hits.pop() if len(hits) == 1 else None
+                    if canon not in found or len(key) > len(found[canon]):
+                        found[canon] = key
+    # "Ph" and "Soil pH" can both fire through different forms ("ph" vs
+    # "soil ph"); they are one indicator. Keep the richer key.
+    merged: dict[str, str] = {}
+    for form, key in found.items():
+        canon = form[5:] if form.startswith("soil ") else form
+        if canon not in merged or len(key) > len(merged[canon]):
+            merged[canon] = key
+    keys = list(merged.values())
+    return keys[0] if len(keys) == 1 else None
 
 
 def name_in_text(name: str, text: str) -> bool:
@@ -567,6 +623,58 @@ def smalltalk_reply(text: str, s: dict) -> dict | None:
     return None
 
 
+def norm_name(text: str) -> str:
+    """Lower-case, punctuation-free, single-spaced — for name comparisons."""
+    t = re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower())
+    return " ".join(t.split())
+
+
+def is_name_choice(text: str, sci: str, common: str | None = None) -> bool:
+    """The turn is just one of these names (a chip tap), not a sentence about it.
+
+    "Sow thistle" is a database common name and also begins with a management
+    verb, so the guard must not treat a chip tap as advice.
+    """
+    t = norm_name(text)
+    if not t:
+        return False
+    names = {norm_name(sci), norm_name(common or ""), norm_name(sci_label(sci))}
+    names.discard("")
+    return t in names
+
+
+def pure_candidate(text: str, candidates: list) -> dict | None:
+    """A typed candidate name that is the whole turn."""
+    t = norm_name(text)
+    if not t:
+        return None
+    for c in candidates or []:
+        if t in {norm_name(c.get("canonical")), norm_name(c.get("common"))}:
+            return c
+    return None
+
+
+def resolve_pure_name(text: str) -> str | None:
+    """The species this turn is *only* the name of, if that is what it is."""
+    t = norm_name(text)
+    if not t or len(t.split()) > 4:
+        return None
+    try:
+        hits = get_db().search(text, top_n=1) or []
+    except Exception:  # noqa: BLE001
+        return None
+    if not hits or (hits[0].get("score") or 0) < 0.9:
+        return None
+    names = [hits[0].get("scientific_name") or ""] + list(hits[0].get("common_names") or [])
+    if not any(norm_name(n) == t for n in names if n):
+        return None
+    return hits[0]["scientific_name"]
+
+
+def pure_species_name(text: str) -> bool:
+    return resolve_pure_name(text) is not None
+
+
 def match_candidate(text: str, candidates: list) -> dict | None:
     """Resolve "the second one", "the capeweed", or a pasted binomial."""
     t = text or ""
@@ -584,6 +692,27 @@ def match_candidate(text: str, candidates: list) -> dict | None:
     return None
 
 
+def same_plant(a: str | None, b: str | None) -> bool:
+    """Do these two DB names denote the same plant?
+
+    The canonical registry is the authority (it maps "spear thistle" to the same
+    group as "cirsium vulgare"). Facts are NOT identity: 323 groups of distinct
+    species share a byte-identical indicator row, so comparing facts would
+    conflate oregano with yellow sweetclover.
+    """
+    if not a or not b:
+        return False
+    if norm_name(a) == norm_name(b):
+        return True
+    try:
+        group = getattr(get_db(), "_canonical_group", None)
+        if callable(group):
+            return bool(set(group(a.lower())) & set(group(b.lower())))
+    except Exception:  # noqa: BLE001
+        pass
+    return False
+
+
 def maybe_new_species(text: str, current: str | None) -> str | None:
     """A turn that names another species switches the reading to it.
 
@@ -595,7 +724,10 @@ def maybe_new_species(text: str, current: str | None) -> str | None:
     except Exception:  # noqa: BLE001
         return None
     for h in hits:
-        if (h.get("score") or 0) < 0.9:
+        # A match inside a sentence scores lower than a bare name (0.71 for
+        # "what about water hyacinth?"); the presence check below is the real
+        # guard against a false friend, so the score floor is only a sanity net.
+        if (h.get("score") or 0) < 0.6:
             continue
         names = [h.get("scientific_name") or ""] + list(h.get("common_names") or [])
         if not any(name_in_text(n, text) for n in names if n):
@@ -719,6 +851,10 @@ def _turn_image(s: dict, question: str, b64: str, region: str, base_url: str,
         tmp.unlink(missing_ok=True)
 
     if verdict == "unknown" or not results:
+        if question and is_management_question(question):
+            return _finish(s, emit, "declined",
+                           management_reply(s.get("common"), s.get("facts") or {}),
+                           headline="Management question")
         tail = (f" We can still talk about {s['common']} if that's useful."
                 if s.get("species") else "")
         return _finish(s, emit, "unknown",
@@ -727,6 +863,11 @@ def _turn_image(s: dict, question: str, b64: str, region: str, base_url: str,
                        "and flowers may help." + tail)
 
     if verdict == "confirm":
+        # Do not offer a choice mid-management question; resolve it first, next turn.
+        if question and is_management_question(question):
+            return _finish(s, emit, "declined",
+                           management_reply(s.get("common"), s.get("facts") or {}),
+                           headline="Management question")
         cands = _ask([{"canonical": r["canonical"],
                        "common": common_for(r["canonical"]) or r["canonical"],
                        "score": round(float(r["score"]), 4)} for r in results])
@@ -740,9 +881,21 @@ def _turn_image(s: dict, question: str, b64: str, region: str, base_url: str,
     score = round(float(results[0]["score"]), 4)
     facts, common = facts_for(sci, region)
     if not facts:
+        if question and is_management_question(question):
+            return _finish(s, emit, "declined",
+                           management_reply(common or sci, {}),
+                           headline="Management question", species=sci)
         return _finish(s, emit, "no_facts",
                        f"I can recognise this as {sci_label(sci)}, but my database has no indicator "
                        "data for it, so I won't invent a reading.", species=sci)
+    if question and is_management_question(question):
+        # Name the plant, keep the indicators, decline the advice — in that order.
+        s["species"], s["common"], s["score"] = sci, common or sci, score
+        s["facts"], s["candidates"] = facts, []
+        return _finish(s, emit, "declined",
+                       management_reply(common or sci, facts),
+                       headline="Management question",
+                       species=sci, common=common or sci, facts=facts)
     return _read_species(s, sci, common or sci, facts, score, question or "",
                          base_url, emit)
 
@@ -770,22 +923,37 @@ def _turn_followup(s: dict, text: str, base_url: str, emit) -> dict:
                        "moment ago — ask me about any indicator in it.",
                        species=sci, common=common, facts=facts, score=score)
 
-    key = match_fact_key(text, facts)
-    if key:
-        return _finish(s, emit, "followup",
-                       f"{key}: {facts[key]} [{key}]. Those are indicators only, not a "
-                       "prescription.", source="database")
-
+    # A sentence that names another plant switches the reading *before* the key
+    # matcher: "what about water hyacinth?" contains "water", and answering it
+    # from the pinned row's [Moisture] would be confidently about the wrong plant.
     new_sci = maybe_new_species(text, sci)
     if new_sci:
         facts2, common2 = facts_for(new_sci, s.get("region") or "Australia")
+        if not facts2:
+            # Do not fall through to the pinned row: that answers the wrong plant.
+            return _finish(s, emit, "no_facts",
+                           f"I can recognise {sci_label(new_sci)}, but my database has no "
+                           "indicator data for it.", species=new_sci)
         if facts2:
+            if same_plant(new_sci, sci):
+                shown = _headline(s.get("common") or sci, sci_label(sci))
+                return _finish(s, emit, "identified",
+                               f"That's {shown} — the same row as the reading above. Ask me "
+                               "about any indicator in it.",
+                               species=sci, common=s.get("common"), facts=facts,
+                               score=s.get("score"))
             named = _headline(common2 or new_sci, sci_label(new_sci))
             lead = (f"That's {named}."
                     if is_identity_question(text)
                     else f"{named} is the other one.")
             return _read_species(s, new_sci, common2 or new_sci, facts2, None,
                                  text, base_url, emit, lead=lead)
+
+    key = match_fact_key(text, facts)
+    if key:
+        return _finish(s, emit, "followup",
+                       f"{key}: {facts[key]} [{key}]. Those are indicators only, not a "
+                       "prescription.", source="database")
 
     if not SUMMARY_RE.search(text):
         return _finish(s, emit, "handoff", handoff_answer(text, common, sci, facts),
@@ -839,6 +1007,18 @@ def run_turn(s: dict, text: str, image_b64: str | None, region: str,
     try:
         if species:
             s["messages"].append({"role": "user", "text": text or species, "ts": _now()})
+            facts, common = facts_for(species, s["region"])
+            # The guard runs before the read: a chip tap that carries "should I spray
+            # it?" must not become a reading with the question dropped. A tap that is
+            # *only* the species name is a choice, not advice.
+            if is_management_question(text) and not is_name_choice(text, species, common):
+                s["species"], s["common"] = species, common or species
+                s["facts"] = facts or {}
+                s["candidates"] = []
+                return _finish(s, emit, "declined",
+                               management_reply(common or species, facts or {}),
+                               headline="Management question", species=species,
+                               facts=facts or {})
             return _turn_species(s, species, text, s["region"], base_url, emit)
 
         if image_b64:
@@ -847,19 +1027,55 @@ def run_turn(s: dict, text: str, image_b64: str | None, region: str,
         if not text:
             return _finish(s, emit, "error", "Say something, or send a photo.")
 
-        # A typed reply to a confirm turn is a candidate choice, not a new question.
+        # A turn that is only a candidate's name is a choice, not advice — even
+        # when the name starts with a management verb ("Sow thistle").
+        if s.get("candidates"):
+            pick = pure_candidate(text, s["candidates"])
+            if pick and pick.get("canonical"):
+                s["messages"].append({"role": "user", "text": text, "ts": _now()})
+                return _turn_species(s, pick["canonical"], text, s["region"],
+                                     base_url, emit)
+
+        # A bare plant name is a lookup, not a sentence about acting on the land
+        # ("sow thistle" is a species; "sow" is also a management verb). It must
+        # never fall into the pinned row's key matcher: "Typha latifolia" would
+        # otherwise be answered with the current species' [Ph].
+        named = resolve_pure_name(text)
+        if named:
+            s["messages"].append({"role": "user", "text": text, "ts": _now()})
+            facts2, common2 = facts_for(named, s["region"])
+            if s.get("facts") and same_plant(named, s.get("species")):
+                # An alias entry of the plant already pinned (the DB carries
+                # "Spear thistle" as well as "Cirsium vulgare").
+                shown = _headline(s.get("common") or s.get("species"), sci_label(s.get("species")))
+                return _finish(s, emit, "identified",
+                               f"That's {shown} — the same row as the reading above. Ask me "
+                               "about any indicator in it.",
+                               species=s.get("species"), common=s.get("common"),
+                               facts=s.get("facts"), score=s.get("score"))
+            if facts2:
+                return _read_species(s, named, common2 or named, facts2, None, text,
+                                     base_url, emit,
+                                     lead=f"That's {_headline(common2 or named, sci_label(named))}.")
+            return _finish(s, emit, "no_facts",
+                           f"I can recognise {sci_label(named)}, but my database has no "
+                           "indicator data for it.", species=named)
+
+        # The guard comes before ordinal candidate matching: "should I spray the
+        # second one?" is advice-seeking, not a choice, even though it carries an
+        # ordinal, and before any lookup sentence.
+        if is_management_question(text):
+            s["messages"].append({"role": "user", "text": text, "ts": _now()})
+            reply = management_reply(s.get("common") or s.get("species"),
+                                     s.get("facts") or {})
+            return _finish(s, emit, "declined", reply, headline="Management question")
+
         if s.get("candidates"):
             pick = match_candidate(text, s["candidates"])
             if pick:
                 s["messages"].append({"role": "user", "text": text, "ts": _now()})
                 return _turn_species(s, pick["canonical"], text, s["region"],
                                      base_url, emit)
-
-        if is_management_question(text):
-            s["messages"].append({"role": "user", "text": text, "ts": _now()})
-            reply = management_reply(s.get("common") or s.get("species"),
-                                     s.get("facts") or {})
-            return _finish(s, emit, "declined", reply, headline="Management question")
 
         talk = smalltalk_reply(text, s)
         if talk:
@@ -1061,6 +1277,8 @@ function addMessage(m){
 
 function addDraft(){
   const wrap = el('div', 'msg assistant');
+  // Screen readers announce additions to the live region; the draft is unverified.
+  wrap.setAttribute('aria-hidden', 'true');
   wrap.appendChild(el('div', 'who', 'AUGURY'));
   const b = el('div', 'bubble draft', 'Reading…');
   wrap.appendChild(b);
@@ -1271,6 +1489,8 @@ def legacy_payload(payload: dict) -> dict:
         "verification": m.get("verification"),
         "session": payload.get("session"),
     }
+    if m.get("kind") == "error":
+        out["message"] = m.get("text")
     if m.get("candidates"):
         out["candidates"] = [{"key": c["canonical"], "canonical": c["canonical"],
                               "score": c.get("score")} for c in m["candidates"]]
@@ -1407,6 +1627,17 @@ def main() -> int:
     args = ap.parse_args()
 
     Handler.base_url = args.base_url
+
+    def warm():
+        """Load the DB and the vision encoder before the first farmer waits on them."""
+        for load in (get_db, get_pid):
+            try:
+                load()
+            except Exception:  # noqa: BLE001 - a cold path is slower, not broken
+                pass
+
+    threading.Thread(target=warm, daemon=True).start()
+
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"AUGURY chat on http://{args.host}:{args.port}  (model: {args.base_url})", flush=True)
     try:

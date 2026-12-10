@@ -153,3 +153,6 @@ data/reports/smoke*.json
 # local build artefacts
 dist/
 .pytest_cache/
+
+# web chat sessions (transcripts + photos)
+data/web-sessions/

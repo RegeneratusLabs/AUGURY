@@ -22,7 +22,7 @@ truth; code enforces the boundary.*
 | Path | What it is | State |
 |---|---|---|
 | **Name lookup** — [`augury.html`](augury.html) | One ~1 MB HTML file. Opens from `file://`, no server, no install, no network, no model. Type a weed's name, get the database row with its sources. | **Shipped** |
-| **Photo reading** — [`scripts/serve_augury_web.py`](scripts/serve_augury_web.py) | A phone web page: photograph a weed → retrieval names it → database row → narrates → verifies → answers. Includes follow-up questions about a reading. | **Working**, single machine |
+| **Chat reader** — [`scripts/serve_augury_web.py`](scripts/serve_augury_web.py) | A phone chat page: send a photo and a question in the same turn (*"I have this growing in my paddock, what is it?"*) → retrieval names it → database row → narrates → verifies → answers, then keeps the thread. Follow-ups, species switches, candidate confirmation and an honest handoff for questions the row cannot answer. | **Working**, single machine |
 | **Published models** | [`RegeneratusLabs/augury-2-vl`](https://huggingface.co/RegeneratusLabs/augury-2-vl) (vision narrator, MiniCPM-V 4.7 1B, with GGUF + projector) and [`augury-1b`](https://huggingface.co/RegeneratusLabs/augury-1b) (the earlier text-only formatter) | **On the Hub** |
 | **Android app** — [`augury-android/`](augury-android/) | The Compose app: on-device retrieval, artifact downloads, its `SpeciesStore.kt` is the reference the single-file app's search was ported from | **No APK built** |
 
@@ -34,7 +34,9 @@ Everything else in the tree supports those two.
 ## The runtime path
 
 ```
-photo ──▶ retrieval (DINOv2 + FAISS over a curated gallery)
+a chat turn: photo (optional) + a question (optional)
+             ▼
+        retrieval (DINOv2 + FAISS over a curated gallery)
              │  auto-accept │ ambiguous → asks you which of 3 │ unknown → says so
              ▼
         species DB row (the 12 indicator keys for that species + region)
@@ -45,8 +47,12 @@ photo ──▶ retrieval (DINOv2 + FAISS over a curated gallery)
              ▼
         management guard ── declines "what should I spray?" before generation
              ▼
-        answer + the source row, side by side
+        answer in the thread, with the source row folded under it
 ```
+
+The surface is now a chat, but a turn is still the same pipeline: what changed is
+that the question and the photo travel together, and the session keeps the
+transcript (on disk, under `data/web-sessions/`) instead of one pinned reading.
 
 ### What each step is permitted to do
 
@@ -201,9 +207,12 @@ to anyone else.
 span, and without this flag every answer arrives in the model's *reasoning* channel and a
 chat UI shows an empty bubble.
 
-Endpoints: `GET /` (mobile page, camera and library upload) · `GET /health` ·
-`POST /api/read` `{image_b64}` or `{species}` · `POST /api/text` `{text}` ·
-`POST /api/followup` `{session, text}`.
+Endpoints: `GET /` (chat page, camera/upload and composer) · `GET /health` ·
+`GET /api/session/<sid>` (restore a transcript) · `POST /api/chat` `{session, text,
+image_b64, region, species}` (text and photo in one turn) · `POST /api/chat/stream`
+(same body, SSE: `meta`, `draft`, `final`) · `GET /api/img/<sid>/<name>`. The older
+`/api/read`, `/api/text` and `/api/followup` endpoints still answer, mapped onto the
+same turn router.
 
 Follow-ups are scoped to the pinned reading, and narrow ones ("and salinity?") are answered
 from the database row rather than generated — the tuned 1B re-narrates the entire row when
@@ -251,7 +260,7 @@ committed file, so a stale artefact fails the suite.
   `pillow` and `numpy`; the versions used are only recorded in `.venv-augury`, which is ignored.
 - **No APK.** The Android path is source-only; `augury-android/` builds with Gradle against a
   device.
-- **Session state is in memory.** Restarting the web service clears pinned readings.
+- **Web sessions survive a restart** (transcripts and photos under `data/web-sessions/`, an in-memory cache in front, 14-day TTL); pinned readings used to be memory-only. The Android app's state is still on-device.
 - **The photo path has not yet been re-thresholded.** A margin rule (top-1 ≥ 0.55 and ≥ 0.10
   clear of #2) would convert near-misses into confident answers, and must be validated on
   `scripts/vision/eval_index.py` before it ships — loosening a 95.8%-precision band is not a
@@ -261,6 +270,7 @@ committed file, so a stale artefact fails the suite.
 
 ## Docs
 
+- [The chat surface — turn contract, routing, sessions, streaming](docs/WEB-CHAT.md)
 - [Single-file app — design & data contract](docs/SINGLEFILE-APP.md)
 - [Release decision: what ships, what keeps moving](docs/RELEASE-DECISION-2026-10-08.md)
 - [VLM fine-tune plan](docs/VLM-FINETUNE-PLAN-2026-11-30.md) · [Technical stack](docs/technical-stack.md) · [Data roadmap](docs/data-roadmap.md)
