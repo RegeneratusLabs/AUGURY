@@ -32,7 +32,8 @@ question ───────────────────────�
   `huggingface_hub` from `requirements.txt`. The retrieval, selfcheck, web service
   and tests need the virtualenv.
 - **About 6 GB free disk**: 1.8 GB of weights (677 MB Q4 narrator + 1.1 GB
-  projector), a 25 MB retrieval index, about 0.35 GB for the DINOv2 encoder, and
+  projector), a 24.7 MB retrieval bundle that becomes about 50 MB once extracted
+  and the faiss index is built, about 0.65 GB for the DINOv2 encoder cache, and
   roughly 2 GB for the Python environment.
 - **About 6 GB RAM** while the Q4 narrator is resident. Close other large apps
   first.
