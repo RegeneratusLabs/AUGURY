@@ -285,7 +285,7 @@ committed file, so a stale artefact fails the suite.
 - **Web sessions survive a restart** (transcripts and photos under `data/web-sessions/`, an in-memory cache in front, 14-day TTL); pinned readings used to be memory-only. The Android app's state is still on-device.
 - **The photo path has not yet been re-thresholded.** A margin rule (top-1 ≥ 0.55 and ≥ 0.10
   clear of #2) would convert near-misses into confident answers, and must be validated on
-  `scripts/vision/eval_index.py` before it ships — loosening a 95.8%-precision band is not a
+  `scripts/vision/eval_index.py` before it ships — loosening a 95.4%-precision band is not a
   free win.
 - **CPU only, and slow.** About 13–17 s per photo on an idle 6-core machine, one request at a
   time; a busy machine is much slower.
