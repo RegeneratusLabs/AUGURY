@@ -4,10 +4,14 @@ Status: ready to implement. Owner: code profile. Repo: `~/projects/AUGURY`.
 
 ## Why this exists
 
-The 2026-12-02/03 MiniCPM-V 4.7 1B run was audited against the OpenBMB UltraData
-L0–L4 data-governance standard. The model's narration behaviour is good; the data
-pipeline has five defects that either wasted the run or corrupted the measurement.
-This spec builds the missing QA layer so the next run can't repeat them.
+The 2026-12-02/03 MiniCPM-V 4.7 1B run was audited against the checklist in §1
+below — AUGURY's own. The thresholds and checks are ours to defend: OpenBMB's
+L0–L4 paper (arXiv:2602.09003) proposes the tiered framework and reports
+training experiments validating it, but publishes no conformance criteria,
+numeric quality thresholds or audit procedure that an external project could be
+measured against. The model's narration behaviour is good; the data pipeline
+has five defects that either wasted the run or corrupted the measurement. This
+spec builds the missing QA layer so the next run can't repeat them.
 
 Audit findings, measured on the real files (reproduce these exactly — they are the
 acceptance test):
@@ -36,8 +40,8 @@ and never mutates an existing training file in place — it writes new paths.
 
 ### 1. `scripts/qa/dataset_audit.py`
 
-Scores one or more corpora against the UltraData-derived checklist and prints a
-table plus a JSON report.
+Scores one or more corpora against the AUGURY data gate and prints a table plus
+a JSON report.
 
 ```
 python scripts/qa/dataset_audit.py \
@@ -48,7 +52,8 @@ python scripts/qa/dataset_audit.py \
   [--fail-on-breach]
 ```
 
-Checks, each emitting `pass | warn | fail` with the measured number:
+Checks, each emitting `pass | warn | fail` (or `skipped` where a check cannot be
+computed), with the measured number:
 
 1. `schema` — every line parses, has `messages`, alternates user/assistant, non-empty.
 2. `dedup` — duplicates keyed on (normalised prompt, normalised answer, image tuple);
@@ -66,6 +71,25 @@ Checks, each emitting `pass | warn | fail` with the measured number:
 8. `grounding` — for rows where the prompt contains a `Facts for` block, every number
    in the answer must appear in that block. This must read 0 violations on the current
    corpus and is the one check that stays green.
+
+Added with the v1 gate, and part of what the gate actually runs:
+
+9. `followup_narrowing` — a narrow follow-up must cite exactly one key, not re-cite the
+   whole row (the v1 lane answered 53/273 that way, and taught the runtime defect the
+   README documents). Pass at ≥95%, warn at ≥80%, fail under.
+10. `conversation_horizon` — share of rows carrying two or more exchanges, measured as
+    `len(messages) >= 5` (system plus two exchanges). Pass at ≥10%, warn at ≥5%, fail
+    under; the plan targets 20%.
+11. `name_echo` — an answer that echoes any name as its own parenthetical, e.g.
+    `eleocharis palustris (eleocharis palustris)` — the form the v1 repairer missed. Any
+    hit fails.
+12. `identity_consistency` — every row that carries `meta.species` must resolve to a key
+    or a `scientific_name` in `database-merged.json`; pass at ≥95%, fail below, with no
+    warn band. Rows without `meta.species` are excluded from the denominator; check 7
+    covers them.
+13. `image_invariance` — diagnostic, never gating: the share of image rows whose answer
+    names the supplied species. A low share means the vision tower is decorative, and
+    those rows should not be counted as vision training.
 
 `--fail-on-breach` exits 1 if any check is `fail`. Exit 0 otherwise.
 

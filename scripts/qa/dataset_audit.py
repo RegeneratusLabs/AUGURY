@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """AUGURY — dataset_audit.py
 
-Scores one or more corpora against the UltraData-derived checklist that the
-2026-12-02/03 MiniCPM-V run failed. The findings table in
-``docs/DATA-GATE-SPEC.md`` is the acceptance test: run this on
-``data/training/sft/train.jsonl`` and every number should come back.
+Scores one or more corpora against the AUGURY data gate that the
+2026-12-02/03 MiniCPM-V run failed. The checks and thresholds are our own, not
+derived from OpenBMB's L0–L4 framework (arXiv:2602.09003), which reports
+training experiments but publishes no conformance criteria, numeric thresholds
+or audit procedure. The findings table in ``docs/DATA-GATE-SPEC.md`` is the
+acceptance test: run this on ``data/training/sft/train.jsonl`` and every number
+should come back.
 
     python scripts/qa/dataset_audit.py \
       --corpus data/training/sft/train.jsonl \
