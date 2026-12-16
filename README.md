@@ -17,6 +17,20 @@ narrates the row it is handed. Ask it to answer from memory and it invents numbe
 row is always supplied, a verifier checks every sentence against it, and a code guard declines
 management advice (*"what should I spray?"*) before the model runs.
 
+## The field reader
+
+![AUGURY's field reader on desktop: a plant photo, a question and an answer in one chat thread, with candidate species cards showing reference photos](docs/release-v3.1.0/screenshots/confirm-photos-desktop.png)
+
+The web reader is now a field chat on the shared Pinax theme — paper and ink, moss and brass,
+self-hosted type, no external requests. A photo, a question and the answer share one thread;
+the source row folds out under the answer, and the streamed draft is dimmed until it is
+verified.
+
+When a photo is uncertain, AUGURY asks which of three candidates it is and puts a reference
+photo under each species name rather than guessing. Those photos come from a private local
+reference gallery: they are absent on a fresh clone, which falls back to text chips, and only
+permitted licences (cc0, cc-by, cc-by-sa) are used.
+
 ## What it achieves
 
 | | |
@@ -46,11 +60,11 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 python3 scripts/setup_augury.py        # 1.8 GB of weights + 24.7 MB index, sha256-checked
 sh scripts/run_narrator.sh             # terminal 1: llama-server on :8091
-.venv-augury/bin/python scripts/serve_augury_web.py   # terminal 2: chat page on :8095
+.venv-augury/bin/python scripts/serve_augury_web.py   # terminal 2: field reader on :8095
 ```
 
-Open **http://127.0.0.1:8095**, send a plant photo and a question. `POST /api/chat` does the
-same from code. Full walkthrough, API and troubleshooting: [RUN.md](RUN.md).
+Open **http://127.0.0.1:8095** (the field reader) and send a plant photo and a question.
+`POST /api/chat` does the same from code. Full walkthrough, API and troubleshooting: [RUN.md](RUN.md).
 
 Prove the install:
 
@@ -68,6 +82,7 @@ no network.
 | | |
 |---|---|
 | [`scripts/serve_augury_web.py`](scripts/serve_augury_web.py) | the chat reader: photo and question in one turn, sessions, follow-ups |
+| [`web/`](web/) | the field reader's static page, the shared Pinax theme files, self-hosted fonts |
 | [`scripts/vision/photo_id.py`](scripts/vision/photo_id.py) | DINOv2 + FAISS retrieval, calibrated accept/confirm bands |
 | [`scripts/species_lookup.py`](scripts/species_lookup.py) | the database lookup — the only source of facts |
 | [`scripts/verify_claims.py`](scripts/verify_claims.py), [`scripts/management_guard.py`](scripts/management_guard.py) | the two boundaries, in code |
@@ -82,6 +97,9 @@ The model, the retrieval index and the database live on the Hub:
 ## Limits
 
 - **Coverage.** 173 of 2,256 species. Raising it is the next real piece of work.
+- **Reference photos need the local gallery.** Candidate cards show one only when the local
+  gallery holds a permitted image; a fresh clone gets the text chips, and the gallery is not
+  shipped.
 - **Retrieval comes first.** If it names the wrong plant, the answer is confidently wrong; the
   verifier catches invented numbers, not a misidentified species.
 - **CPU only, and slow.** ~13–17 s per photo on an idle 6-core machine.
@@ -92,8 +110,9 @@ The model, the retrieval index and the database live on the Hub:
 
 ## Docs and licence
 
-[Run guide](RUN.md) · [Release notes](docs/release-notes-v3.0.0.md) ·
-[Chat surface](docs/WEB-CHAT.md) · [Release: v3.0.0](https://github.com/RegeneratusLabs/AUGURY/releases/tag/v3.0.0)
+[Run guide](RUN.md) · [Release notes](docs/release-notes-v3.1.0.md) ·
+[Chat surface](docs/WEB-CHAT.md) · [Release: v3.1.0](https://github.com/RegeneratusLabs/AUGURY/releases/tag/v3.1.0)
+· [Previous: v3.0.0](https://github.com/RegeneratusLabs/AUGURY/releases/tag/v3.0.0)
 
 Apache-2.0 code · CC-BY-4.0 database · the retrieval index is derived from a non-commercial
 photo gallery and inherits that constraint; no photographs are redistributed. Indicators only —

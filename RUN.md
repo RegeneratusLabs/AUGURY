@@ -224,6 +224,11 @@ Both return:
 `declined`, `handoff`, `chat`, `error`. Keep `session` and send it back to
 continue the thread; the server pins the species and its row to the session.
 `region` defaults to `Australia`; `species` selects a candidate chip directly.
+A `confirm` reply's candidates may carry an optional `example` object (`src`,
+`credit`, and an `href` when a source URL is known). `GET /api/example/<url-quoted
+canonical>` serves that reference photo from the local gallery when a permitted
+file is present; the key is omitted when none is. The gallery is not part of a
+fresh clone, so candidate cards fall back to text chips there.
 
 Streaming uses the same body and emits server-sent events (`meta`, `draft`,
 `final`, `error`):

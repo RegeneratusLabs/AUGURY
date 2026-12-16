@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>AUGURY v3.1.0 — Read the soil. Name the weed.</title>
+<link rel="stylesheet" href="../../web/theme/fonts.css">
+<style>
+  :root {
+    --paper: #f1ecde;
+    --surface: #fbf8f0;
+    --surface-2: #f6f1e4;
+    --ink: #142019;
+    --ink-2: #36473b;
+    --muted: #5f675b;
+    --line: rgba(20, 32, 25, 0.14);
+    --line-soft: rgba(20, 32, 25, 0.075);
+    --moss: #24563d;
+    --moss-deep: #10231a;
+    --brass: #b3894f;
+    --brass-soft: #c9a56f;
+    --cream: #f4efe1;
+    --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(900px 620px at 102% -12%, rgba(179, 137, 79, 0.24), transparent 62%),
+      radial-gradient(860px 640px at -8% 112%, rgba(36, 86, 61, 0.15), transparent 62%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+
+  /* Hairline inset frame, like the edge of a field guide plate. */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(20, 32, 25, 0.09);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  .left {
+    position: absolute;
+    left: 58px;
+    top: 50px;
+    width: 468px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mark {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    box-shadow: 0 16px 28px -18px rgba(16, 35, 26, 0.85);
+  }
+
+  .brand-text {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 29px;
+    line-height: 1;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+  }
+
+  .version {
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: #75561f;
+    background: #f5ebd7;
+    border: 1px solid rgba(117, 86, 31, 0.16);
+    border-radius: 999px;
+    padding: 7px 10px 6px;
+    white-space: nowrap;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 46px 0 15px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .eyebrow .rule {
+    flex: none;
+    width: 26px;
+    height: 1px;
+    background: var(--brass);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 360;
+    font-size: 68px;
+    line-height: 0.93;
+    letter-spacing: -0.038em;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 330;
+    color: var(--moss);
+  }
+
+  .lede {
+    max-width: 424px;
+    margin: 24px 0 0;
+    font-size: 19.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .lede strong {
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .foot {
+    position: absolute;
+    left: 58px;
+    bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .fact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.25;
+    color: var(--muted);
+  }
+
+  .fact::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 1px;
+    background: var(--brass);
+  }
+
+  .url {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+  }
+
+  .url::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 1px;
+    background: var(--brass);
+  }
+
+  /* The confirm step, cut straight from the field-reader screenshot. */
+  .stage {
+    position: absolute;
+    right: 52px;
+    top: 44px;
+    width: 592px;
+    height: 542px;
+    overflow: hidden;
+    border-radius: 36px;
+    background-color: var(--moss-deep);
+    background-image:
+      radial-gradient(430px 360px at 88% -14%, rgba(201, 165, 111, 0.24), transparent 68%),
+      radial-gradient(520px 420px at 4% 116%, rgba(47, 107, 76, 0.42), transparent 66%);
+    box-shadow: 0 34px 60px -34px rgba(16, 35, 26, 0.75);
+  }
+
+  .stage::before,
+  .stage::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .stage::before {
+    width: 430px;
+    height: 430px;
+    right: -172px;
+    top: -198px;
+    border: 1px solid rgba(201, 165, 111, 0.28);
+  }
+
+  .stage::after {
+    width: 372px;
+    height: 372px;
+    right: -144px;
+    top: -170px;
+    border: 4px dashed rgba(201, 165, 111, 0.22);
+  }
+
+  .shot {
+    position: absolute;
+    left: 27px;
+    top: 72px;
+    width: 538px;
+    height: 394px;
+    overflow: hidden;
+    border: 1px solid rgba(20, 32, 25, 0.2);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: 0 26px 46px -26px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Crop the mobile confirm screenshot to the confirm bubble + the three candidate
+     cards: source is 780x1688, rendered 536px wide; the crop starts at y=752. */
+  .shot img {
+    position: absolute;
+    left: 0;
+    top: -518px;
+    width: 536px;
+    height: auto;
+    display: block;
+  }
+
+  .stage-note {
+    position: absolute;
+    left: 30px;
+    bottom: 27px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(244, 239, 225, 0.72);
+  }
+
+  .stage-note::before {
+    content: "";
+    flex: none;
+    width: 20px;
+    height: 1px;
+    background: var(--brass-soft);
+  }
+
+  .stage-top {
+    position: absolute;
+    left: 30px;
+    top: 29px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    color: var(--cream);
+  }
+
+  .stage-top .label {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--cream);
+  }
+
+  .stage-top .sub {
+    font-size: 11.5px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    color: var(--brass-soft);
+  }
+
+  .stage-dot {
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--brass-soft);
+    box-shadow: 0 0 0 5px rgba(201, 165, 111, 0.14);
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="left">
+    <div class="brand">
+      <img class="mark" src="../../web/augury-mark.svg" alt="">
+      <div class="brand-text">
+        <span class="brand-name">AUGURY</span>
+        <span class="version">v3.1.0</span>
+      </div>
+    </div>
+
+    <p class="eyebrow"><span class="rule"></span>A reader for what grows</p>
+
+    <h1>Read the soil. <br><em>Name the weed.</em></h1>
+
+    <p class="lede">The new field-reader look: Pinax paper and ink, with a
+      <strong>reference photo under every candidate</strong> in the confirm step.</p>
+  </div>
+
+  <div class="foot">
+    <p class="fact">Facts come from the database, never the model.</p>
+    <div class="url">github.com/RegeneratusLabs/AUGURY</div>
+  </div>
+
+  <div class="stage">
+    <span class="stage-top">
+      <span class="label">The confirm step</span>
+      <span class="sub">v3.1.0</span>
+    </span>
+    <span class="stage-dot" aria-hidden="true"></span>
+    <div class="shot">
+      <img src="screenshots/confirm-photos-mobile.png"
+           alt="AUGURY confirm step showing three candidate weeds, each with a reference photo, name and credit">
+    </div>
+    <span class="stage-note">Reference photo, name, credit</span>
+  </div>
+</main>
+</body>
+</html>
