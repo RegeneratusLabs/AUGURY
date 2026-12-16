@@ -1,0 +1,230 @@
+/* Pinax theme — the shared visual system for the field apps.
+   Keep this file identical in Pinax, AUGURY and Phyllomancy. App-specific
+   layouts live in each app's own stylesheet, built on these tokens. */
+
+:root {
+  --paper: #f1ecde;
+  --paper-deep: #e9e2d0;
+  --surface: #fbf8f0;
+  --surface-2: #f6f1e4;
+  --ink: #142019;
+  --ink-2: #36473b;
+  --muted: #5f675b;
+  --line: rgba(20, 32, 25, 0.14);
+  --line-soft: rgba(20, 32, 25, 0.075);
+  --moss: #24563d;
+  --moss-deep: #10231a;
+  --moss-bright: #2f6b4c;
+  --brass: #b3894f;
+  --brass-soft: #c9a56f;
+  --clay: #9c4e30;
+  --cream: #f4efe1;
+  --ok: #2f6a48;
+  --danger: #9a3c2d;
+  --radius: 24px;
+  --shadow-sm: 0 1px 2px rgba(20, 32, 25, 0.05), 0 22px 46px -36px rgba(20, 32, 25, 0.5);
+  --shadow-lg: 0 1px 2px rgba(20, 32, 25, 0.05), 0 34px 70px -42px rgba(20, 32, 25, 0.55);
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --greek: "GFS Didot", "Palatino Linotype", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1100px 620px at 92% -8%, rgba(179, 137, 79, 0.16), transparent 60%),
+    radial-gradient(900px 600px at -6% 24%, rgba(36, 86, 61, 0.1), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--moss);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+  border-radius: 7px;
+}
+
+::selection {
+  background: rgba(179, 137, 79, 0.28);
+}
+
+/* ---------- shared type & controls ---------- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow .rule {
+  flex: none;
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--brass);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--active {
+  color: #1f5438;
+  background: #e3eee4;
+  border-color: rgba(31, 84, 56, 0.15);
+}
+
+.badge--ready {
+  color: #75561f;
+  background: #f5ebd7;
+  border-color: rgba(117, 86, 31, 0.15);
+}
+
+.badge--idle {
+  color: var(--muted);
+  background: rgba(20, 32, 25, 0.035);
+  border-color: var(--line-soft);
+}
+
+.badge--warn {
+  color: #875813;
+  background: #f8eee0;
+  border-color: rgba(135, 88, 19, 0.16);
+}
+
+.badge--error {
+  color: #8d382b;
+  background: #f8e6e0;
+  border-color: rgba(141, 56, 43, 0.16);
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  color: var(--cream);
+  background: var(--moss-deep);
+  box-shadow: 0 10px 22px -14px rgba(16, 35, 26, 0.85);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #183626;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  color: var(--ink-2);
+  background: rgba(251, 248, 240, 0.4);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--moss);
+  border-color: var(--moss);
+}
+
+.btn-meta {
+  font-weight: 420;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 11.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

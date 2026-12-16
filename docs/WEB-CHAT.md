@@ -21,6 +21,25 @@ POST /api/chat  {session?, text?, image_b64?, region?, species?}
 candidates?, verification?}`. The client renders that; it does not compose
 anything.
 
+## Look and direction
+
+The page is static: `web/index.html`, `web/app.css`, `web/app.js` and `web/theme/`,
+served by the same stdlib Python server, with no build step. It uses the shared Pinax
+theme — paper and ink, moss and brass, with Fraunces, Instrument Sans and IBM Plex
+Mono self-hosted under `web/theme/fonts/` (the shared theme also carries GFS Didot for
+the Πίναξ wordmark). No external requests or font services are used.
+`web/theme/theme.css`, `web/theme/fonts.css` and the font binaries are the shared Pinax
+theme files.
+
+One thread and one composer: a turn can carry a photo and a question together, and the
+answer lands in the thread. The source row folds out under the answer; the streamed
+draft is shown dimmed until the verified text replaces it. The layout holds down to
+320 px. `?embed=1` hides the AUGURY brand so the page can sit inside the Pinax shell.
+
+A low-confidence confirm shows candidate cards: a reference photo under each species
+name when the local gallery has one (see below), and a text chip when it does not.
+Clicking a card selects the species, the same as a chip.
+
 ## Turn routing, in order
 
 The order is load-bearing, not incidental:
@@ -88,6 +107,29 @@ sentences" it echoes the input, and an example-driven prompt still yields
 values (a product decision, because it edits wording) or a stronger narrator
 model. The data row is what makes the terse register acceptable meanwhile.
 
+### Candidate reference photos
+
+A `confirm` candidate may carry an optional `example` so the bubble can show a
+reference photo beneath the species name:
+
+```json
+{"src": "/api/example/cirsium%20vulgare", "credit": "iNaturalist · CC0",
+ "href": "https://www.inaturalist.org/photos/768461513"}
+```
+
+`src` is `GET /api/example/<url-quoted canonical>`, which serves the image bytes
+from the local reference gallery (`data/vision/images/<canonical>/` and its
+`sources.jsonl` sidecar). The gallery is a private local working copy: never
+bundled and never fetched from the network. Only permissive licences are used —
+cc0, then cc-by, then cc-by-sa — and NC or unknown licences are never used,
+with no fallback to an unlicensed file. `credit` is the friendly source and
+licence ("iNaturalist · CC0"); `href` appears only when a real source URL can be
+formed (an inaturalist photo with a numeric id). The `example` key is omitted
+when no permitted file exists, so the UI must treat it as optional; the three
+index species with no gallery directory simply get none. Restored sessions
+backfill the example on read when the gallery now has one, without rewriting the
+stored session.
+
 ## Verification is unchanged
 
 Every model-produced answer still passes `repair_turn` before it is shown. The
@@ -128,7 +170,7 @@ message. Measured against the real 1B on CPU: first draft at 2.4 s, final at
 ## Tests
 
 ```bash
-.venv-augury/bin/python tests/test_web_chat.py    # 49 checks, no model, no network
+.venv-augury/bin/python tests/test_web_chat.py    # 77 checks, no model, no network
 .venv-augury/bin/python tests/run_all.py
 ```
 
@@ -137,4 +179,7 @@ fake OpenAI-compatible endpoint, a fake retrieval layer and a fake species DB. I
 pins the properties this surface could silently break: the question is answered
 before the narration, the guard still fires on a follow-up turn, the handoff
 invents no number, the transcript and photo survive a restart, and the streamed
-final is the same verified answer a blocking client would get.
+final is the same verified answer a blocking client would get. It also fetches the
+page and its JS, CSS, shared theme and self-hosted font, and checks the example
+endpoint: licence preference and exclusion, a traversal-looking URL returning 404, and
+session backfill.

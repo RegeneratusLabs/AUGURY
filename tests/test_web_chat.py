@@ -13,6 +13,8 @@ The properties under test are the ones the chat rewrite could silently break:
   * an out-of-row question gets the conversational handoff, not the old wall;
   * a transcript survives a memory wipe (disk restore) and its images are
     served back byte-identical;
+  * confirm candidates may carry an optional local reference example, which
+    survives that restore while NC-only photos are refused;
   * the streaming endpoint emits a draft then a verified final, and the final
     text is what a non-streaming client gets.
 
@@ -28,6 +30,7 @@ import sys
 import tempfile
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,6 +46,12 @@ PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4"
     "890000000d4944415478da63fcffff3f0300050001a5f64540000000004945"
     "4e44ae426082"
+)
+# A different valid 1x1 PNG, so selection tests cannot pass on payload equality.
+PNG_RED = bytes.fromhex(
+    "89504e470d0a1a0a0000000d4948445200000001000000010802000000907753"
+    "de0000000c49444154789c63f8cfc0000003010100c9fe92ef0000000049454e"
+    "44ae426082"
 )
 
 CIRSIUM = {
@@ -185,6 +194,24 @@ def get(port: int, path: str):
         return r.status, r.headers.get("Content-Type", ""), r.read()
 
 
+def get_status(port: int, path: str) -> tuple[int, bytes]:
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=10) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+def write_gallery_species(gallery: Path, species: str, entries: list[dict],
+                          files: dict[str, bytes]) -> None:
+    d = gallery / species
+    d.mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        (d / name).write_bytes(data)
+    (d / "sources.jsonl").write_text(
+        "".join(json.dumps(e) + "\n" for e in entries), encoding="utf-8")
+
+
 def main() -> int:
     failures: list[str] = []
 
@@ -205,11 +232,54 @@ def main() -> int:
     serve.get_pid = lambda: FakePID()
     serve.get_db = lambda: FakeDB()
 
+    # A local reference gallery, never the real one. The fake candidates need a
+    # permitted example each; selection and refusal cases add their own dirs.
+    old_gallery = serve.GALLERY_DIR
+    gallery = tmp / "gallery"
+    gallery.mkdir()
+    serve.GALLERY_DIR = gallery
+    serve._resolve_example.cache_clear()
+    write_gallery_species(
+        gallery, "cirsium vulgare",
+        [{"photo_id": 768461513, "file": "spear.png", "license": "cc0",
+          "source": "inaturalist"}],
+        {"spear.png": PNG})
+    write_gallery_species(
+        gallery, "cirsium arvense",
+        [{"photo_id": 1001, "file": "creeping.png", "license": "cc-by",
+          "source": "gbif"}],
+        {"creeping.png": PNG})
+    write_gallery_species(
+        gallery, "sonchus oleraceus",
+        [{"photo_id": 1002, "file": "sow.png", "license": "cc-by-sa",
+          "source": "deepweeds"}],
+        {"sow.png": PNG})
+
     server = ThreadingHTTPServer(("127.0.0.1", 0), serve.Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     port = server.server_address[1]
 
     try:
+        # 0 · the field-reader page and its assets are served
+        status, ctype, page = get(port, "/")
+        check("the field-reader page is served",
+              status == 200 and ctype.startswith("text/html")
+              and b"<title>AUGURY" in page)
+        check("the page loads the app and the shared Pinax theme",
+              b"/app.js" in page and b"/app.css" in page and b"/theme/theme.css" in page)
+        status, ctype, js = get(port, "/app.js")
+        check("the candidate-card script is served",
+              status == 200 and b"candidateCards" in js)
+        status, ctype, css = get(port, "/app.css")
+        check("the field-reader stylesheet is served",
+              status == 200 and ctype.startswith("text/css") and b".candidates" in css)
+        status, ctype, theme = get(port, "/theme/theme.css")
+        check("the shared Pinax theme is served",
+              status == 200 and b"--moss" in theme)
+        status, ctype, font = get(port, "/theme/fonts/instrument-sans-latin.woff2")
+        check("the self-hosted font is served",
+              status == 200 and ctype == "font/woff2" and font[:4] == b"wOF2")
+
         # 1 · photo + question in one turn
         FakePID.mode = "auto"
         out = post(port, "/api/chat", {
@@ -390,8 +460,144 @@ def main() -> int:
         confirm_sid = out["session"]
         check("low-confidence photo asks instead of asserting",
               out["message"]["kind"] == "confirm" and len(out["message"]["candidates"]) == 3)
+        cands = out["message"]["candidates"]
+        examples = [c.get("example") or {} for c in cands]
+        check("each confirm candidate carries an example src",
+              len(examples) == 3 and all(e.get("src", "").startswith("/api/example/")
+                                         for e in examples), str(examples))
+        check("example credits use friendly source and licence names",
+              [e.get("credit") for e in examples]
+              == ["iNaturalist · CC0", "GBIF · CC BY", "DeepWeeds · CC BY-SA"],
+              str([e.get("credit") for e in examples]))
+        check("only the inaturalist example carries a photo href",
+              examples[0].get("href") == "https://www.inaturalist.org/photos/768461513"
+              and all("href" not in e for e in examples[1:]), str(examples))
+        for c in cands:
+            ex = c["example"]
+            st, ct, eb = get(port, ex["src"])
+            check(f"example photo for {c['canonical']} round-trips",
+                  st == 200 and ct.startswith("image/") and eb == PNG,
+                  f"{st} {ct} {len(eb)}")
+
+        serve.SESSIONS.clear()
+        _, _, body = get(port, f"/api/session/{confirm_sid}")
+        restored = next((m for m in json.loads(body)["messages"]
+                         if m.get("kind") == "confirm"), {})
+        restored_cands = restored.get("candidates") or []
+        check("confirm examples survive a disk restore",
+              len(restored_cands) == 3
+              and all((c.get("example") or {}).get("src") for c in restored_cands),
+              str(restored_cands)[:120])
+
         out = post(port, "/api/chat", {"session": confirm_sid, "text": "the second one"})
         check("an ordinal reply confirms the candidate",
+              out["message"]["kind"] == "identified"
+              and out["message"]["species"] == "cirsium arvense", out["message"]["kind"])
+
+        # 7b · reference gallery: licence preference, exclusion, path safety
+        prefer = "testus preferens"
+        write_gallery_species(
+            gallery, prefer,
+            [{"photo_id": 1, "file": "a-nc.png", "license": "cc-by-nc",
+              "source": "inaturalist"},
+             {"photo_id": 2, "file": "b-by.png", "license": "cc-by",
+              "source": "inaturalist"}],
+            {"a-nc.png": PNG_RED, "b-by.png": PNG})
+        serve._resolve_example.cache_clear()
+        ex = serve.example_for(prefer)
+        check("a non-commercial photo is skipped for a permissive one",
+              (ex or {}).get("src") == "/api/example/testus%20preferens"
+              and (ex or {}).get("credit") == "iNaturalist · CC BY", str(ex))
+        st, ct, body = get(port, (ex or {}).get("src", ""))
+        check("the preferred example is served, not the NC file",
+              st == 200 and ct.startswith("image/") and body == PNG, f"{st} {ct} {len(body)}")
+
+        exclusive = "testus exclusus"
+        write_gallery_species(
+            gallery, exclusive,
+            [{"photo_id": 3, "file": "nc.png", "license": "cc-by-nc",
+              "source": "inaturalist"}],
+            {"nc.png": PNG_RED})
+        serve._resolve_example.cache_clear()
+        check("a species with only NC photos has no example",
+              serve.example_for(exclusive) is None)
+        st, body = get_status(port, "/api/example/testus%20exclusus")
+        check("an NC-only example URL is a plain 404",
+              st == 404 and body == b"not found", f"{st} {body!r}")
+
+        missing = "testus absens"
+        serve._resolve_example.cache_clear()
+        check("a species with no gallery directory has no example",
+              serve.example_for(missing) is None)
+        asked = serve._ask([{"canonical": missing, "common": "Absent", "score": 0.4}])
+        check("a candidate with no permitted example omits the key",
+              bool(asked) and "example" not in asked[0], str(asked))
+
+        st, body = get_status(port, "/api/example/..%2F..%2Fetc")
+        check("a traversal-looking example URL is a plain 404",
+              st == 404 and body == b"not found", f"{st} {body!r}")
+
+        legacy = serve.legacy_payload({"session": "x", "message": {"candidates": [
+            {"canonical": "cirsium vulgare", "score": 0.5,
+             "example": {"src": "/api/example/cirsium%20vulgare",
+                         "credit": "iNaturalist · CC0"}}]}})
+        check("legacy candidate mapping keeps the example",
+              legacy["candidates"][0].get("example", {}).get("src")
+              == "/api/example/cirsium%20vulgare")
+
+        # 7c · restored sessions backfill examples on read, not on disk
+        legacy_sid = "e" * 32
+        legacy_dir = serve.SESS_DIR / legacy_sid
+        legacy_dir.mkdir(parents=True, exist_ok=True)
+        legacy_file = legacy_dir / "session.json"
+        legacy_cands = [
+            {"canonical": "cirsium vulgare", "common": "Spear thistle", "score": 0.58},
+            {"canonical": "cirsium arvense", "common": "Creeping thistle", "score": 0.55},
+            {"canonical": "sonchus oleraceus", "common": "Sow thistle", "score": 0.51},
+        ]
+        legacy_session = {
+            "id": legacy_sid,
+            "region": "Australia",
+            "created": 1.0,
+            "updated": 2.0,
+            "species": None,
+            "common": None,
+            "facts": {},
+            "score": None,
+            "candidates": [dict(c) for c in legacy_cands],
+            "messages": [{
+                "role": "assistant", "kind": "confirm", "ts": 2.0,
+                "text": ("That looks like one of these. Which one is it? I don't want to "
+                         "guess from a photo."),
+                "headline": "Possible matches - which one is it?",
+                "candidates": [dict(c) for c in legacy_cands],
+            }],
+        }
+        legacy_file.write_text(json.dumps(legacy_session))
+        before = legacy_file.read_text()
+        serve.SESSIONS.clear()
+        status, _, body = get(port, f"/api/session/{legacy_sid}")
+        state = json.loads(body)
+        restored_msg = state["messages"][0]
+        restored_cands = restored_msg["candidates"]
+        check("legacy confirm candidates gain examples on read",
+              [(c.get("example") or {}).get("src") for c in restored_cands]
+              == ["/api/example/cirsium%20vulgare",
+                  "/api/example/cirsium%20arvense",
+                  "/api/example/sonchus%20oleraceus"],
+              str(restored_cands)[:120])
+        expected_msg = {k: v for k, v in legacy_session["messages"][0].items()
+                        if k != "candidates"}
+        check("session read preserves the other message fields",
+              {k: v for k, v in restored_msg.items() if k != "candidates"}
+              == expected_msg, str(restored_msg)[:120])
+        check("reading a session does not rewrite its file",
+              legacy_file.read_text() == before)
+        check("the stored session is not mutated by the read",
+              "example" not in serve.SESSIONS[legacy_sid]["messages"][0]
+              ["candidates"][0])
+        out = post(port, "/api/chat", {"session": legacy_sid, "text": "the second one"})
+        check("a legacy confirm turn still resolves from the restored candidates",
               out["message"]["kind"] == "identified"
               and out["message"]["species"] == "cirsium arvense", out["message"]["kind"])
 
@@ -449,6 +655,8 @@ def main() -> int:
         server.shutdown()
         upstream.shutdown()
         serve.SESS_DIR = old_sess
+        serve.GALLERY_DIR = old_gallery
+        serve._resolve_example.cache_clear()
         serve.SESSIONS.clear()
         shutil.rmtree(tmp, ignore_errors=True)
 

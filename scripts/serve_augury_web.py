@@ -22,6 +22,7 @@ Endpoints:
     GET  /health, /api/health     liveness
     GET  /api/session/<sid>       transcript + pinned species (restores on reload)
     GET  /api/img/<sid>/<name>    a photo in this session's transcript
+    GET  /api/example/<species>   local reference photo for a candidate, when permitted
     POST /api/chat                {"session", "text", "image_b64", "region", "species"}
                                   -> {"session", "message"}
     POST /api/chat/stream         same body, SSE: meta / draft / final / error
@@ -51,6 +52,7 @@ import argparse
 import base64
 import binascii
 import json
+import mimetypes
 import os
 import re
 import sys
@@ -60,9 +62,12 @@ import time
 import traceback
 import urllib.request
 import uuid
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, unquote, urlparse
+
+mimetypes.add_type("font/woff2", ".woff2")
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -75,6 +80,7 @@ from eval_conversation import chat  # noqa: E402
 
 INDEX_DIR = ROOT / "data" / "vision" / "index"
 SESS_DIR = ROOT / "data" / "web-sessions"
+GALLERY_DIR = ROOT / "data" / "vision" / "images"
 
 BAND_HINT = {
     "auto": "Recognised from the photo",
@@ -266,13 +272,47 @@ def prune_sessions() -> None:
         pass
 
 
+def _messages_with_examples(messages: list) -> list:
+    """Copy messages, filling in missing candidate examples from the gallery.
+
+    Sessions written before reference photos existed carry confirm candidates
+    without an `example`. The read path fills them in so a reload shows the
+    photos, while the stored session and its file stay untouched.
+    """
+    out = []
+    for message in messages or []:
+        if not isinstance(message, dict):
+            out.append(message)
+            continue
+        public = dict(message)
+        candidates = public.get("candidates")
+        if isinstance(candidates, list):
+            copied = []
+            for candidate in candidates:
+                if not isinstance(candidate, dict):
+                    copied.append(candidate)
+                    continue
+                item = dict(candidate)
+                if not item.get("example"):
+                    canonical = item.get("canonical")
+                    example = example_for(canonical) if isinstance(canonical, str) else None
+                    if example:
+                        item["example"] = example
+                    else:
+                        item.pop("example", None)
+                copied.append(item)
+            public["candidates"] = copied
+        out.append(public)
+    return out
+
+
 def session_public(s: dict) -> dict:
     return {
         "session": s["id"],
         "region": s.get("region") or "Australia",
         "species": s.get("species"),
         "common": s.get("common"),
-        "messages": s.get("messages") or [],
+        "messages": _messages_with_examples(s.get("messages") or []),
     }
 
 
@@ -316,6 +356,119 @@ def image_bytes(sid: str, name: str) -> bytes | None:
     if not p.is_file():
         return None
     return p.read_bytes()
+
+
+# ── reference gallery ───────────────────────────────────────────────────────
+#
+# The reference gallery is a large, private working copy of local photos. It is
+# never bundled or fetched from the network: a confirm-band candidate may carry
+# one permitted example, served only from this checkout. Each species directory
+# has a sources.jsonl sidecar; a photo is usable only when its sidecar gives a
+# permissive licence and the file really sits directly in that directory.
+
+EXAMPLE_LICENCES = ("cc0", "cc-by", "cc-by-sa")
+EXAMPLE_SOURCE_LABEL = {
+    "inaturalist": "iNaturalist",
+    "gbif": "GBIF",
+    "deepweeds": "DeepWeeds",
+}
+EXAMPLE_LICENSE_LABEL = {
+    "cc0": "CC0",
+    "cc-by": "CC BY",
+    "cc-by-sa": "CC BY-SA",
+}
+
+
+def _gallery_species_dir(gallery: Path, species: str) -> Path | None:
+    """The species directory, only if it is a direct child of the gallery."""
+    if not species or "/" in species or "\\" in species or ".." in species:
+        return None
+    try:
+        base = gallery.resolve()
+        target = (base / species).resolve()
+    except (OSError, ValueError):
+        return None
+    if target.parent != base or not target.is_dir():
+        return None
+    return target
+
+
+def _gallery_file(directory: Path, name) -> Path | None:
+    """A named file directly in `directory`, or None for anything else."""
+    if not isinstance(name, str) or not name or "/" in name or "\\" in name or ".." in name:
+        return None
+    try:
+        target = (directory / name).resolve()
+    except (OSError, ValueError):
+        return None
+    if target.parent != directory.resolve() or not target.is_file():
+        return None
+    return target
+
+
+@lru_cache(maxsize=512)
+def _resolve_example(gallery_dir: str, species: str) -> tuple[str, str, str | None] | None:
+    """(absolute file, credit, href) for the best permitted example, or None.
+
+    Keyed by the gallery directory as well as the species, so a test or a
+    different checkout pointing GALLERY_DIR elsewhere cannot see this answer.
+    """
+    directory = _gallery_species_dir(Path(gallery_dir), species)
+    if directory is None:
+        return None
+    try:
+        lines = (directory / "sources.jsonl").read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return None
+
+    best: tuple[int, str, str, str | None, Path] | None = None
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(entry, dict):
+            continue
+        licence = str(entry.get("license") or "").strip().lower()
+        if licence not in EXAMPLE_LICENCES:
+            continue
+        path = _gallery_file(directory, entry.get("file"))
+        if path is None:
+            continue
+        rank = EXAMPLE_LICENCES.index(licence)
+        # Prefer the licence, then the lexicographically first filename.
+        if best is not None and (rank, path.name) >= best[:2]:
+            continue
+        source_raw = str(entry.get("source") or "").strip()
+        source = EXAMPLE_SOURCE_LABEL.get(source_raw.lower(), source_raw)
+        credit = f"{source} · {EXAMPLE_LICENSE_LABEL.get(licence, licence)}"
+        href = None
+        photo_id = entry.get("photo_id")
+        if source_raw.lower() == "inaturalist" and photo_id is not None:
+            pid = str(photo_id).strip()
+            if pid.isdigit():
+                href = f"https://www.inaturalist.org/photos/{pid}"
+        best = (rank, path.name, credit, href, path)
+    if best is None:
+        return None
+    return (str(best[4]), best[2], best[3])
+
+
+def _example_with_path(species: str) -> tuple[Path, dict] | None:
+    found = _resolve_example(str(GALLERY_DIR), species)
+    if found is None:
+        return None
+    filename, credit, href = found
+    example = {"src": "/api/example/" + quote(species, safe=""), "credit": credit}
+    if href:
+        example["href"] = href
+    return Path(filename), example
+
+
+def example_for(species: str) -> dict | None:
+    """The public candidate example for a species, or None when unavailable."""
+    found = _example_with_path(species)
+    return found[1] if found else None
 
 
 # ── data / model accessors ──────────────────────────────────────────────────
@@ -858,8 +1011,15 @@ def _finish(s: dict, emit, kind: str, text: str, **extra) -> dict:
 
 
 def _ask(candidates: list) -> list:
-    return [{"canonical": c["canonical"], "common": c.get("common") or c["canonical"],
-             "score": c.get("score")} for c in candidates]
+    out = []
+    for c in candidates:
+        item = {"canonical": c["canonical"], "common": c.get("common") or c["canonical"],
+                "score": c.get("score")}
+        example = example_for(c["canonical"])
+        if example:
+            item["example"] = example
+        out.append(item)
+    return out
 
 
 def _read_species(s: dict, sci: str, common: str, facts: dict, score: float | None,
@@ -1185,417 +1345,8 @@ def run_turn(s: dict, text: str, image_b64: str | None, region: str,
 
 # ── the page ────────────────────────────────────────────────────────────────
 
-PAGE = r"""<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F7F3EA">
-<meta name="color-scheme" content="light">
-<title>AUGURY — read your soil</title>
-<style>
-  /* One palette, always the warm paper one. The OS dark scheme used to swap in a
-     dark-green page; on a phone in dark mode that is not the reader we designed. */
-  :root{--bg:#F7F3EA;--panel:#fffdf7;--fg:#1d2118;--muted:#6b7264;--line:#e2dbcb;
-        --accent:#43603F;--accent-fg:#fff;--user:#4d6b48;--warn:#8a5a1a;
-        --shadow:0 1px 2px rgba(29,33,24,.05); color-scheme:light}
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{margin:0;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;
-       font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-       height:100dvh;overflow:hidden}
-  header{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px;
-         padding-top:calc(12px + env(safe-area-inset-top));
-         border-bottom:1px solid var(--line);background:var(--bg)}
-  .brand{font-weight:700;letter-spacing:.02em}
-  .brand span{color:var(--muted);font-weight:400;font-size:.82rem;margin-left:6px}
-  header .sp{flex:1}
-  select{font:inherit;font-size:.9rem;padding:8px 10px;border-radius:9px;border:1px solid var(--line);
-         background:var(--panel);color:var(--fg)}
-  .new{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:9px;
-       font:inherit;font-size:.9rem;padding:8px 12px;cursor:pointer}
-  #thread{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;
-          padding:16px 14px 8px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
-  .msg{max-width:88%;display:flex;flex-direction:column;gap:5px}
-  .msg.user{align-self:flex-end;align-items:flex-end}
-  .msg.assistant{align-self:flex-start;align-items:flex-start}
-  .who{font-size:.76rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
-  .bubble{background:var(--panel);border:1px solid var(--line);border-radius:16px;
-          padding:11px 14px;white-space:pre-wrap;word-wrap:break-word;box-shadow:var(--shadow)}
-  .user .bubble{background:var(--user);border-color:transparent;color:#fff;
-                border-bottom-right-radius:5px}
-  .assistant .bubble{border-bottom-left-radius:5px}
-  .bubble.draft{color:var(--muted);font-style:italic}
-  .thumb{max-width:220px;max-height:220px;border-radius:12px;display:block;border:1px solid var(--line)}
-  .unverified{font-size:.72rem;color:var(--warn)}
-  details{margin-top:6px;font-size:.85rem}
-  summary{cursor:pointer;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;margin-top:8px}
-  td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
-  td.k{color:var(--muted);width:36%;padding-right:10px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .chip{border:1px solid var(--accent);background:transparent;color:var(--accent);
-        border-radius:99px;padding:9px 15px;font:inherit;font-size:.95rem;cursor:pointer}
-  .chip:hover{background:var(--accent);color:var(--accent-fg)}
-  footer{flex:0 0 auto;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
-         border-top:1px solid var(--line);background:var(--bg)}
-  #attach{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-  #attach img{height:52px;border-radius:9px;border:1px solid var(--line)}
-  #attach .x{border:0;background:var(--line);color:var(--fg);border-radius:50%;width:22px;height:22px;
-             line-height:1;font-size:.8rem;cursor:pointer}
-  .composer{display:flex;align-items:flex-end;gap:6px;background:var(--panel);
-            border:1px solid var(--line);border-radius:20px;padding:6px 6px 6px 10px}
-  .composer textarea{flex:1;border:0;background:transparent;color:var(--fg);font:inherit;
-                     resize:none;max-height:120px;padding:8px 0;outline:none;line-height:1.4}
-  .icon{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
-        display:grid;place-items:center;padding:0;
-        background:var(--bg);color:var(--fg);cursor:pointer}
-  .icon:disabled{opacity:.4}
-  .icon.send{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-  .fine{color:var(--muted);font-size:.78rem;text-align:center;margin-top:7px}
-  input[type=file]{display:none}
-  .intro{max-width:100%}
-  .intro .bubble{white-space:normal}
-  .err{color:var(--warn)}
-  @media (min-width:720px){#thread{max-width:760px;width:100%;margin:0 auto}
-    footer .inner{max-width:760px;margin:0 auto}}
-</style></head>
-<body>
-<header>
-  <div class="brand">AUGURY<span>soil indicators</span></div>
-  <div class="sp"></div>
-  <select id="region" aria-label="Region">
-    <option>Australia</option><option>UK</option><option>Europe</option>
-  </select>
-  <button class="new" id="new">New</button>
-</header>
+WEB = ROOT / "web"
 
-<main id="thread" aria-live="polite"></main>
-
-<footer><div class="inner">
-  <div id="attach"></div>
-  <input type="file" id="cam" accept="image/*" capture="environment">
-  <input type="file" id="lib" accept="image/*">
-  <div class="composer">
-    <button class="icon" id="pickCam" title="Take a photo" aria-label="Take a photo">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
-           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg>
-    </button>
-    <button class="icon" id="pickLib" title="Upload a photo" aria-label="Upload a photo">
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
-           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>
-    </button>
-    <textarea id="in" rows="1" placeholder="What's growing in your paddock?"
-              aria-label="Message"></textarea>
-    <button class="icon send" id="send" title="Send" aria-label="Send">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
-    </button>
-  </div>
-  <div class="fine">Facts come from the database, never the model. No photographs leave this machine.</div>
-</div></footer>
-
-<script>
-const $ = s => document.querySelector(s);
-const thread = $('#thread'), input = $('#in'), sendBtn = $('#send');
-const params = new URLSearchParams(location.search);
-const state = {
-  sid: params.get('s') || localStorage.getItem('augury_sid') || '',
-  region: localStorage.getItem('augury_region') || 'Australia',
-  image: null,       // {b64, ext, url}
-  busy: false
-};
-$('#region').value = state.region;
-
-const EXAMPLES = [
-  'What does capeweed indicate?',
-  'I have thistles in my paddock',
-  'How does this work?'
-];
-
-function el(tag, cls, text){
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-}
-// Photos finish loading after the text lands; without this the transcript can
-// sit above the newest turn with the footer covering it.
-thread.addEventListener('load', () => scrollDown(false), true);
-
-function scrollDown(force){
-  const near = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 140;
-  if (force || near) thread.scrollTop = thread.scrollHeight;
-}
-function factsBlock(facts){
-  const d = el('details');
-  const keys = Object.keys(facts || {});
-  d.appendChild(el('summary', '', 'See the data row (' + keys.length +
-    (keys.length === 1 ? ' indicator)' : ' indicators)')));
-  const t = el('table');
-  for (const k of keys){
-    const tr = el('tr');
-    tr.appendChild(el('td', 'k', k));
-    tr.appendChild(el('td', '', String(facts[k])));
-    t.appendChild(tr);
-  }
-  d.appendChild(t);
-  return d;
-}
-function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
-
-// A candidate list is a question for the current turn. Once the user has replied,
-// leaving the chips live invites a second, contradictory species choice.
-function retireChips(){
-  thread.querySelectorAll('.chips').forEach(c => c.remove());
-}
-
-function chips(list, onPick){
-  const row = el('div', 'chips');
-  for (const c of list){
-    const latin = cap(c.canonical);
-    const b = el('button', 'chip', (c.common && c.common !== c.canonical)
-      ? c.common + ' — ' + latin : latin);
-    b.onclick = () => onPick(c);
-    row.appendChild(b);
-  }
-  return row;
-}
-
-function addMessage(m){
-  const wrap = el('div', 'msg ' + (m.role === 'user' ? 'user' : 'assistant'));
-  if (m.role !== 'user') wrap.appendChild(el('div', 'who', 'AUGURY'));
-  if (m.image){
-    const im = el('img', 'thumb'); im.src = m.image; im.alt = 'Photo sent';
-    // A photo can age out of the session store; say so instead of a broken icon.
-    im.onerror = () => im.replaceWith(el('div', 'fine', 'Photo no longer available'));
-    wrap.appendChild(im);
-  }
-  if (m.text){ wrap.appendChild(el('div', 'bubble', m.text)); }
-  if (m.facts && Object.keys(m.facts).length) wrap.appendChild(factsBlock(m.facts));
-  if (m.candidates && m.candidates.length){
-    wrap.appendChild(chips(m.candidates, c => {
-      send({text: (c.common || c.canonical), species: c.canonical});
-    }));
-  }
-  thread.appendChild(wrap);
-  scrollDown(false);
-  return wrap;
-}
-
-function addDraft(){
-  const wrap = el('div', 'msg assistant');
-  // Screen readers announce additions to the live region; the draft is unverified.
-  wrap.setAttribute('aria-hidden', 'true');
-  wrap.appendChild(el('div', 'who', 'AUGURY'));
-  const b = el('div', 'bubble draft', 'Reading…');
-  wrap.appendChild(b);
-  thread.appendChild(wrap);
-  scrollDown(true);
-  return {wrap, b};
-}
-
-function showIntro(){
-  if (thread.querySelector('.msg')) return;
-  const wrap = el('div', 'msg assistant intro');
-  wrap.appendChild(el('div', 'who', 'AUGURY'));
-  wrap.appendChild(el('div', 'bubble',
-    'Send me a photo of what\'s growing, or type a plant name. I read the soil ' +
-    'indicators the plant points to — moisture, pH, fertility, structure, salinity — ' +
-    'and I stick to what the database row says.'));
-  wrap.appendChild(chips(EXAMPLES.map(t => ({canonical: t, common: t})), c => {
-    input.value = c.canonical; resize(); input.focus();
-    send({text: c.canonical});
-  }));
-  thread.appendChild(wrap);
-}
-
-function setBusy(on){
-  state.busy = on;
-  sendBtn.disabled = on;
-  $('#pickCam').disabled = on;
-  $('#pickLib').disabled = on;
-}
-
-async function send(payload){
-  if (state.busy) return;
-  const text = (payload.text || '').trim();
-  const image = payload.image || state.image;
-  if (!text && !image) return;
-
-  const intro = thread.querySelector('.intro');
-  if (intro) intro.remove();
-  retireChips();
-  clearAttach(false);
-  setBusy(true);
-  const sentBubble = addMessage({role:'user', text: text, image: image ? image.url : null});
-  const sentUrl = image ? image.url : null;
-  input.value = ''; resize();
-
-  const body = {session: state.sid, text: text, region: state.region};
-  if (image) body.image_b64 = image.b64;
-  if (payload.species) body.species = payload.species;
-  const pairs = [];
-
-  try {
-    const res = await fetch('/api/chat/stream', {
-      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
-    });
-    if (!res.ok || !res.body) throw new Error('stream unavailable');
-
-    const reader = res.body.getReader(), dec = new TextDecoder();
-    let buf = '', draft = null;
-    while (true){
-      const {value, done} = await reader.read();
-      if (done) break;
-      buf += dec.decode(value, {stream:true});
-      let i;
-      while ((i = buf.indexOf('\n\n')) >= 0){
-        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
-        let ev = 'message', data = '';
-        for (const line of chunk.split('\n')){
-          if (line.startsWith('event:')) ev = line.slice(6).trim();
-          else if (line.startsWith('data:')) data += line.slice(5).trim();
-        }
-        if (!data) continue;
-        let obj; try { obj = JSON.parse(data); } catch (e) { continue; }
-
-        if (ev === 'draft'){
-          if (!draft) draft = addDraft();
-          draft.b.textContent = obj.text || 'Reading…';
-          scrollDown(false);
-        } else if (ev === 'final'){
-          if (draft){ draft.wrap.remove(); draft = null; }
-          state.sid = obj.session || state.sid;
-          localStorage.setItem('augury_sid', state.sid);
-          if (sentUrl && obj.user && obj.user.image &&
-              (obj.user.text || '') === text){
-            const im = sentBubble.querySelector('img.thumb');
-            if (im) im.src = obj.user.image;
-            if (sentUrl.startsWith('blob:')) URL.revokeObjectURL(sentUrl);
-          }
-          addMessage(obj.message);
-        } else if (ev === 'error'){
-          if (draft){ draft.wrap.remove(); draft = null; }
-          addMessage({role:'assistant', text: obj.message || 'Something went wrong.',
-                      kind:'error'});
-        }
-      }
-    }
-  } catch (err){
-    // Streaming is the fast path; the blocking endpoint is the safety net.
-    try {
-      const res = await fetch('/api/chat', {
-        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
-      });
-      const obj = await res.json();
-      state.sid = obj.session || state.sid;
-      localStorage.setItem('augury_sid', state.sid);
-      if (sentUrl && obj.user && obj.user.image && (obj.user.text || '') === text){
-        const im = sentBubble.querySelector('img.thumb');
-        if (im) im.src = obj.user.image;
-        if (sentUrl.startsWith('blob:')) URL.revokeObjectURL(sentUrl);
-      }
-      addMessage(obj.message || {role:'assistant', text:'No answer came back.',
-                                 kind:'error'});
-    } catch (err2){
-      addMessage({role:'assistant', kind:'error',
-                  text:'I could not reach the reading service. Is the AUGURY server running?'});
-    }
-  } finally {
-    setBusy(false);
-    input.focus();
-  }
-}
-
-function clearAttach(revoke){
-  // A sent bubble keeps its blob URL until the server's durable one lands; revoking
-  // here made the just-sent photo show as a broken image.
-  if (revoke !== false && state.image && state.image.url.startsWith('blob:'))
-    URL.revokeObjectURL(state.image.url);
-  state.image = null;
-  $('#attach').innerHTML = '';
-}
-
-function setImage(file){
-  const rd = new FileReader();
-  rd.onload = () => {
-    clearAttach();
-    state.image = {b64: rd.result, url: URL.createObjectURL(file)};
-    const box = $('#attach');
-    const im = el('img'); im.src = state.image.url; im.alt = 'Attached photo';
-    const x = el('button', 'x', '×');
-    x.onclick = clearAttach;
-    x.setAttribute('aria-label', 'Remove photo');
-    box.appendChild(im); box.appendChild(x);
-    input.focus();
-  };
-  rd.readAsDataURL(file);
-}
-
-$('#cam').onchange = ev => { const f = ev.target.files && ev.target.files[0]; if (f) setImage(f); ev.target.value = ''; };
-$('#lib').onchange = ev => { const f = ev.target.files && ev.target.files[0]; if (f) setImage(f); ev.target.value = ''; };
-$('#pickCam').onclick = () => $('#cam').click();
-$('#pickLib').onclick = () => $('#lib').click();
-sendBtn.onclick = () => send({text: input.value});
-
-function resize(){
-  input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 120) + 'px';
-}
-input.addEventListener('input', resize);
-input.addEventListener('keydown', ev => {
-  const fine = window.matchMedia('(pointer:fine)').matches;
-  if (ev.key === 'Enter' && !ev.shiftKey && fine){
-    ev.preventDefault();
-    send({text: input.value});
-  }
-});
-
-$('#region').onchange = ev => {
-  state.region = ev.target.value;
-  localStorage.setItem('augury_region', state.region);
-};
-
-$('#new').onclick = () => {
-  state.sid = '';
-  localStorage.removeItem('augury_sid');
-  thread.innerHTML = '';
-  clearAttach();
-  showIntro();
-  input.focus();
-};
-
-async function restore(){
-  showIntro();
-  if (!state.sid) return;
-  try {
-    const res = await fetch('/api/session/' + encodeURIComponent(state.sid));
-    if (!res.ok) return;
-    const obj = await res.json();
-    if (!obj.session){ return; }
-    state.region = obj.region || state.region;
-    $('#region').value = state.region;
-    if (obj.messages && obj.messages.length){
-      thread.innerHTML = '';
-      for (const m of obj.messages) addMessage(m);
-      // Photos load after the text, so a scroll now lands short of the bottom.
-      await Promise.all([...thread.querySelectorAll('img')].map(im => im.complete
-        ? Promise.resolve()
-        : new Promise(done => { im.onload = done; im.onerror = done; })));
-      const msgs = [...thread.querySelectorAll('.msg')];
-      msgs.slice(0, -1).forEach(m => m.querySelectorAll('.chips').forEach(c => c.remove()));
-      scrollDown(true);
-    }
-  } catch (e) { /* offline start is still a usable page */ }
-}
-
-restore();
-input.focus();
-</script>
-</body></html>"""
 
 
 # ── HTTP ────────────────────────────────────────────────────────────────────
@@ -1617,8 +1368,14 @@ def legacy_payload(payload: dict) -> dict:
     if m.get("kind") == "error":
         out["message"] = m.get("text")
     if m.get("candidates"):
-        out["candidates"] = [{"key": c["canonical"], "canonical": c["canonical"],
-                              "score": c.get("score")} for c in m["candidates"]]
+        candidates = []
+        for c in m["candidates"]:
+            item = {"key": c["canonical"], "canonical": c["canonical"],
+                    "score": c.get("score")}
+            if c.get("example"):
+                item["example"] = c["example"]
+            candidates.append(item)
+        out["candidates"] = candidates
     return out
 
 
@@ -1640,10 +1397,27 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, obj, code: int = 200):
         self._send(code, json.dumps(obj).encode(), "application/json")
 
+    def _static(self, rel: str) -> None:
+        target = (WEB / rel).resolve()
+        try:
+            target.relative_to(WEB.resolve())
+        except ValueError:
+            self._send(404, b"not found", "text/plain")
+            return
+        if not target.is_file():
+            self._send(404, b"not found", "text/plain")
+            return
+        data = target.read_bytes()
+        ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        self._send(200, data, ctype)
+
     def do_GET(self):
         path = urlparse(self.path).path
         if path in ("/", "/index.html"):
-            self._send(200, PAGE.encode(), "text/html; charset=utf-8")
+            self._static("index.html")
+            return
+        if path in ("/app.css", "/app.js", "/augury-mark.svg") or path.startswith("/theme/"):
+            self._static(path.lstrip("/"))
             return
         if path in ("/health", "/api/health"):
             self._send(200, b'{"status":"ok"}', "application/json")
@@ -1655,6 +1429,22 @@ class Handler(BaseHTTPRequestHandler):
                 return
             s = load_session(sid)
             self._json(session_public(s))
+            return
+        if path.startswith("/api/example/"):
+            species = unquote(path[len("/api/example/"):])
+            found = _example_with_path(species)
+            if found is not None:
+                target, _ = found
+                try:
+                    data = target.read_bytes()
+                except OSError:
+                    data = None
+                if data is not None:
+                    ctype = (mimetypes.guess_type(target.name)[0]
+                             or "application/octet-stream")
+                    self._send(200, data, ctype)
+                    return
+            self._send(404, b"not found", "text/plain")
             return
         if path.startswith("/api/img/"):
             parts = path.split("/")
